@@ -73,6 +73,6 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
 <p class="mb-venue"><span class="mb-sr">Venue: </span>${esc(m.venue || 'Venue to be confirmed')}</p></div>
 ${when}
 ${status}
-<div class="mb-acts">${primary}${home && !postponed && !KITCHEN_OPENING_SOON ? '<a class="mb-btn mb-btn--food" href="/kitchen/" data-track="kitchen_click" data-track-label="match_bar">Order food to your seat</a>' : ''}<div class="mb-more"><button type="button" class="mb-btn mb-btn--more" aria-haspopup="true" aria-expanded="false" aria-controls="mbMenu">More <span aria-hidden="true">&#9662;</span></button><ul class="mb-menu" id="mbMenu" role="menu" aria-label="More for ${esc(title)}" hidden>${more.join('')}</ul></div></div>
+<div class="mb-acts">${primary}${home && !postponed && !KITCHEN_OPENING_SOON ? '<a class="mb-btn mb-btn--food" href="https://matchdaykitchen.com.ng/kitchen/" data-track="kitchen_click" data-track-label="match_bar">Order food to your seat</a>' : ''}<div class="mb-more"><button type="button" class="mb-btn mb-btn--more" aria-haspopup="true" aria-expanded="false" aria-controls="mbMenu">More <span aria-hidden="true">&#9662;</span></button><ul class="mb-menu" id="mbMenu" role="menu" aria-label="More for ${esc(title)}" hidden>${more.join('')}</ul></div></div>
 ${jsonLd(m)}</div>`;
 }

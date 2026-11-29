@@ -8,6 +8,15 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-11-29: MatchDay Kitchen moved to its own website
+
+- **MatchDay Kitchen is now at https://matchdaykitchen.com.ng**, its own website with its own orders, menu, staff and admin. The menu, settings, staff, order history and payment receipts were copied across (counts checked; nothing deleted here).
+- Every old kitchen address forwards there by itself: lobistarsfc.com/kitchen (seat QR codes keep their section, row and seat), /food (order links) and /matchday-kitchen (staff app).
+- The website's kitchen buttons, the "kitchen is open" reminder and ticket emails point to the new site.
+- The club's every-minute job keeps the radio and fan alerts; the kitchen's own order alerts, half-time reminder and day report now run on the new site.
+- **Staff:** kitchen staff sign in at matchdaykitchen.com.ng/matchday-kitchen with **new login codes**, and turn on order alerts again on their phones. The kitchen pages in this admin only show the past; do not open ordering here.
+- **To bring it back** in an emergency: remove the four kitchen lines in `public/_redirects`, set `KITCHEN_HERE=1` in Cloudflare and redeploy.
+
 ## 2026-11-28: SEO: faster news photos, clearer speed warnings
 
 - **News photos are 25–40% lighter** (re-saved at the website's normal quality, with no visible difference), so phones show them sooner. New uploads are lightened automatically when the website is rebuilt. Kitchen pictures are not touched.

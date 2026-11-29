@@ -31,7 +31,7 @@ export const MAIN_NAV: NavItem[] = [
       { label: 'Fan Awards', href: '/awards', description: 'Vote for Goal of the Month, Player of the Month and Player of the Season' },
     ],
   },
-  { label: 'MatchDay Kitchen', href: '/kitchen/', description: 'Order food and drinks to your seat at McCarthy Stadium', highlight: true },
+  { label: 'MatchDay Kitchen', href: 'https://matchdaykitchen.com.ng/kitchen/', description: 'Order food and drinks to your seat at McCarthy Stadium', highlight: true },
   { label: 'Squad', href: '/squad', description: 'The First Team squad' },
   { label: 'Video', href: '/video', description: 'Press conferences, training and highlights' },
   {

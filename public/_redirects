@@ -13,3 +13,7 @@
 /partners/bipc/ /partners/ 302
 /lobi-gate-control /gate-control/ 301
 /lobi-gate-control/ /gate-control/ 301
+/kitchen https://matchdaykitchen.com.ng/kitchen/ 301
+/kitchen/* https://matchdaykitchen.com.ng/kitchen/:splat 301
+/food https://matchdaykitchen.com.ng/food/ 301
+/food/* https://matchdaykitchen.com.ng/food/:splat 301

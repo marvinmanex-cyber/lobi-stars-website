@@ -3,7 +3,7 @@
 // (not on the kitchen pages themselves), shown while ordering is open. Fans can
 // close it for the day. Checks /api/food/menu at most every 5 minutes per visit.
 ---
-<a class="kn" id="kitchenNudge" href="/kitchen/?utm_source=site&utm_medium=nudge" hidden data-track="kitchen_click" data-track-label="nudge">
+<a class="kn" id="kitchenNudge" href="https://matchdaykitchen.com.ng/kitchen/?utm_source=site&utm_medium=nudge" hidden data-track="kitchen_click" data-track-label="nudge">
   <img src="/images/matchday-kitchen/logo-48.png" alt="" width="34" height="34" />
   <span id="kitchenNudgeText"><b>MatchDay Kitchen is open</b> Order food to your seat</span>
   <span class="kn-go" aria-hidden="true">Order →</span>
@@ -35,7 +35,7 @@
       if (open && mins >= 25 && mins <= 40) { var t = document.getElementById('kitchenNudgeText'); if (t) t.innerHTML = '<b>Half-time is coming</b> Order now for half-time, at your seat'; }
     };
     try { var c = JSON.parse(sessionStorage.getItem('ls_kn') || 'null'); if (c && Date.now() - c.at < 300000) { show(c.open, c.ko); return; } } catch (e) {}
-    fetch('/api/food/menu?lite=1').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('https://matchdaykitchen.com.ng/api/food/menu?lite=1').then(function (r) { return r.json(); }).then(function (d) {
       var open = !!(d && d.open && d.matchday), ko = d && d.kickOff || null;
       try { sessionStorage.setItem('ls_kn', JSON.stringify({ at: Date.now(), open: open, ko: ko })); } catch (e) {}
       show(open, ko);

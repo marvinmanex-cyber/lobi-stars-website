@@ -1013,6 +1013,12 @@ each package: name, what's included, and a price (or price text such as "From
 
 ## 13. In-seat food orders (Admin › Commerce › In-Seat Food › Orders)
 
+> **Moved on 29 Nov 2026.** MatchDay Kitchen now has its own website,
+> **matchdaykitchen.com.ng** (staff app: matchdaykitchen.com.ng/matchday-kitchen,
+> admin: matchdaykitchen.com.ng/admin). The old addresses forward there. The
+> screens below work the same way on the new site; here they only show past
+> orders. Do not open ordering on lobistarsfc.com.
+
 **MatchDay Kitchen (lobistarsfc.com/kitchen):** the page fans use to order
 food to their seat, made for phones: the next home match, whether the kitchen
 is open (with "Orders close in…" or "Opens in…"), their seat (section, row,

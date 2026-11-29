@@ -130,7 +130,7 @@ export function ticketEmailHtml({ order, event, tickets }) {
     <div style="margin:18px 0;padding:16px;border-radius:12px;background:#0E7A26;color:#fff;text-align:center;">
       <p style="margin:0 0 4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#FFE27A;font-weight:bold;">On match day · MatchDay Kitchen</p>
       <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Order food and drinks from your phone and we bring them to your seat. Order ahead for kick-off or half-time and skip the queue.</p>
-      <a href="https://lobistarsfc.com/kitchen/?utm_source=ticket_email&amp;utm_medium=email" style="display:inline-block;background:#fff;color:#0E7A26;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:16px;">Order food to your seat</a>
+      <a href="https://matchdaykitchen.com.ng/kitchen/?utm_source=ticket_email&amp;utm_medium=email" style="display:inline-block;background:#fff;color:#0E7A26;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:16px;">Order food to your seat</a>
     </div>
     <p style="font-size:12px;color:#888;">Pride of Benue &middot; Lobi Stars Football Club</p>
   </div>`;

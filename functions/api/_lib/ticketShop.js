@@ -301,7 +301,7 @@ export async function sendBasketEmail(env, basket) {
     ${orders.some(o => o.ticket_type === 'child') ? '<p style="font-size:13px;line-height:1.5;"><strong>Child tickets:</strong> children may be asked for proof of age at the gate.</p>' : ''}
     <p style="background:#f4f5f7;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5;"><strong>At the gate:</strong> each QR code admits one person, once, and only on the day of its match. Have it ready on your phone (a screenshot works) or printed. Lost the email? Open lobistarsfc.com/tickets/lookup with your email and order reference.</p>
     ${sections.join('')}
-    <p style="background:#FFF8E1;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5;"><strong>On match day:</strong> order food and drinks to your seat from your phone at MatchDay Kitchen: <a href="https://lobistarsfc.com/kitchen/">lobistarsfc.com/kitchen</a>.</p>
+    <p style="background:#FFF8E1;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5;"><strong>On match day:</strong> order food and drinks to your seat from your phone at MatchDay Kitchen: <a href="https://matchdaykitchen.com.ng/kitchen/">matchdaykitchen.com.ng</a>.</p>
     <p style="font-size:12px;color:#888;">Pride of Benue &middot; Lobi Stars Football Club</p>
     ${processedBy ? `<p style="font-size:11px;color:#888;">Payments processed by ${esc(processedBy)}.</p>` : ''}
   </div>`;

@@ -27,6 +27,8 @@ export async function onRequest({ request, env, next }) {
     const sw = await env.ASSETS.fetch(new URL('/matchday-kitchen-sw.js', url));
     return new Response(sw.body, { status: sw.status, headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache', 'Service-Worker-Allowed': '/matchday-kitchen/', 'X-Content-Type-Options': 'nosniff' } });
   }
+  // MatchDay Kitchen moved to its own website on 29 Nov 2026: every staff page opens there.
+  if (env.KITCHEN_HERE !== '1') return Response.redirect(`https://matchdaykitchen.com.ng${path === '/matchday-kitchen' ? '/matchday-kitchen/' : path}${url.search}`, 301);
   if (path === '/matchday-kitchen') return Response.redirect(`${url.origin}/matchday-kitchen/${url.search}`, 301);
   if (!path.endsWith('/') && PANEL.test(`${path}/`)) return Response.redirect(`${url.origin}${path}/${url.search}`, 301);
   if (path === '/matchday-kitchen/login') path = '/matchday-kitchen/login/';

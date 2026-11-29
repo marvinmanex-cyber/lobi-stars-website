@@ -213,6 +213,8 @@ Suggested start: 1, then 2.
 
 ## K. MatchDay Kitchen staff area (/matchday-kitchen, built 1 Nov 2026)
 
+> **Moved to matchdaykitchen.com.ng on 29 Nov 2026.** Open items for the kitchen are now in that site's own list. Still for this site: after two good home matches (6 and 13 Dec 2026), the kitchen code is removed from here (Phase 9).
+
 | # | Item | What is needed |
 | --- | --- | --- |
 | K1 | **Add the kitchen staff** | A Super Admin signs in at lobistarsfc.com/matchday-kitchen (press **Super Admin? Sign in with your website email**), opens **Staff accounts** › **Add staff**: full name and role (cook, pass / order handler, or kitchen supervisor), then **Add staff and make login code**. Send the 8-number code with **Send on WhatsApp**; it shows only once. No email or password for staff. A supervisor can then add the cooks and pass staff herself or himself. STAFF-GUIDE §42. |

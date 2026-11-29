@@ -14,7 +14,7 @@
       <p class="fp-status" data-food-status>Ordering opens on Lobi Stars home match days.</p>
     </div>
     <div class="fp-acts">
-      <a class="fp-btn" href="/kitchen/" data-track="kitchen_click" data-track-label="home_section">Order food to your seat</a>
+      <a class="fp-btn" href="https://matchdaykitchen.com.ng/kitchen/" data-track="kitchen_click" data-track-label="home_section">Order food to your seat</a>
       <a class="fp-link" href="/tickets/">Buy match tickets</a>
     </div>
   </div></div>
@@ -66,9 +66,9 @@
 (function () {
   var el = document.querySelector('[data-food-status]');
   if (!el) return;
-  fetch('/api/food/menu').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  fetch('https://matchdaykitchen.com.ng/api/food/menu?lite=1').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (d && d.open) {
-      el.textContent = 'Ordering is open now' + (d.match ? ': ' + d.match + '.' : '.');
+      el.textContent = 'Ordering is open now.';
       el.classList.add('is-open');
     }
   }).catch(function () {});

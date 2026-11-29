@@ -676,7 +676,8 @@ export async function stepMatchday(ctx) {
   const unpaid = await safeAll(db, `SELECT event_id, calculated_at FROM prediction_results WHERE winner_member_id IS NOT NULL AND prize_paid = 0 AND calculated_at < ?`, ago(24 * 7));
   out.push(result('predict_prizes', unpaid?.length ? 'WARNING' : 'PASS', { problem: unpaid?.length ? `${plural(unpaid.length, 'prize')} not marked paid after 7 days.` : 'No prize waiting more than 7 days.', details: { events: (unpaid || []).map(u => u.event_id) } }));
   const today = (next || []).find(e => lagosDay(Date.parse(e.event_date)) === lagosDay(now));
-  if (!today) out.push(result('kitchen', 'PASS', { problem: 'Not a home matchday.' }));
+  if (env.KITCHEN_HERE !== '1') out.push(result('kitchen', 'PASS', { problem: 'MatchDay Kitchen runs on its own website (matchdaykitchen.com.ng).' }));
+  else if (!today) out.push(result('kitchen', 'PASS', { problem: 'Not a home matchday.' }));
   else {
     const mode = await safeFirst(db, `SELECT value FROM food_settings WHERE key = 'orderingMode'`);
     const avail = await safeFirst(db, `SELECT COUNT(*) AS n FROM food_items WHERE archived = 0 AND available = 1 AND sold_out = 0`);

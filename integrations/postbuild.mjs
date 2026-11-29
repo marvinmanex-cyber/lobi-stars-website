@@ -193,6 +193,7 @@ export default function postbuild() {
 
           if (rel === '404.html' || /<meta name="robots" content="noindex/i.test(html)) continue;
           const route = '/' + rel.replace(/index\.html$/, '').replace(/\.html$/, '/');
+          if (/^\/(kitchen|food|matchday-kitchen)\//.test(route)) continue; // moved to matchdaykitchen.com.ng (29 Nov 2026)
           const published = html.match(/<meta property="article:published_time" content="([^"]+)"/)?.[1];
           urls.push({ loc: site + route, lastmod: published?.slice(0, 10) });
         }

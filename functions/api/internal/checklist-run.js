@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }) {
     // Statistics Center: last month's season summary, once, on the 1st (from 07:00 Lagos time).
     try { out.statsReport = await monthlyReportTick(env); } catch (e) { console.error('[checklist-run] stats report', e); out.statsReport = { error: true }; }
     try { out.statsRetention = await retentionTick(env); } catch (e) { console.error('[checklist-run] stats retention', e); out.statsRetention = { error: true }; }
-    try { out.kitchenReport = await kitchenReportTick(env); } catch (e) { console.error('[checklist-run] kitchen report', e); out.kitchenReport = { error: true }; }
+    try { if (env.KITCHEN_HERE === '1') out.kitchenReport = await kitchenReportTick(env); } catch (e) { console.error('[checklist-run] kitchen report', e); out.kitchenReport = { error: true }; }
     return Response.json(out);
   } catch (err) {
     console.error('[checklist-run]', err);
