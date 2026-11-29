@@ -17,7 +17,7 @@
     "check:motm:live": "node scripts/check-motm-live.mjs https://lobistarsfc.com"
   },
   "dependencies": {
-    "astro": "^7.0.7",
+    "astro": "7.4.13",
     "fflate": "^0.8.3",
     "qrcode-generator": "^2.0.4"
   },

@@ -8,6 +8,10 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-11-29: website builder updated (security)
+
+- Astro updated to 7.4.13, which closes the published security reports (0 left). Nothing changes for staff or fans.
+
 ## 2026-11-29: MatchDay Kitchen moved to its own website
 
 - **MatchDay Kitchen is now at https://matchdaykitchen.com.ng**, its own website with its own orders, menu, staff and admin. The menu, settings, staff, order history and payment receipts were copied across (counts checked; nothing deleted here).
