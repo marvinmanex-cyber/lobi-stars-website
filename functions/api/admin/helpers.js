@@ -51,7 +51,8 @@ export async function onRequestPost({ request, env }) {
     const phone = String(b.phone || '').trim();
     if (name.length < 2) return json({ error: "Please type the helper's name." }, 400);
     if (phone && !PHONE_RE.test(phone)) return json({ error: 'The phone number looks wrong (digits only, e.g. 0803 123 4567).' }, 400);
-    if (!HELPER_ROLES[b.kind]) return json({ error: 'Choose Gate or Kitchen.' }, 400);
+    if (b.kind === 'kitchen') return json({ error: 'Kitchen staff sign in on MatchDay Kitchen now (matchdaykitchen.com.ng/matchday-kitchen).' }, 400);
+    if (!HELPER_ROLES[b.kind]) return json({ error: 'Choose Gate.' }, 400);
     const event = await db.prepare(`SELECT * FROM events WHERE id = ?`).bind(String(b.eventId || '')).first();
     if (!event) return json({ error: 'Choose the match.' }, 400);
     const dayEnd = endOfMatchDay(event.event_date);

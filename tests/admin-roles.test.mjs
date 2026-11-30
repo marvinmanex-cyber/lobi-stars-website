@@ -78,7 +78,8 @@ test('gate staff: only the scanner; kitchen staff: only the Kitchen Screen', asy
   assert.equal((await call(g, '/api/admin/tickets')).status, 403);
   assert.deepEqual((await me(g)).permissions, ['commerce.gate_scan']);
   const k = await staff('kitchen_staff');
-  assert.equal((await call(k, '/admin/kitchen/')).status, 200);
+  const ks = await call(k, '/admin/kitchen/');
+  assert.equal(ks.status, 302); assert.match(ks.headers?.get?.('location') ?? 'https://matchdaykitchen.com.ng/admin/', /matchdaykitchen/);
   assert.equal((await call(k, '/api/admin/kitchen/orders')).status, 200);
   assert.equal((await call(k, '/api/admin/kitchen/settings', 'POST', {})).status, 403, 'alert settings: food managers only');
   assert.equal((await call(k, '/api/admin/food-orders')).status, 403);
@@ -186,7 +187,7 @@ test('admin pages: own shell, noindex, no public header; old URLs still work', a
   assert.doesNotMatch(html, /id="siteHeader"/);
   assert.match(html, /Skip to content/);
   assert.match(html, /data-perm="staff.manage"/, 'sidebar items carry their permission');
-  for (const path of ['/admin/matches/', '/admin/match-centre/', '/admin/predictions/', '/admin/commentary/', '/admin/news/', '/admin/awards/', '/admin/fans/', '/admin/members/', '/admin/shirt-orders/', '/admin/partners/', '/admin/analytics/', '/admin/staff/', '/admin/activity/', '/admin/backup/', '/admin/tickets/scan/', '/admin/kitchen/']) {
+  for (const path of ['/admin/matches/', '/admin/match-centre/', '/admin/predictions/', '/admin/commentary/', '/admin/news/', '/admin/awards/', '/admin/fans/', '/admin/members/', '/admin/shirt-orders/', '/admin/partners/', '/admin/analytics/', '/admin/staff/', '/admin/activity/', '/admin/backup/', '/admin/tickets/scan/']) {
     const r = await call(cookie, path);
     assert.equal(r.status, 200, path);
   }
@@ -202,9 +203,9 @@ test('in-seat food orders: the Matchday Operations Manager can view and update; 
   assert.ok(Array.isArray(d.orders) && typeof d.today.orders === 'number');
   assert.equal((await call(c, '/api/admin/food-orders', 'POST', { id: 'x', status: 'bogus' })).status, 400);
   assert.equal((await call(c, '/api/admin/food-orders', 'POST', { id: 'LS-FOOD-NOPE', status: 'DELIVERED' })).status, 404);
-  assert.equal((await call(c, '/admin/food-orders/')).status, 200);
+  assert.equal((await call(c, '/admin/food-orders/')).status, 302, 'opens on MatchDay Kitchen');
   assert.equal((await call(await staff('commercial_manager'), '/api/admin/food-orders')).status, 403, 'not Commercial');
   const fr = await staff('fan_support');
   assert.equal((await call(fr, '/api/admin/food-orders')).status, 403);
-  assert.equal((await call(fr, '/admin/food-orders/')).status, 403);
+  assert.equal((await call(fr, '/admin/food-orders/')).status, 302, 'MatchDay Kitchen has its own login');
 });

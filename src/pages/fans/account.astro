@@ -21,6 +21,11 @@ import FanAuthShell from '../../components/fans/FanAuthShell.astro';
         <p class="acc-small">Show this card at the club when asked. It is only valid for the season shown.</p>
       </section>
       <div class="acc-mem" id="memStatus" hidden></div>
+      <section id="foodBox" aria-labelledby="foodH" hidden>
+        <h2 class="acc-h" id="foodH">My food orders</h2>
+        <ul class="food-list" id="foodList"></ul>
+      </section>
+
       <section class="rw-box" id="rwBox" aria-labelledby="rwH" hidden>
         <h2 class="acc-h" id="rwH">Lobi Stars Rewards</h2>
         <div id="rwBody"></div>
@@ -254,4 +259,25 @@ import FanAuthShell from '../../components/fans/FanAuthShell.astro';
   }
   load();
 })();
+</script>
+
+<style>
+  .food-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+  .food-list :global(li) { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(127, 127, 127, .25); }
+  .food-list :global(a) { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+
+<script>
+  // My food orders: the orders this fan sent to MatchDay Kitchen from this website (number and latest status only).
+  const WORDS: Record<string, string> = { awaiting_payment: 'Waiting for payment', paid: 'Paid', preparing: 'Being prepared', ready: 'Ready', on_the_way: 'On the way', delivered: 'Delivered', collected: 'Collected', cancelled: 'Cancelled', refunded: 'Refunded' };
+  fetch('/api/matchday-food/order?mine=1', { cache: 'no-store' }).then(r => r.json()).then((d: { orders: { partner_ref: string; reference: string; status: string; updated_at: string }[] }) => {
+    if (!d.orders?.length) return;
+    for (const o of d.orders) {
+      const li = document.createElement('li'), t = document.createElement('span'), a = document.createElement('a');
+      t.textContent = `${o.partner_ref}: ${WORDS[o.status] || o.status} (${new Date(o.updated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' })})`;
+      a.href = `/matchday-food/thanks/?ref=${encodeURIComponent(o.reference)}`; a.textContent = 'Follow this order';
+      li.append(t, a); document.getElementById('foodList')!.append(li);
+    }
+    document.getElementById('foodBox')!.hidden = false;
+  }).catch(() => {});
 </script>

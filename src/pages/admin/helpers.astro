@@ -10,7 +10,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <AdminNav current="helpers" />
     <div class="stag">Commerce</div>
     <h1 class="stitle">Matchday <span class="r">Helpers</span></h1>
-    <p class="muted hp-lede">Make a login for each gate or kitchen helper for one match. They see only their own screen (the ticket scanner or the Kitchen order board), stay signed in all day on their phone, and their login stops at <strong>23:59 on match day</strong>. Every scan and kitchen step records their name.</p>
+    <p class="muted hp-lede">Make a login for each gate or kitchen helper for one match. They see only their own screen (the ticket scanner), stay signed in all day on their phone, and their login stops at <strong>23:59 on match day</strong>. Every scan and kitchen step records their name.</p>
     <p class="hp-msg" id="msg" role="status" aria-live="polite" hidden></p>
 
     <form class="panel hp-form" id="f">
@@ -21,7 +21,6 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         <label>Match<select class="form-sel" name="eventId" id="match" required></select></label>
         <fieldset><legend>Screen</legend>
           <label class="hp-radio"><input type="radio" name="kind" value="gate" checked /> 🎟️ Gate ticket scanner</label>
-          <label class="hp-radio"><input type="radio" name="kind" value="kitchen" /> 🍳 Kitchen order board</label>
         </fieldset>
         <label>Finish time (optional; normally 23:59 on match day)<input class="form-inp" name="endsAt" type="datetime-local" /></label>
       </div>

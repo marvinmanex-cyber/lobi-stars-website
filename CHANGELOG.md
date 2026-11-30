@@ -8,6 +8,14 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-11-30: food orders through MatchDay Kitchen (ready, not shown to fans yet)
+
+- New page **/matchday-food/**: the MatchDay Kitchen menu with its live prices; the order is sent to MatchDay Kitchen, which takes the payment, cooks and delivers. Not linked from the website and hidden from Google until the shared secrets and the kitchen's Paystack key are in (HANDOVER-TODO A46).
+- Fan account: **My food orders** (only number, status and a tracking link are kept here).
+- Admin: the food pages (Kitchen Screen, Live Order Board, Alerts, Orders, Analytics, Menu) are gone from the side menu; their old addresses open the same page on matchdaykitchen.com.ng. New kitchen helpers are made there; gate helpers are unchanged.
+- The old food checkout and WhatsApp order on this site answer "moved". Old food orders and tables are kept; nothing was deleted. Ticket payments and logins are unchanged.
+- Privacy policy: a sentence on what is shared with MatchDay Kitchen.
+
 ## 2026-11-29: website builder updated (security)
 
 - Astro updated to 7.4.13, which closes the published security reports (0 left). Nothing changes for staff or fans.

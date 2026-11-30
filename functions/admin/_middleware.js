@@ -4,12 +4,26 @@ import { withSecurityHeaders } from '../api/_lib/securityHeaders.js';
 import { ADMIN_PAGE_HEADERS, securitySettings } from '../api/_lib/adminSecurity.js';
 import { helperMayOpen } from '../api/_lib/helpers.js';
 
+// Where each old food screen went on MatchDay Kitchen (the matching page there).
+const MDK = 'https://matchdaykitchen.com.ng/admin';
+const MDK_ADMIN = [
+  [/^\/admin\/kitchen(\/|$)/, `${MDK}/food-orders/live/`],
+  [/^\/admin\/food-orders\/live(\/|$)/, `${MDK}/food-orders/live/`],
+  [/^\/admin\/food-orders\/kitchen-alerts(\/|$)/, `${MDK}/food-orders/kitchen-alerts/`],
+  [/^\/admin\/food-orders\/analytics(\/|$)/, `${MDK}/food-orders/analytics/`],
+  [/^\/admin\/food-orders\/menu(\/|$)/, `${MDK}/food-orders/menu/`],
+  [/^\/admin\/food-orders(\/|$)/, `${MDK}/food-orders/`],
+  [/^\/admin\/matchday-kitchen(\/|$)/, `${MDK}/matchday-kitchen/`],
+];
+
 // Every /admin page (the CMS, Manage Matches, Analytics...) needs a staff
 // login. Visitors without a valid staff cookie are sent to /admin/login, and
 // staff are only let into the screens their role allows (others see a
 // friendly "You don't have access" page).
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
+  // The kitchen moved to its own website (30 Nov 2026): the old food screens open there (signed-in staff only; see the checks below).
+  const moved = MDK_ADMIN.find(([re]) => re.test(url.pathname));
   // The login page and the invite / password-reset page (the emailed link is the key) open without signing in.
   const isLoginPage = /^\/admin\/(login|invite)\/?$/.test(url.pathname);
   const admin = isLoginPage ? null : await getAdmin(request, env);
@@ -33,6 +47,8 @@ export async function onRequest({ request, env, next }) {
     return new Response(null, { status: 302, headers: { Location: new URL(`/admin/account/?must=${admin.restrict}`, url).toString(), 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
   }
   if (admin) await loadRoles(env.DB);
+  // After the sign-in checks, so a visitor still meets the login first.
+  if (admin && moved) return new Response(null, { status: 302, headers: { Location: moved[1], 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
   if (admin && !allowedPath(admin, url.pathname)) {
     const h = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
     adminHeaders(h);

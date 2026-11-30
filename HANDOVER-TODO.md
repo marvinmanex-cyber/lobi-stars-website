@@ -360,3 +360,13 @@ Full steps and ready-to-send emails: **Free-SEO-Steps-for-Lobi-Stars.docx** in t
     on the homepage in Google's lab test (accessibility, best practices and
     SEO 96-100). Keep it fast by uploading photos through the CMS (they are
     resized automatically) and avoiding very large homepage images or videos.
+
+## A46. Food orders through MatchDay Kitchen (30 Nov 2026)
+
+Built and switched off. To switch on, in this order:
+
+1. MatchDay Kitchen: add its Paystack key.
+2. Make three secrets (one per line) with: `node -e "for(let i=0;i<3;i++)console.log(require('crypto').randomBytes(32).toString('hex'))"`. Never send them by chat or email.
+3. Cloudflare › lobi-stars-website › Settings › Variables and Secrets: `MDK_PARTNER_KEY_ID` = lobistars, `MDK_PARTNER_SECRET`, `LSFC_WEBHOOK_SECRET`, `LSFC_FIXTURES_TOKEN`.
+4. The same values in the kitchen's Cloudflare account, plus the addresses in its README ("Lobi Stars orders").
+5. One small real order as a test, then ask the website manager to add the links to /matchday-food/ and show it to Google.

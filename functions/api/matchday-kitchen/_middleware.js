@@ -5,7 +5,9 @@ import { getKitchenSession, csrfProblem, clearKitchenCookie, json } from '../_li
 // from the MatchDay Kitchen pages (same website + the session's token).
 // X-Activity: 0 (automatic refreshes) doesn't count as activity, so an idle
 // tablet still signs out.
-const OPEN = /^\/api\/matchday-kitchen\/login\/?$/;
+// The kitchen's own pages sign in here. The two MatchDay Kitchen website addresses below check their own token or
+// signature (fixtures.js, webhook.js), so they need no kitchen session.
+const OPEN = /^\/api\/matchday-kitchen\/(login|fixtures|webhook)\/?$/;
 
 export async function onRequest(context) {
   const { request, env, next, data } = context;

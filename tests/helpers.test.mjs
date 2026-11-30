@@ -45,7 +45,8 @@ test('the Matchday Operations Manager makes helpers for a match (username, PIN, 
   assert.match(g.data.username, /^gate-terver-\d{4}$/); assert.match(g.data.pin, /^\d{6}$/);
   assert.match(g.data.link, /\/helper\/\?t=[a-f0-9]{48}$/); assert.match(g.data.qr, /^data:image\/png;base64,/);
   gate = g.data;
-  const k = await api('/api/admin/helpers', 'POST', { action: 'create', name: 'Ngozi Kitchen', kind: 'kitchen', eventId }, ops);
+  const k = await api('/api/admin/helpers', 'POST', { action: 'create', name: 'Ngozi Gate', kind: 'gate', eventId }, ops);
+  assert.equal((await api('/api/admin/helpers', 'POST', { action: 'create', name: 'Kitchen Person', kind: 'kitchen', eventId }, ops)).status, 400, 'kitchen staff are made on MatchDay Kitchen');
   kitchen = k.data;
   const list = (await api('/api/admin/helpers', 'GET', null, ops)).data.helpers;
   assert.equal(list.find(h => h.username === gate.username).status, 'active');
@@ -73,18 +74,15 @@ test('a gate helper signs in with username + PIN, sees only the scanner, and the
   assert.equal((await api('/api/admin/me', 'GET', null, h)).status, 200, 'no 30-minute timeout for helpers');
 });
 
-test('a kitchen helper signs in with the one-time link and sees only the Kitchen order board', async () => {
+test('the one-time link signs a helper in once; the old kitchen screen opens on MatchDay Kitchen', async () => {
   const t = new URL(kitchen.link).searchParams.get('t');
   const l = await helperLogin({ token: t });
-  assert.equal(l.status, 200); assert.equal(l.data.screen, '/admin/kitchen/');
+  assert.equal(l.status, 200); assert.equal(l.data.screen, '/scan/');
   assert.equal((await helperLogin({ token: t })).status, 401, 'the link works once');
   const h = { Cookie: l.cookie };
-  assert.equal((await fetch(`${BASE}/admin/kitchen/`, { headers: h, redirect: 'manual' })).status, 200);
-  assert.equal((await api('/api/admin/kitchen/orders', 'GET', null, h)).status, 200);
-  assert.equal((await api('/api/admin/kitchen/settings', 'POST', {}, h)).status, 403, 'not the alert settings');
-  assert.equal((await api('/api/admin/food-orders', 'GET', null, h)).status, 403, 'no customer details');
-  const fans = await fetch(`${BASE}/admin/fans/`, { headers: h, redirect: 'manual' });
-  assert.equal(fans.status, 302); assert.match(fans.headers.get('location'), /\/admin\/kitchen\/$/);
+  for (const p of ['/api/admin/kitchen/orders', '/api/admin/food-orders']) assert.equal((await api(p, 'GET', null, h)).status, 403, p);
+  const ops2 = await fetch(`${BASE}/admin/kitchen/`, { headers: { Cookie: ops.Cookie || ops }, redirect: 'manual' });
+  assert.equal(ops2.status, 302);
 });
 
 test('helpers stop at the end time; switched off = signed out at once; 5 wrong PINs lock; a new PIN replaces the old', async () => {
@@ -104,7 +102,7 @@ test('helpers stop at the end time; switched off = signed out at once; 5 wrong P
   assert.equal((await api('/api/admin/me', 'GET', null, { Cookie: l2.cookie })).status, 401, 'finished');
   assert.match((await helperLogin({ username: gate.username, pin: gate.pin })).data.error, /match day/);
   assert.equal((await api('/api/admin/helpers', 'GET', null, ops)).data.helpers.find(x => x.id === id).status, 'expired');
-  // Lockout and a new PIN (kitchen helper).
+  // Lockout and a new PIN (second helper).
   const kid = (await api('/api/admin/helpers', 'GET', null, ops)).data.helpers.find(x => x.username === kitchen.username).id;
   for (let i = 0; i < 5; i++) await helperLogin({ username: kitchen.username, pin: '111111' });
   assert.match((await helperLogin({ username: kitchen.username, pin: kitchen.pin })).data.error, /wait 15 minutes/i);

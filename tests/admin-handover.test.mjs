@@ -62,11 +62,6 @@ const PAGES = {
   '/admin/members/': [...SA, ...FANS],
   '/admin/contact-sources/': [...SA, MA, CRM, FS],
   '/admin/rewards/': [...SA, CRM, FS],
-  '/admin/food-orders/': [...SA, OPS],
-  '/admin/food-orders/live/': [...SA, OPS],
-  '/admin/food-orders/menu/': [...SA, OPS],
-  '/admin/food-orders/analytics/': [...SA, CRM, OPS],
-  '/admin/kitchen/': [...SA, OPS, KIT],
   '/admin/tickets/': [...SA, OPS],
   '/admin/tickets/scan/': [...SA, OPS, GATE],
   '/admin/shirt-orders/': [...SA, CM],
@@ -206,6 +201,7 @@ test('every link in the admin sidebar opens', async () => {
   assert.ok(hrefs.length >= 40, `found ${hrefs.length} links`);
   const broken = [];
   for (const href of hrefs) {
+    if (/^https:/.test(href)) continue; // other websites (MatchDay Kitchen)
     const path = href.split('#')[0] || '/admin/';
     const r = await fetch(BASE + path, { headers: { Cookie: cookies.owner } });
     if (r.status !== 200) broken.push(`${href}: ${r.status}`);

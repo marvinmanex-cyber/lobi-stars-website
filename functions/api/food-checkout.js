@@ -20,6 +20,8 @@ import { raiseFoodAlert } from './_lib/foodAlerts.js';
 // from the server's menu only (never from the browser). The order becomes
 // PAID only when the server has confirmed the payment with Paystack.
 export async function onRequestPost({ request, env, waitUntil }) {
+  // MatchDay Kitchen takes every food order since 30 Nov 2026 (a fan who still has an old page is sent there).
+  if (env.KITCHEN_HERE !== '1') return Response.json({ error: 'Food is ordered on MatchDay Kitchen now: matchdaykitchen.com.ng/kitchen.', code: 'moved' }, { status: 410 });
   let body;
   try { body = await request.json(); } catch { return Response.json({ error: 'Invalid JSON body' }, { status: 400 }); }
   const s = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');

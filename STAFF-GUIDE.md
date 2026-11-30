@@ -5464,3 +5464,7 @@ notes**; keep such files inside the club.
 - **At half-time:** press **Half-time sheet** and show it to the coach, or send it on WhatsApp.
 - **When the analysis is marked Final,** coach accounts see it marked **New**.
 - **Watch this block:** appears once the match video and its kick-off time are added in Match Setup.
+
+## Food orders are on MatchDay Kitchen (30 Nov 2026)
+
+The kitchen runs on **matchdaykitchen.com.ng**: orders, menu, prices, alerts, staff and refunds. In this admin, use **MatchDay Kitchen** in the side menu to open it (it has its own login). Old food addresses here open the matching page there. Kitchen staff accounts are made there; Matchday Helpers here is for gate staff only. A fan asking about a food order: look it up on MatchDay Kitchen, not here.

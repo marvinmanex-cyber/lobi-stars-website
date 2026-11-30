@@ -23,6 +23,8 @@ const clean = (v, n) => (typeof v === 'string' ? v.replace(/<[^>]*>/g, '').repla
 // club number. Staff then confirm it, take payment and mark it paid.
 // "website" is a hidden trap field: robots fill it in, people never see it.
 export async function onRequestPost({ request, env, waitUntil }) {
+  // MatchDay Kitchen takes every food order since 30 Nov 2026 (a fan who still has an old page is sent there).
+  if (env.KITCHEN_HERE !== '1') return Response.json({ error: 'Food is ordered on MatchDay Kitchen now: matchdaykitchen.com.ng/kitchen.', code: 'moved' }, { status: 410 });
   let b;
   try { b = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
   b = b || {};

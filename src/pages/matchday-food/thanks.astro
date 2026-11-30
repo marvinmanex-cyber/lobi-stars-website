@@ -1,0 +1,64 @@
+---
+// After paying for food: the order's progress, straight from MatchDay Kitchen. (/matchday-food/thanks/?ref=mdk_…)
+import Layout from '../../layouts/Layout.astro';
+const steps = [['awaiting_payment', 'Waiting for payment'], ['paid', 'Paid'], ['preparing', 'Preparing'], ['ready', 'Ready'], ['on_the_way', 'On the way'], ['delivered', 'Delivered']];
+---
+<Layout title="Your food order | Lobi Stars FC" description="Follow your food order." noindex>
+  <section class="mt"><div class="wrap">
+    <h1 class="stitle">Your <span class="r">food order</span></h1>
+    <p class="mt-by">Food by MatchDay Kitchen</p>
+    <p id="mtMsg" class="mt-msg" role="status" aria-live="polite">Checking your order…</p>
+    <div id="mtOrder" hidden>
+      <p>Order <b id="mtRef"></b></p>
+      <ol class="mt-steps" id="mtSteps" aria-label="Order progress">{steps.map(([k, l]) => <li data-k={k}>{l}</li>)}</ol>
+      <div id="mtItems"></div>
+      <p class="mt-total">Total <b id="mtTotal"></b></p>
+      <p id="mtWhere"></p>
+      <a class="mt-btn" id="mtTrack" target="_blank" rel="noopener" hidden>Track on MatchDay Kitchen ↗</a>
+    </div>
+    <p><a href="/matchday-food/">Order more food</a></p>
+  </div></section>
+  <style>
+    .mt { padding: 26px 0 60px; } .mt .wrap { max-width: 720px; } .mt-by { color: #475467; }
+    .mt-msg { padding: 12px 16px; border-radius: 12px; background: #0B2545; color: #fff; font-weight: 600; }
+    .mt-steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 0; margin: 14px 0; }
+    .mt-steps li { padding: 10px 6px; border-radius: 10px; background: #E9EDF2; text-align: center; font-size: 14px; font-weight: 600; } .mt-steps li.done { background: #0E7A26; color: #fff; } .mt-steps li.now { outline: 3px solid #C8102E; }
+    .mt-total { font-size: 20px; } .mt-btn { display: inline-flex; min-height: 48px; align-items: center; padding: 0 18px; border-radius: 10px; background: #C8102E; color: #fff; text-decoration: none; font-weight: 700; }
+    @media (max-width: 600px) { .mt-steps { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+  const naira = (n: number) => '₦' + Math.round(n).toLocaleString('en-NG');
+  const ref = new URLSearchParams(location.search).get('ref') || '';
+  const ORDER = ['awaiting_payment', 'paid', 'preparing', 'ready', 'on_the_way', 'delivered', 'collected'];
+  let tries = 0, done = false, timer = 0;
+  const msg = (t: string) => { const e = document.getElementById('mtMsg')!; e.textContent = t; };
+  function show(o: any) {
+    $('mtOrder').hidden = false;
+    $('mtRef').textContent = o.orderId || o.reference || '';
+    const at = o.status === 'collected' ? 'delivered' : o.status, i = ORDER.indexOf(at);
+    document.querySelectorAll<HTMLElement>('#mtSteps li').forEach((li, k) => { li.classList.toggle('done', i >= 0 && k <= Math.min(i, 5)); li.classList.toggle('now', k === i && i < 5); });
+    $('mtItems').innerHTML = (o.items || []).length ? `<ul>${o.items.map((x: any) => `<li>${esc(x.qty)} × ${esc(x.name)} – ${naira(x.qty * x.price)}</li>`).join('')}</ul>` : '';
+    $('mtTotal').textContent = o.total ? naira(o.total) : '';
+    const f = o.fulfilment; $('mtWhere').textContent = f ? (f.type === 'collect' ? `Collect at ${f.collectPoint || 'the pickup point'}` : [f.stand, f.seat].filter(Boolean).join(', ')) : '';
+    const t = $('mtTrack') as HTMLAnchorElement; t.hidden = !o.trackingUrl; if (o.trackingUrl) t.href = o.trackingUrl;
+    msg(o.status === 'cancelled' ? 'This order was cancelled. If you paid, MatchDay Kitchen will refund you.' : o.status === 'refunded' ? 'This order was refunded.' : o.status === 'awaiting_payment' ? 'Waiting for payment confirmation…' : o.status === 'paid' ? 'Paid. The kitchen has your order.' : o.status === 'preparing' ? 'Your food is being prepared.' : o.status === 'ready' ? (f && f.type === 'collect' ? 'Ready to collect.' : 'Ready. It will be on its way soon.') : o.status === 'on_the_way' ? 'On the way to your seat.' : 'Delivered. Enjoy the match!');
+    done = ['delivered', 'collected', 'cancelled', 'refunded'].includes(o.status);
+  }
+  async function poll() {
+    tries++;
+    try {
+      const r = await fetch(`/api/matchday-food/order?ref=${encodeURIComponent(ref)}`, { cache: 'no-store' });
+      const d = await r.json();
+      if (r.ok && d.order) { if (d.order.items || !document.getElementById('mtOrder')!.hidden) show(d.order); else { $('mtOrder').hidden = false; $('mtRef').textContent = d.order.reference; show(d.order); } if (d.order.status === 'awaiting_payment' && tries >= 6) msg('If you paid, your order is safe. Contact MatchDay Kitchen on WhatsApp +234 708 009 4985.'); return; }
+      if (tries >= 6) msg('If you paid, your order is safe. Contact MatchDay Kitchen on WhatsApp +234 708 009 4985.');
+    } catch { if (tries >= 6) msg('We could not check your order just now. If you paid, your order is safe. WhatsApp: +234 708 009 4985.'); }
+  }
+  if (/^mdk_[0-9a-f]{32}$/.test(ref)) {
+    poll();
+    timer = window.setInterval(() => { if (done) { clearInterval(timer); return; } if (document.visibilityState === 'visible') poll(); }, 20000);
+  } else msg('This link is not complete. Open your order from the food page, or message MatchDay Kitchen on WhatsApp +234 708 009 4985.');
+</script>

@@ -25,3 +25,9 @@ backups/
 *.export.json
 ticketing-export*.json
 ticketing-report*.json
+
+# Food data exported for MatchDay Kitchen: personal details, never in the project
+lobistars-export/
+
+# Private notes (sales totals): kept on this computer only
+MIGRATION_NOTES.md
