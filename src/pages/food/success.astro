@@ -18,8 +18,7 @@ import Layout from '../../layouts/Layout.astro';
   if (!reference) { msg.textContent = 'No payment reference was provided.'; return; }
   try {
     const d = await (await fetch('/api/food-verify?reference=' + encodeURIComponent(reference))).json();
-    if (d.redirect) { location.replace(d.redirect); return; }
-    msg.textContent = d.error || 'Your order could not be found. If you were charged, contact the club with this reference: ' + reference;
+    msg.textContent = d.ok ? 'Thank you. If you paid, your order is with the kitchen. Open it from the order page you ordered on, or from your email. Need help? Contact the club with this reference: ' + reference : d.error || 'Something went wrong. Please refresh this page.';
   } catch { msg.textContent = 'Network problem. Please refresh this page.'; }
 })();
 </script>
