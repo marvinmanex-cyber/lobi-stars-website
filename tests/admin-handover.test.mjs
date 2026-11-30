@@ -87,10 +87,6 @@ const APIS = {
   '/api/admin/members': [...SA, ...FANS],
   '/api/admin/contact-sources?range=7d': [...SA, MA, CRM, FS],
   '/api/admin/rewards': [...SA, CRM, FS],
-  '/api/admin/food-orders': [...SA, OPS],
-  '/api/admin/food-menu': [...SA, OPS],
-  '/api/admin/food-analytics?range=7d': [...SA, CRM, OPS],
-  '/api/admin/kitchen/orders': [...SA, OPS, KIT],
   '/api/admin/tickets': [...SA, OPS],
   '/api/admin/shirt-orders': [...SA, CM],
   '/api/admin/partner-reports': [...SA, CM],
@@ -169,7 +165,7 @@ test('roles: every admin API answers for exactly the right roles (403 otherwise)
   // Roles that can only look cannot change anything there.
   for (const [role, path] of [['content_editor', '/api/admin/events'], ['media_editor', '/api/admin/events'], ['broadcast_operator', '/api/admin/events'],
     ['broadcast_operator', '/api/admin/fan-alerts'], ['fan_support', '/api/admin/rewards/catalogue'], ['fan_support', '/api/admin/rewards/member'],
-    ['commercial_manager', '/api/admin/contact-source-defs'], ['kitchen_staff', '/api/admin/kitchen/settings'], ['media_contributor', '/api/admin/league/teams'],
+    ['commercial_manager', '/api/admin/contact-source-defs'], ['media_contributor', '/api/admin/league/teams'],
     ['crm_manager', '/api/admin/league/teams'], ['matchday_admin', '/api/admin/tickets']]) {
     assert.equal((await as(role, path, 'POST')).status, 403, `${role} POST ${path}`);
   }

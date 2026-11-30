@@ -11,7 +11,7 @@ in HANDOVER-TODO.md.
 ## 2026-11-30: the kitchen's back office is off this website
 
 - Owner's decision: MatchDay Kitchen runs on its own, with no shared secrets. The food order page made earlier today (below) was taken out; **/matchday-food/** opens MatchDay Kitchen.
-- Food buttons, **/kitchen** and **/food** go straight to MatchDay Kitchen. Old order-tracking links still work.
+- Food buttons, **/kitchen** and **/food** (seat QR codes too) go straight to MatchDay Kitchen. Old order-tracking links still work.
 - Admin: food alerts, pop-ups and sounds, and the food card on the dashboard, are gone. The old food and kitchen staff routes answer "moved". **MatchDay Kitchen** in the menu opens the kitchen's own admin.
 - Nothing was deleted: old food tables are kept. Ticket payments and logins are unchanged.
 

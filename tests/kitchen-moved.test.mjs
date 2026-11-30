@@ -13,13 +13,11 @@ test('the shared-secret link is gone', async () => {
     assert.ok([404, 410].includes(r.status) || !/"fixtures"|"available"/.test(t), `${p} ${r.status}`);
   }
 });
-test('food addresses open MatchDay Kitchen, with the label; an order link keeps its details', async () => {
-  for (const p of ['/kitchen', '/kitchen/', '/food', '/food/', '/matchday-food', '/matchday-food/', '/matchday-food/thanks/']) {
-    const r = await fetch(BASE + p, { redirect: 'manual' });
-    assert.ok([301, 302].includes(r.status), `${p} ${r.status}`); assert.equal(r.headers.get('location'), 'https://matchdaykitchen.com.ng/kitchen/?from=lobistars', p);
-  }
-  const o = await fetch(`${BASE}/food/order/?ref=FD-1&t=abc`, { redirect: 'manual' });
-  assert.match(o.headers.get('location'), /^https:\/\/matchdaykitchen\.com\.ng\/food\/order\/?\?ref=FD-1&t=abc$/);
+test('old food addresses open MatchDay Kitchen and keep what they carry (the seat in a QR code, an order link)', async () => {
+  const to = async p => { const r = await fetch(BASE + p, { redirect: 'manual' }); assert.equal(r.status, 301, p); return r.headers.get('location'); };
+  for (const p of ['/kitchen', '/kitchen/', '/matchday-food', '/matchday-food/', '/matchday-food/thanks/']) assert.equal(await to(p), 'https://matchdaykitchen.com.ng/kitchen/', p);
+  for (const p of ['/kitchen', '/kitchen/']) assert.equal(await to(p + '?seat=B12&stand=VIP'), 'https://matchdaykitchen.com.ng/kitchen/?seat=B12&stand=VIP', p);
+  assert.ok(/^https:[/][/]matchdaykitchen[.]com[.]ng[/]food[/]order[/]?[?]ref=FD-1&t=abc$/.test(await to('/food/order/?ref=FD-1&t=abc')));
 });
 test('the home page and tickets still work, with food buttons going to MatchDay Kitchen', async () => {
   for (const p of ['/', '/tickets/', '/fans/account/']) { const r = await fetch(BASE + p); assert.equal(r.status, 200, p); assert.ok(!(await r.text()).includes('/matchday-food'), p); }

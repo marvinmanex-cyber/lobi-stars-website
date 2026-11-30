@@ -215,4 +215,4 @@ Without the key, emails are skipped (and logged); everything else works.
 
 ## Food on match day
 
-Food is ordered on MatchDay Kitchen (https://matchdaykitchen.com.ng), a separate website with its own code, database, staff and payments. Nothing is shared: every food button and old address here opens it with `?from=lobistars` (a label for the kitchen's reports). The old kitchen code here is switched off (its routes answer 410); `KITCHEN_HERE=1` would bring it back.
+Food is ordered on MatchDay Kitchen (https://matchdaykitchen.com.ng), a separate website with its own code, database, staff and payments. Nothing is shared: every old address here opens it, and the food buttons add `?from=lobistars` (a label for the kitchen's reports). The old kitchen code here is switched off (its routes answer 410); `KITCHEN_HERE=1` would bring it back.

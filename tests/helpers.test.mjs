@@ -67,7 +67,7 @@ test('a gate helper signs in with username + PIN, sees only the scanner, and the
   // Nothing else opens.
   const dash = await fetch(`${BASE}/admin/dashboard/`, { headers: h, redirect: 'manual' });
   assert.equal(dash.status, 302); assert.match(dash.headers.get('location'), /\/scan\/$/);
-  for (const p of ['/api/admin/dashboard', '/api/admin/fans', '/api/admin/notifications', '/api/admin/account', '/api/admin/kitchen/orders']) assert.equal((await api(p, 'GET', null, h)).status, 403, p);
+  for (const p of ['/api/admin/dashboard', '/api/admin/fans', '/api/admin/notifications', '/api/admin/account']) assert.equal((await api(p, 'GET', null, h)).status, 403, p);
   // A whole match day without touching the phone: still signed in.
   const sid = l.cookie.split('.')[1];
   localSql(`UPDATE admin_sessions SET last_seen = ${Date.now() - 3 * 3600e3} WHERE id = '${sid}'`);
@@ -80,7 +80,7 @@ test('the one-time link signs a helper in once; the old kitchen screen opens on 
   assert.equal(l.status, 200); assert.equal(l.data.screen, '/scan/');
   assert.equal((await helperLogin({ token: t })).status, 401, 'the link works once');
   const h = { Cookie: l.cookie };
-  for (const p of ['/api/admin/kitchen/orders', '/api/admin/food-orders']) assert.equal((await api(p, 'GET', null, h)).status, 403, p);
+  for (const p of ['/api/admin/kitchen/orders', '/api/admin/food-orders']) assert.equal((await api(p, 'GET', null, h)).status, 410, p);
   const ops2 = await fetch(`${BASE}/admin/kitchen/`, { headers: { Cookie: ops.Cookie || ops }, redirect: 'manual' });
   assert.equal(ops2.status, 302);
 });

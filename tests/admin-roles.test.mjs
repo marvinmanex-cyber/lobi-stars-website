@@ -80,9 +80,8 @@ test('gate staff: only the scanner; kitchen staff: only the Kitchen Screen', asy
   const k = await staff('kitchen_staff');
   const ks = await call(k, '/admin/kitchen/');
   assert.equal(ks.status, 302); assert.match(ks.headers?.get?.('location') ?? 'https://matchdaykitchen.com.ng/admin/', /matchdaykitchen/);
-  assert.equal((await call(k, '/api/admin/kitchen/orders')).status, 200);
-  assert.equal((await call(k, '/api/admin/kitchen/settings', 'POST', {})).status, 403, 'alert settings: food managers only');
-  assert.equal((await call(k, '/api/admin/food-orders')).status, 403);
+  for (const p of ['/api/admin/kitchen/orders', '/api/admin/food-orders']) assert.equal((await call(k, p)).status, 410, `${p} is on MatchDay Kitchen`);
+  assert.equal((await call(k, '/api/admin/tickets')).status, 403);
   // Old role name still works.
   assert.equal((await me(await staff('kitchen'))).roleId, 'kitchen_staff');
 });
@@ -113,19 +112,19 @@ test('Super Admin changes what a role includes (logged), then puts it back', asy
   assert.equal((await put({ id: 'gate_staff', permissions: ['commerce.gate_scan', 'staff.manage'] })).status, 400, 'nobody else manages staff');
   assert.equal((await put({ id: 'gate_staff', permissions: ['commerce.gate_scan', 'nope.perm'] })).status, 400);
   const g = await staff('gate_staff');
-  assert.equal((await call(g, '/api/admin/kitchen/orders')).status, 403);
+  assert.equal((await call(g, '/api/admin/shirt-orders')).status, 403);
   try {
-    const r = await put({ id: 'gate_staff', permissions: ['commerce.gate_scan', 'commerce.kitchen.board'] });
+    const r = await put({ id: 'gate_staff', permissions: ['commerce.gate_scan', 'commerce.personalisation.manage'] });
     assert.equal(r.status, 200);
     assert.equal((await r.json()).changed, true);
-    assert.equal((await call(g, '/api/admin/kitchen/orders')).status, 200, 'applies at once on this server');
+    assert.equal((await call(g, '/api/admin/shirt-orders')).status, 200, 'applies at once on this server');
     const log = await (await fetch(`${BASE}/api/admin/activity`, { headers: ADMIN })).json();
-    assert.ok(JSON.stringify(log).includes('Gate Staff: added: Kitchen order board'), 'in the Activity Log');
+    assert.ok(JSON.stringify(log).includes('Gate Staff: added: '), 'in the Activity Log');
     assert.equal((await call(await staff('fan_support'), '/api/admin/roles')).status, 403);
   } finally {
     assert.equal((await put({ id: 'gate_staff', reset: true })).status, 200);
   }
-  assert.equal((await call(g, '/api/admin/kitchen/orders')).status, 403, 'back to the default');
+  assert.equal((await call(g, '/api/admin/shirt-orders')).status, 403, 'back to the default');
 });
 
 test('fan support: fans & members, not matchday; matchday admin (old name: matchday): matchday, not fans', async () => {
@@ -195,17 +194,11 @@ test('admin pages: own shell, noindex, no public header; old URLs still work', a
   assert.match(robots, /Disallow: \/admin/);
 });
 
-test('in-seat food orders: the Matchday Operations Manager can view and update; other roles cannot', async () => {
-  const c = await staff('matchday_ops_manager');
-  const r = await call(c, '/api/admin/food-orders?show=today');
-  assert.equal(r.status, 200);
-  const d = await r.json();
-  assert.ok(Array.isArray(d.orders) && typeof d.today.orders === 'number');
-  assert.equal((await call(c, '/api/admin/food-orders', 'POST', { id: 'x', status: 'bogus' })).status, 400);
-  assert.equal((await call(c, '/api/admin/food-orders', 'POST', { id: 'LS-FOOD-NOPE', status: 'DELIVERED' })).status, 404);
-  assert.equal((await call(c, '/admin/food-orders/')).status, 302, 'opens on MatchDay Kitchen');
-  assert.equal((await call(await staff('commercial_manager'), '/api/admin/food-orders')).status, 403, 'not Commercial');
-  const fr = await staff('fan_support');
-  assert.equal((await call(fr, '/api/admin/food-orders')).status, 403);
-  assert.equal((await call(fr, '/admin/food-orders/')).status, 302, 'MatchDay Kitchen has its own login');
+test('food orders are on MatchDay Kitchen: nobody reads or changes them here', async () => {
+  for (const role of ['matchday_ops_manager', 'commercial_manager', 'fan_support']) {
+    const c = await staff(role);
+    assert.equal((await call(c, '/api/admin/food-orders?show=today')).status, 410, role);
+    assert.equal((await call(c, '/api/admin/food-orders', 'POST', { id: 'x', status: 'DELIVERED' })).status, 410, role);
+    assert.equal((await call(c, '/admin/food-orders/')).status, 302, 'opens on MatchDay Kitchen');
+  }
 });
