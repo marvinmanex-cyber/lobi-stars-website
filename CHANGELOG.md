@@ -8,7 +8,14 @@ in HANDOVER-TODO.md.
 
 ---
 
-## 2026-11-30: food orders through MatchDay Kitchen (ready, not shown to fans yet)
+## 2026-11-30: the kitchen's back office is off this website
+
+- Owner's decision: MatchDay Kitchen runs on its own, with no shared secrets. The food order page made earlier today (below) was taken out; **/matchday-food/** opens MatchDay Kitchen.
+- Food buttons, **/kitchen** and **/food** go straight to MatchDay Kitchen. Old order-tracking links still work.
+- Admin: food alerts, pop-ups and sounds, and the food card on the dashboard, are gone. The old food and kitchen staff routes answer "moved". **MatchDay Kitchen** in the menu opens the kitchen's own admin.
+- Nothing was deleted: old food tables are kept. Ticket payments and logins are unchanged.
+
+## 2026-11-30: food orders through MatchDay Kitchen (taken out later the same day, see above)
 
 - New page **/matchday-food/**: the MatchDay Kitchen menu with its live prices; the order is sent to MatchDay Kitchen, which takes the payment, cooks and delivers. Not linked from the website and hidden from Google until the shared secrets and the kitchen's Paystack key are in (HANDOVER-TODO A46).
 - Fan account: **My food orders** (only number, status and a tracking link are kept here).

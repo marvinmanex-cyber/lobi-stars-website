@@ -215,10 +215,4 @@ Without the key, emails are skipped (and logged); everything else works.
 
 ## Food on match day
 
-Fans can order food on this site (**/matchday-food/**), but MatchDay Kitchen (https://matchdaykitchen.com.ng) owns the menu, prices, orders and payments. This site only:
-
-- shows the menu and kitchen status (`functions/api/matchday-food/data.js`, read from MatchDay Kitchen at most once a minute),
-- sends the order there, signed, with item ids and quantities only (`checkout.js`), and
-- keeps the order's number and status (`functions/api/matchday-kitchen/webhook.js`, table `mdk_orders`).
-
-Settings (names in `.env.example`): the two sites share three secrets. `LSFC_FIXTURES_TOKEN` also guards `GET /api/matchday-kitchen/fixtures`, which MatchDay Kitchen reads to open around home matches. Never put the values in the code; they are set in Cloudflare. A fan's old food links forward to MatchDay Kitchen. The admin's food screens open on MatchDay Kitchen.
+Food is ordered on MatchDay Kitchen (https://matchdaykitchen.com.ng), a separate website with its own code, database, staff and payments. Nothing is shared: every food button and old address here opens it with `?from=lobistars` (a label for the kitchen's reports). The old kitchen code here is switched off (its routes answer 410); `KITCHEN_HERE=1` would bring it back.

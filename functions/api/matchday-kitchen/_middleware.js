@@ -5,13 +5,13 @@ import { getKitchenSession, csrfProblem, clearKitchenCookie, json } from '../_li
 // from the MatchDay Kitchen pages (same website + the session's token).
 // X-Activity: 0 (automatic refreshes) doesn't count as activity, so an idle
 // tablet still signs out.
-// The kitchen's own pages sign in here. The two MatchDay Kitchen website addresses below check their own token or
-// signature (fixtures.js, webhook.js), so they need no kitchen session.
-const OPEN = /^\/api\/matchday-kitchen\/(login|fixtures|webhook)\/?$/;
+const OPEN = /^\/api\/matchday-kitchen\/login\/?$/;
 
 export async function onRequest(context) {
   const { request, env, next, data } = context;
   const url = new URL(request.url);
+  // The staff app moved to matchdaykitchen.com.ng (29 Nov 2026): nobody signs in here any more.
+  if (env.KITCHEN_HERE !== '1') return json({ error: 'The staff app is on matchdaykitchen.com.ng/matchday-kitchen/ now.', code: 'moved' }, 410);
   if (OPEN.test(url.pathname)) return next();
   const session = await getKitchenSession(request, env, { touch: request.headers.get('X-Activity') !== '0' });
   if (!session) return json({ error: 'Please sign in to MatchDay Kitchen again.', signedOut: true }, 401, { 'Set-Cookie': clearKitchenCookie() });

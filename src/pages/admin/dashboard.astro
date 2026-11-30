@@ -97,7 +97,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     document.querySelector('.db-hero, h1')?.after(n);
   });
   // Kitchen accounts go straight to the Kitchen Screen.
-  document.addEventListener('ls:admin', e => { const d = (e as CustomEvent).detail; if (d.roleId === 'kitchen_staff') location.replace('/admin/kitchen/'); else if (d.roleId === 'gate_staff') location.replace('/scan/'); });
+  document.addEventListener('ls:admin', e => { const d = (e as CustomEvent).detail; if (d.roleId === 'kitchen_staff') location.replace('/admin/account/'); else if (d.roleId === 'gate_staff') location.replace('/scan/'); });
 
   const chg = (c: number | null | undefined, label: string) => c == null ? '' : `<span class="db-chg ${c > 0 ? 'up' : c < 0 ? 'down' : 'flat'}" aria-label="${c > 0 ? 'up' : c < 0 ? 'down' : 'no change'} ${Math.abs(c)}% ${label}">${c > 0 ? '▲' : c < 0 ? '▼' : '•'} ${Math.abs(c)}%</span>`;
   const card = (o: { color: string; icon: string; num: string; label: string; sub?: string; href?: string; change?: string }) =>
@@ -129,7 +129,6 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       const days = d.lastBackup ? Math.floor((Date.now() - Date.parse(String(d.lastBackup).replace(' ', 'T') + (String(d.lastBackup).includes('Z') ? '' : 'Z'))) / 864e5) : null;
       if (days === null || days >= 30) cards.push(card({ color: '#DC2626', icon: '💾', num: days === null ? 'Never' : `${days} days`, label: 'Since the last data backup', sub: 'Download a backup now (Settings › Data Backup)', href: '/admin/backup/' }));
     }
-    if (d.food) cards.push(card({ color: '#F97316', icon: '🍽️', num: fmt(d.food.orders), label: 'Food orders today (paid)', sub: `₦${fmt(Math.round(d.food.revenueKobo / 100))} · Top: ${d.food.top || '–'}`, href: d.food.href }));
     if (d.winner) cards.push(card({ color: '#EAB308', icon: '🏆', num: d.winner.name ? esc(d.winner.name) : 'No winner', label: 'Latest Predict & Win', sub: `${d.winner.match} (${d.winner.score}) · ${d.winner.name ? (d.winner.paid ? 'Prize paid' : 'Prize NOT paid yet') : 'No exact score'}`, href: d.winner.href }));
     $('cards').innerHTML = cards.join('');
     if (d.quick?.length) {

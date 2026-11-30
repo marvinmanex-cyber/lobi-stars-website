@@ -15,6 +15,10 @@ import { hasMediaCookie, getMediaSession } from '../_lib/mediaCentre.js';
 export async function onRequest({ request, env, next, waitUntil }) {
   const url = new URL(request.url);
   if (crossSiteWrite(request)) return Response.json({ error: 'This request came from another website and was refused.' }, { status: 403, headers: { 'Cache-Control': 'no-store' } });
+  // The kitchen's admin moved to matchdaykitchen.com.ng (30 Nov 2026): its routes here are off.
+  if (env.KITCHEN_HERE !== '1' && /^\/api\/admin\/(food-[a-z]+|kitchen|matchday-kitchen)(\/|$)/.test(url.pathname)) {
+    return Response.json({ error: 'The kitchen is on MatchDay Kitchen now: matchdaykitchen.com.ng/admin/food-orders/', code: 'moved' }, { status: 410, headers: { 'Cache-Control': 'no-store' } });
+  }
   const admin = await getAdmin(request, env);
   // Signing in to the admin always works, even while signed in to another staff area in the same browser.
   const signInPath = /^\/api\/admin\/(login|logout|invite|password-reset)(\/|$)/.test(url.pathname);
