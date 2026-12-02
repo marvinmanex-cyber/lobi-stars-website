@@ -8,6 +8,12 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-02: squad feed for Aeson Sports' commentary
+
+- New `GET /api/squad/feed.json`: this season's live squad (the same people as /squad, on-loan players marked "on_loan"), with the public player-page details, age (never the date of birth), this season's stats, career and honours, the two commentary notes (career highlight, interesting fact), and live coaching staff.
+- Protected by the `SQUAD_FEED_KEY` secret (header `x-feed-key`); kept for 5 minutes; browsers allowed only from aesonsports.com. The feed refuses to answer if a private detail (phone, email, date of birth, emergency or guardian details, consent, notes, evidence) ever got in.
+- /squad is unchanged. Staff need to: nothing (the owner adds the key: HANDOVER-TODO A47).
+
 ## 2026-11-30: the kitchen's back office is off this website
 
 - Owner's decision: MatchDay Kitchen runs on its own, with no shared secrets. The food order page made earlier today (below) was taken out; **/matchday-food/** opens MatchDay Kitchen.

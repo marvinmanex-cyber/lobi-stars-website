@@ -364,3 +364,11 @@ Full steps and ready-to-send emails: **Free-SEO-Steps-for-Lobi-Stars.docx** in t
 ## A46. Food orders through MatchDay Kitchen: not needed
 
 Dropped on 30 Nov 2026 (owner's decision): the kitchen runs on its own website and no shared secrets are needed.
+
+## A47. Squad feed key for Aeson Sports (2 Dec 2026)
+
+1. Make a key: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Never send it by chat or email.
+2. Cloudflare › Workers & Pages › lobi-stars-website › Settings › Variables and Secrets › Add › type **Secret**, name `SQUAD_FEED_KEY`, paste, Save (Production).
+3. Redeploy (Deployments › latest › Retry deployment) so it takes effect.
+4. Put the same key in Aeson's hosting settings (server side only, never in a web page).
+5. Test: `curl -i -H "x-feed-key: <key>" https://lobistarsfc.com/api/squad/feed.json` gives 200 and the squad; without the header, 401.

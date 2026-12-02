@@ -93,6 +93,7 @@ these in git.
 | `SUPER_ADMIN_EMAILS` | The three Super Admins (and who gets AI emails) | Up to three addresses, separated by commas. |
 | `PAGES_DEPLOY_HOOK` | Rebuild button (Website Health, approved statements, verified squad profiles) (optional) | Cloudflare deploy hook URL (A20). |
 | `LOBI_PARTNER_API_KEY` | Squad partner feed /api/partner/squad (and its 24-hour photo links) | A long random key (secret); give it to the media partner (A34). |
+| `SQUAD_FEED_KEY` | Squad feed for Aeson Sports' commentary, `GET /api/squad/feed.json` (header `x-feed-key`) | A long random key (secret); give it to Aeson privately (A47). Without it the feed answers 503. |
 | `SQUAD_REVIEWER_EMAILS` | Who is emailed when a squad profile is submitted (optional) | Comma-separated; default: Website & Data Officers and Super Admins. |
 | `PORTAL_PATH` | Address of the Squad & Staff Data Portal (optional) | Default `/staff/squad-data`. Changing it also needs the page moved in `src/pages/staff/`. |
 
