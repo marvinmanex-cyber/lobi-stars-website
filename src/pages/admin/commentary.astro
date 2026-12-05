@@ -30,7 +30,17 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       <label class="ac-check"><input type="checkbox" id="enabled" /> Lobi Stars FC Live is switched on</label>
       <fieldset class="ac-partner">
         <legend>Broadcast partner: Aeson Sports Radio</legend>
-        <p class="muted small">Aeson produces the commentary; fans only ever see and hear "Lobi Stars FC Live". Aeson's own addresses and name are never shown on the website.</p>
+        <fieldset class="ac-mode">
+          <legend class="form-lbl">Where fans listen</legend>
+          <label class="ac-check ac-check--sm"><input type="radio" name="listenMode" value="partner" id="modePartner" /> On Aeson Sports Radio's website (the Listen buttons open Aeson's Lobi Stars page in a new tab)</label>
+          <label class="ac-check ac-check--sm"><input type="radio" name="listenMode" value="here" id="modeHere" /> Here on lobistarsfc.com (our own player; needs a stream address below)</label>
+        </fieldset>
+        <div class="form-grp">
+          <label class="form-lbl" for="listenUrl">Aeson listen page</label>
+          <input class="form-inp" id="listenUrl" inputmode="url" placeholder="https://www.aesonsports.com/listen/lobi-stars" />
+          <p class="muted small">Opened by the Listen buttons during a match's commentary window. Must be an aesonsports.com address. Leave blank for the standard Lobi Stars page.</p>
+        </div>
+        <p class="muted small">"Here" mode only: fans see and hear "Lobi Stars FC Live", and Aeson's addresses are never shown.</p>
         <div class="form-grp">
           <label class="form-lbl" for="statusUrl">Status address (Aeson's on-air feed)</label>
           <input class="form-inp" id="statusUrl" inputmode="url" placeholder="https://www.aesonsports.com/api/radio/status" />
@@ -101,6 +111,9 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   .ac-partner { border: 1px solid var(--d4); border-radius: 12px; padding: 14px 16px 6px; margin: 4px 0 16px; min-width: 0; }
   .ac-partner legend { padding: 0 6px; font: 700 15px/1 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
   .ac-check--sm { font-weight: 600; font-size: 14px; margin: 8px 0 0; }
+  .ac-mode { border: 0; padding: 0; margin: 4px 0 12px; min-width: 0; }
+  .ac-mode legend { padding: 0; margin-bottom: 6px; }
+  .ac-mode .ac-check { align-items: flex-start; }
   .ac-copy { padding: 4px 10px; font-size: 12px; margin-left: 6px; }
 </style>
 
@@ -119,6 +132,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   }
   const STATE = { live: 'LIVE NOW', today: 'Later today', off: 'Off air' };
   const DELIVERY = {
+    'partner-page': "Delivery: fans listen on Aeson Sports Radio's website. During a match's commentary window, the Listen buttons open Aeson's Lobi Stars page.",
     relay: 'Delivery: the website relays the partner feed (Option B). The partner address is kept secret on the server.',
     'own-domain': 'Delivery: fans connect straight to the stream on our own domain (Option A).',
     'not-set': 'Delivery: no stream address yet. Fans will see "Off air" until one is set.',
@@ -131,7 +145,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       $('nowMatch').textContent = d.fixture ? `${d.fixture.home_team} vs ${d.fixture.away_team}` : '–';
       $('nowListeners').textContent = d.listeners;
       $('nowPeak').textContent = d.peak;
-      $('delivery').textContent = DELIVERY[d.delivery] + (d.relayConfigured ? '' : ' (The relay needs PARTNER_ORIGIN_STREAM_URL on the server.)');
+      $('delivery').textContent = DELIVERY[d.delivery] + (d.relayConfigured || d.delivery === 'partner-page' ? '' : ' (The relay needs PARTNER_ORIGIN_STREAM_URL on the server.)');
       const p = d.partner || {};
       $('webhookUrl').textContent = p.webhookUrl || '–';
       $('webhookSecret').placeholder = p.webhookSecretSet ? '•••••••• saved (type a new one to replace)' : 'Not set: paste the secret agreed with Aeson';
@@ -143,6 +157,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         : `Aeson status: not reachable (${l.error || 'no answer'})${l.lastOkAt ? `; last good read ${new Date(l.lastOkAt).toLocaleString('en-GB', { timeZone: 'Africa/Lagos' })}` : ''}. Fans see "Off air" while it is unreachable.`;
       if (!filled) {
         $('enabled').checked = d.settings.enabled;
+        $(d.settings.listenMode === 'here' ? 'modeHere' : 'modePartner').checked = true;
+        $('listenUrl').value = d.settings.listenUrl || '';
         $('streamUrl').value = d.settings.streamUrl;
         $('backupUrl').value = d.settings.backupUrl;
         $('commentators').value = d.settings.commentators;
@@ -157,6 +173,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     try {
       await api('/api/admin/commentary', { method: 'PUT', body: JSON.stringify({
         enabled: $('enabled').checked, streamUrl: $('streamUrl').value, backupUrl: $('backupUrl').value,
+        listenMode: $('modeHere').checked ? 'here' : 'partner', listenUrl: $('listenUrl').value,
         commentators: $('commentators').value, maxListeners: $('maxListeners').value,
         partnerStatusUrl: $('statusUrl').value, partnerWebhookSecret: $('webhookSecret').value, clearWebhookSecret: $('clearSecret').checked,
       }) });

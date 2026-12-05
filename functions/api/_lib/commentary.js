@@ -1,6 +1,11 @@
-// "Lobi Stars FC Live" match commentary (white-label).
+// "Lobi Stars FC Live" match commentary.
 //
-// The commentary is produced by our broadcast partner, but fans only ever
+// Since 5 Dec 2026 the commentary runs on Aeson Sports Radio's website. In
+// listen mode "partner" (the default) the Listen buttons open Aeson's Lobi
+// Stars listen page (PARTNER_LISTEN_URL) in a new tab while a match's
+// commentary window is open, and no audio plays on lobistarsfc.com.
+//
+// Listen mode "here" brings back the white-label player: fans only ever
 // see and hear "Lobi Stars FC Live" on lobistarsfc.com:
 // - the browser only ever gets COMMENTARY_STREAM_URL (an address on our own
 //   domain); the partner's real address (PARTNER_ORIGIN_STREAM_URL) is a
@@ -16,6 +21,8 @@ import { matchSlug } from './matchSlug.js';
 
 export const BRAND = 'Lobi Stars FC Live';
 export const RELAY_PATH = '/live/commentary';
+export const PARTNER_LISTEN_URL = 'https://www.aesonsports.com/listen/lobi-stars';
+const LISTEN_HOSTS = ['aesonsports.com', 'www.aesonsports.com'];
 const DEFAULT_LEAD_MS = 15 * 60_000;   // commentary starts 15 minutes before kick-off
 const AFTER_FT_MS = 15 * 60_000;       // and runs until 15 minutes after full time
 const LISTENER_TTL_S = 90;             // a listener counts as "live" if their player checked in this recently
@@ -56,6 +63,12 @@ export function isOurDomain(url) {
   } catch { return false; }
 }
 
+/** True for https addresses on Aeson Sports' website (where fans are sent in listen mode "partner"). */
+export function isPartnerListenUrl(url) {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  try { const u = new URL(url); return u.protocol === 'https:' && LISTEN_HOSTS.includes(u.hostname); } catch { return false; }
+}
+
 /** Effective settings (env defaults + staff overrides). Public URLs that aren't on our domain are dropped. */
 export async function getSettings(env) {
   await ensureCommentarySchema(env.DB);
@@ -69,6 +82,9 @@ export async function getSettings(env) {
   const max = Number.parseInt(pick('max_listeners', 'COMMENTARY_MAX_LISTENERS', '500'), 10);
   return {
     enabled: !['off', '0', 'false', 'no'].includes(enabledRaw),
+    // "partner": fans listen on Aeson's page; "here": the player on lobistarsfc.com.
+    listenMode: String(pick('listen_mode', 'COMMENTARY_LISTEN_MODE', 'partner')).toLowerCase() === 'here' ? 'here' : 'partner',
+    listenUrl: (() => { const v = String(pick('listen_url', 'COMMENTARY_LISTEN_URL', PARTNER_LISTEN_URL)).trim(); return isPartnerListenUrl(v) ? v : PARTNER_LISTEN_URL; })(),
     brand: String(env.COMMENTARY_BRAND_NAME || BRAND).replace(/aeson/gi, '').trim() || BRAND,
     streamUrl: isOurDomain(stream) ? stream : '',
     backupUrl: isOurDomain(backup) ? backup : '',
@@ -285,7 +301,10 @@ export async function publicCommentaryState(env, now = Date.now()) {
   const s = await getSettings(env);
   const rows = s.enabled ? await commentaryFixtures(env.DB) : [];
   const st = commentaryState(rows, now);
-  const live = s.enabled && st.state === 'live' && !!s.streamUrl;
+  const partner = s.listenMode === 'partner';
+  // The player here needs a stream address; Aeson's page needs only the open window.
+  const ready = partner || !!s.streamUrl;
+  const live = s.enabled && st.state === 'live' && ready;
   const upcoming = rows
     .map(r => ({ r, w: commentaryWindow(r) }))
     .filter(x => x.w && x.w.start > now && x.w.end > now)
@@ -294,10 +313,13 @@ export async function publicCommentaryState(env, now = Date.now()) {
   return {
     enabled: s.enabled,
     brand: s.brand,
-    state: !s.enabled ? 'off' : st.state === 'live' && !s.streamUrl ? 'off' : st.state,
+    state: !s.enabled ? 'off' : st.state === 'live' && !ready ? 'off' : st.state,
     fixture: st.fixture ? publicFixture(st.fixture, st.window) : null,
-    streamUrl: live ? s.streamUrl : null,
-    backupUrl: live && s.backupUrl ? s.backupUrl : null,
+    listenMode: s.listenMode,
+    // Aeson's listen page: only while a match's commentary window is open.
+    listenUrl: live && partner ? s.listenUrl : null,
+    streamUrl: live && !partner ? s.streamUrl : null,
+    backupUrl: live && !partner && s.backupUrl ? s.backupUrl : null,
     commentators: s.commentators || null,
     upcoming,
     serverTime: new Date(now).toISOString(),

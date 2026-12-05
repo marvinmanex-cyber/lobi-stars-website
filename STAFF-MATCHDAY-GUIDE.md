@@ -19,7 +19,7 @@ the Match Centre) with four tabs:
 | Tab | What it does | When |
 |---|---|---|
 | **Watch Live** | Plays the YouTube or Facebook stream; afterwards it becomes the "Full match replay" | Stream starts at kick-off |
-| **Commentary** | Plays Lobi Stars FC Live commentary right on the page (same player as lobistarsfc.com/commentary) | From the commentary start time (normally 15 min before kick-off) until 15 min after full time |
+| **Commentary** | The Lobi Stars FC Live card with the score; its Listen button opens Aeson Sports Radio's Lobi Stars page (same as lobistarsfc.com/commentary) | From the commentary start time (normally 15 min before kick-off) until 15 min after full time |
 | **Vote MOTM** | Fans vote for a Lobi Stars player on the field | Automatic, fixed times: opens at kick-off (4:00pm), closes 1 hour 50 minutes later (**5:50pm**) |
 | **Predict & Win** | Fans predict the exact score; earliest correct prediction wins ₦10,000 | 24 hours before kick-off until kick-off |
 
@@ -64,8 +64,9 @@ section 35.
 5. **Live commentary:** in **Admin → Match Tickets & Settings**, edit the match and check
    *Live commentary available for this match* is ticked. Change *Commentary
    starts* only if it shouldn't start 15 minutes before kick-off. This works
-   for home **and** away games. On the day, press **Test stream** on
-   **Admin → Commentary** (see STAFF-GUIDE.md, section 9).
+   for home **and** away games. Since 5 Dec 2026 fans listen on Aeson Sports
+   Radio's website: on the day, open `https://www.aesonsports.com/listen/lobi-stars`
+   on a phone and check it plays once Aeson is on air (see STAFF-GUIDE.md, section 9).
 6. **In-seat food:** check the menu (**Food: Menu & Prices**): prices, photos,
    which dishes are ON (ready) or OFF, and that ordering is **Automatic** or will be opened.
    Set up the kitchen tablet with **Food: Live Order Board** and make sure the
@@ -466,11 +467,11 @@ exported files private and delete them when you no longer need them.
     live keys, VAPID keys for phone notifications, alert email addresses,
     optional Termii SMS/WhatsApp, the stands list, and the real menu items,
     prices and photos (STAFF-GUIDE.md, section 16).
-11. **Lobi Stars FC Live stream:** the club chose Option A (our own
-   stream.lobistarsfc.com address). Finish the partner and DNS checklist in
-   COMMENTARY-STREAM-SETUP.md, then add the stream address on Admin → Commentary.
-   Before each match: **Admin → Commentary → Test stream** (the stream and
-   **Aeson Sports Radio status feed** should both say working). During the
+11. **Lobi Stars FC Live:** since 5 Dec 2026 the commentary is broadcast on
+   Aeson Sports Radio's website. The Listen buttons open Aeson's Lobi Stars page
+   during the commentary window (Admin → Commentary → Where fans listen), so
+   no stream address or DNS record is needed. Before each match: **Admin →
+   Commentary → Test stream** (the **Aeson Sports Radio status feed** should say working). During the
    match, the player shows **Live now** with the score, minute and scorers once
    Aeson is on air; keep **Live Match Control** up to date, because the score and
    scorers on the player come from it.

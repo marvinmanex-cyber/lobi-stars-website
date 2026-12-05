@@ -1,6 +1,8 @@
 ---
-// /commentary -- Lobi Stars FC Live: live match commentary played right here
-// on lobistarsfc.com (white-label: no partner branding on this page).
+// /commentary -- Lobi Stars FC Live: the match, the score and upcoming
+// commentary. Since 5 Dec 2026 the commentary itself is broadcast by our
+// partner Aeson Sports Radio: during a match's commentary window, the Listen
+// button opens Aeson's Lobi Stars page (Admin > Live Commentary > Where fans listen).
 import Layout from '../../layouts/Layout.astro';
 import LivePlayer from '../../components/commentary/LivePlayer.astro';
 import MatchesTabs from '../../components/MatchesTabs.astro';
@@ -8,17 +10,16 @@ import MatchAlerts from '../../components/MatchAlerts.astro';
 ---
 <Layout
   title="Live Match Commentary | Lobi Stars FC"
-  description="Listen live to every Lobi Stars FC match with Lobi Stars FC Live: free live match commentary, right here on lobistarsfc.com."
+  description="Listen live to every Lobi Stars FC match: free live match commentary from Lobi Stars FC Live with our broadcast partner, Aeson Sports Radio."
   image="/images/og-commentary.jpg"
   imageAlt="Lobi Stars FC Live – live match commentary"
-  whiteLabel
 >
   <div class="wrap"><MatchesTabs current="commentary" /></div>
   <section class="cm-hero">
     <div class="cm-inner">
       <p class="cm-kicker">Lobi Stars FC Live</p>
       <h1 class="cm-title">Lobi Stars FC Live <span>– Match Commentary</span></h1>
-      <p class="cm-sub">Listen live to every Lobi Stars match, right here.</p>
+      <p class="cm-sub">Listen live to every Lobi Stars match with our broadcast partner, Aeson Sports Radio.</p>
     </div>
   </section>
 
@@ -32,8 +33,8 @@ import MatchAlerts from '../../components/MatchAlerts.astro';
       <h2 class="cm-h2" id="cm-how">How to listen</h2>
       <ol class="cm-steps">
         <li><span class="cm-n">1</span><div><h3>Come back on matchday</h3><p>Commentary starts about 15 minutes before kick-off.</p></div></li>
-        <li><span class="cm-n">2</span><div><h3>Press play</h3><p>Tap the big red button. You always join live, right where the action is.</p></div></li>
-        <li><span class="cm-n">3</span><div><h3>Keep listening</h3><p>Lock your phone or use the pop-out player while you browse. The commentary keeps going.</p></div></li>
+        <li><span class="cm-n">2</span><div><h3>Tap the red button</h3><p>Aeson Sports Radio's Lobi Stars commentary page opens in a new tab.</p></div></li>
+        <li><span class="cm-n">3</span><div><h3>Press play there</h3><p>You join live, right where the action is. Come back to this tab for the score and match details.</p></div></li>
       </ol>
     </section>
 

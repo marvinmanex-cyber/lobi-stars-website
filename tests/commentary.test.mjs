@@ -1,4 +1,4 @@
-// Lobi Stars FC Live (white-label commentary) tests.
+// Lobi Stars FC Live commentary tests (Aeson mode and the white-label player).
 //
 // Unit tests run anywhere. The HTTP tests need the local Pages dev server; the
 // relay tests also need a test origin, e.g. a public HTTPS radio stream:
@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  isOurDomain, relayHeaders, rewritePlaylist, encodeToken, decodeToken, commentaryWindow, commentaryState, RELAY_PATH,
+  isOurDomain, isPartnerListenUrl, PARTNER_LISTEN_URL, relayHeaders, rewritePlaylist, encodeToken, decodeToken, commentaryWindow, commentaryState, RELAY_PATH,
 } from '../functions/api/_lib/commentary.js';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8790';
@@ -25,6 +25,17 @@ test('only Lobi Stars addresses are accepted for the stream', () => {
   assert.equal(isOurDomain('https://www.aesonsports.com/podcast'), false);
   assert.equal(isOurDomain('https://lobistarsfc.com.evil.example/live'), false);
   assert.equal(isOurDomain('/admin'), false);
+});
+
+test("Aeson mode: the Listen buttons may only open an https aesonsports.com page", () => {
+  assert.equal(PARTNER_LISTEN_URL, 'https://www.aesonsports.com/listen/lobi-stars');
+  assert.equal(isPartnerListenUrl(PARTNER_LISTEN_URL), true);
+  assert.equal(isPartnerListenUrl('https://aesonsports.com/listen/lobi-stars'), true);
+  assert.equal(isPartnerListenUrl('http://www.aesonsports.com/listen/lobi-stars'), false, 'https only');
+  assert.equal(isPartnerListenUrl('https://www.aesonsports.com.evil.example/listen'), false);
+  assert.equal(isPartnerListenUrl('https://evil.example/?u=aesonsports.com'), false);
+  assert.equal(isPartnerListenUrl('javascript:alert(1)'), false);
+  assert.equal(isPartnerListenUrl(''), false);
 });
 
 test('relay headers drop partner-identifying headers and brand the stream', () => {
@@ -99,10 +110,11 @@ test('settings refuse stream addresses that are not on lobistarsfc.com', async (
 test('off air or switched off: no stream address is handed out and the relay refuses', async () => {
   const s = await adminState();
   if (!s.relayConfigured) return; // needs PARTNER_ORIGIN_STREAM_URL on the test server
-  await fetch(`${BASE}/api/admin/commentary`, { method: 'PUT', headers: ADMIN, body: JSON.stringify({ enabled: false, streamUrl: '', backupUrl: '', maxListeners: 50 }) });
+  await fetch(`${BASE}/api/admin/commentary`, { method: 'PUT', headers: ADMIN, body: JSON.stringify({ enabled: false, listenMode: 'here', streamUrl: '', backupUrl: '', maxListeners: 50 }) });
   const off = await waitFor(d => d.state === 'off');
   assert.equal(off.state, 'off');
   assert.equal(off.streamUrl, null);
+  assert.equal(off.listenUrl, null);
   assert.equal((await fetch(`${BASE}/live/commentary`)).status, 503);
   await fetch(`${BASE}/api/admin/commentary`, { method: 'PUT', headers: ADMIN, body: JSON.stringify({ enabled: true, streamUrl: '', backupUrl: '', maxListeners: 50 }) });
 });
@@ -110,6 +122,7 @@ test('off air or switched off: no stream address is handed out and the relay ref
 test('during a match: stream on our domain, partner headers replaced, listeners counted', async () => {
   const s = await adminState();
   if (!s.relayConfigured) return;
+  await fetch(`${BASE}/api/admin/commentary`, { method: 'PUT', headers: ADMIN, body: JSON.stringify({ enabled: true, listenMode: 'here', streamUrl: '', backupUrl: '', maxListeners: 50 }) });
   await liveMatch();
   const d = await waitFor(x => x.state === 'live' && x.streamUrl);
   assert.equal(d.state, 'live');
@@ -142,11 +155,20 @@ test('during a match: stream on our domain, partner headers replaced, listeners 
   assert.ok(after.peak >= 1);
 });
 
-test('the commentary pages and API never mention the partner or reveal its address', async () => {
+test("Aeson mode: during a match the API gives Aeson's listen page and no stream; a bad listen page is refused", async () => {
+  assert.equal((await fetch(`${BASE}/api/admin/commentary`, { method: 'PUT', headers: ADMIN, body: JSON.stringify({ enabled: true, listenUrl: 'https://example.com/listen' }) })).status, 400);
+  await fetch(`${BASE}/api/admin/commentary`, { method: 'PUT', headers: ADMIN, body: JSON.stringify({ enabled: true, listenMode: 'partner', listenUrl: '', streamUrl: '', backupUrl: '', maxListeners: 50 }) });
+  await liveMatch();
+  const d = await waitFor(x => x.state === 'live' && x.listenUrl);
+  assert.equal(d.listenMode, 'partner');
+  assert.equal(d.listenUrl, PARTNER_LISTEN_URL);
+  assert.equal(d.streamUrl, null, 'nothing plays on lobistarsfc.com');
+});
+
+test("the commentary pages and API never reveal the partner's stream address", async () => {
   const s = await adminState();
   for (const path of ['/commentary/', '/commentary/mini/', '/api/commentary']) {
     const body = await fetch(`${BASE}${path}`).then(r => r.text());
-    assert.doesNotMatch(body, /aeson/i, path);
     assert.doesNotMatch(body, /radioparadise|partner_origin/i, path);
   }
   const html = await fetch(`${BASE}/commentary/`).then(r => r.text());

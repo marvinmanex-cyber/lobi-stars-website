@@ -843,10 +843,25 @@ press again.
 
 ## 9. Lobi Stars FC Live (live match commentary)
 
-Fans listen to live commentary of every Lobi Stars match on
-**lobistarsfc.com/commentary**, in the Commentary tab of Matchday Live, and
-from the **Listen Live** button on the homepage LIVE banner. It is branded
-**Lobi Stars FC Live** everywhere. Fans never leave our website.
+**Since 5 December 2026 the commentary is broadcast on Aeson Sports Radio's
+website.** Fans find it on **lobistarsfc.com/commentary**, in the Commentary
+tab of Matchday Live, and from the **Listen Live** button on the homepage LIVE
+banner. During a match's commentary window, the red Listen button opens
+**Aeson's Lobi Stars page** (`https://www.aesonsports.com/listen/lobi-stars`)
+in a new tab, and fans press Play there. Our page still shows the match, the
+score, the scorers and the upcoming commentary. Nothing plays on our website.
+
+### Where fans listen
+**Admin → Commentary → Broadcast partner → Where fans listen**:
+- **On Aeson Sports Radio's website** (the setting now): the Listen buttons
+  open the **Aeson listen page**. Leave that box blank for the standard Lobi
+  Stars page. Only an `https://www.aesonsports.com/…` address is accepted.
+  The stream address, DNS record and **Test stream** for the stream aren't
+  needed in this mode.
+- **Here on lobistarsfc.com:** our own white-label player (the sections
+  below about the stream address and relay). It needs a stream address.
+
+Press **Save settings**. Fans see the change within a few seconds.
 
 ### Switch commentary on or off (whole site)
 **Admin → Commentary** → tick or untick **Lobi Stars FC Live is switched on** →
@@ -864,7 +879,9 @@ full time**. Outside that the player says "Off air" and doesn't connect.
 Press **End Match** in Match Centre as usual at the final whistle; if nobody
 does, commentary ends automatically 2 hours 30 minutes after kick-off.
 
-### Test the stream (do this before every match)
+### Test the stream (before every match; "Here" mode only)
+In Aeson mode, open `https://www.aesonsports.com/listen/lobi-stars` on a phone
+before the match instead, and check it plays once Aeson is on air.
 **Admin → Commentary** → **Test stream**. Each line says **working ✓** or
 **not working ✗**: the stream fans connect to, the backup, and **Aeson Sports
 Radio status feed** (whether Aeson's on-air signal can be read, and whether

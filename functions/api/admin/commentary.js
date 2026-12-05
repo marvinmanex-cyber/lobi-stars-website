@@ -1,6 +1,6 @@
 import { requireAdminUser } from '../_lib/adminEvents.js';
 import { logAdminAction } from '../_lib/adminSession.js';
-import { getSettings, ensureCommentarySchema, isOurDomain, commentaryFixtures, commentaryState, publicFixture, liveListeners, RELAY_PATH } from '../_lib/commentary.js';
+import { getSettings, ensureCommentarySchema, isOurDomain, isPartnerListenUrl, commentaryFixtures, commentaryState, publicFixture, liveListeners, RELAY_PATH, PARTNER_LISTEN_URL } from '../_lib/commentary.js';
 import { partnerSettings, readCached, ensurePartnerSchema, validStatusUrl, sealSecret, DEFAULT_STATUS_URL } from '../_lib/partnerRadio.js';
 
 // GET /api/admin/commentary -- Lobi Stars FC Live settings, delivery option,
@@ -17,8 +17,9 @@ export async function onRequestGet({ request, env }) {
   const last = await readCached(env.DB);
   const lastStatus = last ? (() => { try { return JSON.parse(last.status_json || 'null'); } catch { return null; } })() : null;
   return Response.json({
-    settings: { enabled: s.enabled, streamUrl: s.streamUrl, backupUrl: s.backupUrl, commentators: s.commentators, maxListeners: s.maxListeners },
-    delivery: s.streamUrl === RELAY_PATH ? 'relay' : s.streamUrl ? 'own-domain' : 'not-set',
+    settings: { enabled: s.enabled, listenMode: s.listenMode, listenUrl: s.listenUrl === PARTNER_LISTEN_URL ? '' : s.listenUrl, defaultListenUrl: PARTNER_LISTEN_URL,
+      streamUrl: s.streamUrl, backupUrl: s.backupUrl, commentators: s.commentators, maxListeners: s.maxListeners },
+    delivery: s.listenMode === 'partner' ? 'partner-page' : s.streamUrl === RELAY_PATH ? 'relay' : s.streamUrl ? 'own-domain' : 'not-set',
     relayConfigured: s.relayConfigured,
     state: st.state,
     fixture: st.fixture ? publicFixture(st.fixture, st.window) : null,
@@ -52,6 +53,8 @@ export async function onRequestPut({ request, env }) {
   if (b.maxListeners !== undefined && b.maxListeners !== '' && (!Number.isFinite(max) || max < 1 || max > 100000)) {
     return Response.json({ error: 'Maximum listeners must be a number from 1 to 100,000.' }, { status: 400 });
   }
+  const listenUrl = str(b.listenUrl);
+  if (listenUrl && !isPartnerListenUrl(listenUrl)) return Response.json({ error: "The listen page must be an https://www.aesonsports.com/… address (for example https://www.aesonsports.com/listen/lobi-stars)." }, { status: 400 });
   const statusUrl = str(b.partnerStatusUrl);
   if (statusUrl && !validStatusUrl(statusUrl)) return Response.json({ error: 'The status address must start with https://.' }, { status: 400 });
   const newSecret = str(b.partnerWebhookSecret);
@@ -65,6 +68,9 @@ export async function onRequestPut({ request, env }) {
     commentators: str(b.commentators).replace(/aeson/gi, '').slice(0, 200),
     max_listeners: Number.isFinite(max) ? String(max) : '500',
   };
+  // Only changed when sent (older admin pages and tests leave them as they are).
+  if (b.listenMode !== undefined) rows.listen_mode = b.listenMode === 'here' ? 'here' : 'partner';
+  if (b.listenUrl !== undefined) rows.listen_url = listenUrl === PARTNER_LISTEN_URL ? '' : listenUrl;
   if (b.partnerStatusUrl !== undefined) rows.partner_status_url = statusUrl === DEFAULT_STATUS_URL ? '' : statusUrl;
   if (newSecret) rows.partner_webhook_secret = await sealSecret(env, newSecret);
   else if (b.clearWebhookSecret === true) rows.partner_webhook_secret = '';
@@ -72,7 +78,7 @@ export async function onRequestPut({ request, env }) {
     env.DB.prepare(`INSERT INTO commentary_settings (key, value, updated_at, updated_by) VALUES (?, ?, ?, ?)
                     ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = excluded.updated_by`)
       .bind(k, v, now, admin.name)));
-  await logAdminAction(env.DB, admin, 'commentary_settings', `on=${rows.enabled} stream=${stream || '(default)'}${rows.partner_status_url !== undefined ? ` partner status=${rows.partner_status_url || '(default)'}` : ''}${newSecret ? ' webhook secret changed' : b.clearWebhookSecret === true ? ' webhook secret cleared' : ''}`);
+  await logAdminAction(env.DB, admin, 'commentary_settings', `on=${rows.enabled}${rows.listen_mode ? ` listen=${rows.listen_mode}` : ''} stream=${stream || '(default)'}${rows.partner_status_url !== undefined ? ` partner status=${rows.partner_status_url || '(default)'}` : ''}${newSecret ? ' webhook secret changed' : b.clearWebhookSecret === true ? ' webhook secret cleared' : ''}`);
   // A new partner address or secret: the next status read fetches afresh.
   if (rows.partner_status_url !== undefined || newSecret) await env.DB.prepare(`DELETE FROM partner_status`).run();
   // Fans see the change within seconds (the public state is cached for 15s).

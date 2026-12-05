@@ -8,6 +8,25 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-05: commentary is now on Aeson Sports Radio's website
+
+- **Fans:** during a match's commentary window, the red Listen button on
+  /commentary, the Matchday Live Commentary tab and the homepage **Listen
+  Live** button open Aeson Sports Radio's Lobi Stars page
+  (https://www.aesonsports.com/listen/lobi-stars) in a new tab. Fans press Play
+  there. Our page still shows the match, score, scorers and upcoming
+  commentary. Nothing plays on lobistarsfc.com, so there's no stop, volume or
+  pop-out in this mode. The menu's LIVE dot still shows during the window.
+- **Admin › Live Commentary:** new **Where fans listen** (Aeson's website, the
+  default, or here on lobistarsfc.com with our own stream) and **Aeson listen
+  page** (blank = the standard Lobi Stars page; only https aesonsports.com
+  addresses are accepted).
+- Each tap on Listen still counts as a listen in the Broadcast report. Listener
+  numbers come from Aeson's status feed.
+- **No longer needed:** the `stream` DNS record, the public stream address
+  and the relay (HANDOVER-TODO A7). The webhook secret (A7a) and squad feed key
+  (A47) are still useful.
+
 ## 2026-12-02: squad feed for Aeson Sports' commentary
 
 - New `GET /api/squad/feed.json`: this season's live squad (the same people as /squad, on-loan players marked "on_loan"), with the public player-page details, age (never the date of birth), this season's stats, career and honours, the two commentary notes (career highlight, interesting fact), and live coaching staff.

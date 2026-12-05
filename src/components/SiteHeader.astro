@@ -345,7 +345,7 @@ const isActive = (href: string) => {
   async function liveDot() {
     try {
       const d = await (await fetch('/api/commentary')).json();
-      const on = d.state === 'live' && !!d.streamUrl;
+      const on = d.state === 'live' && !!(d.streamUrl || d.listenUrl);
       document.querySelectorAll<HTMLAnchorElement>('a[href="/commentary"]:not(.lbar-open), a[href="/commentary/"]:not(.lbar-open)').forEach(a => {
         a.classList.toggle('has-live', on);
         if (on && !a.querySelector('.live-dot')) {

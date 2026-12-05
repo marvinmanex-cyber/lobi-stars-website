@@ -79,7 +79,9 @@ test('webhook: wrong or missing signature refused; a signed message flips the st
   assert.equal(s.stale, false);
   assert.equal(s.listeners, 21);
   assert.deepEqual(s.broadcast.commentators, ['Terna Akaa']);
-  assert.doesNotMatch(JSON.stringify(s), /aeson|secret-partner|listenUrl/i);
+  // The partner's own stream address never leaks; only its public listen page may appear (Aeson mode, match window).
+  assert.doesNotMatch(JSON.stringify(s), /secret-partner/i);
+  assert.ok(s.listenUrl == null || /^https:\/\/(www\.)?aesonsports\.com\/listen\//.test(s.listenUrl), 'listenUrl is only the partner listen page');
   assert.equal((await hook({ onAir: false, listeners: 0 })).status, 200);
   assert.equal((await liveStatus()).onAir, false);
   assert.equal((await fetch(`${BASE}/api/aeson-webhook`)).status, 405);
@@ -94,7 +96,7 @@ test('live-status: the expected fields; an unreachable feed means off air and st
   const d = await res.json();
   assert.equal(d.onAir, false);
   assert.equal(d.stale, true);
-  assert.equal(d.live, d.state === 'live' && !!d.streamUrl, 'a stale feed does not block fans during a match window');
+  assert.equal(d.live, d.state === 'live' && !!(d.streamUrl || d.listenUrl), 'a stale feed does not block fans during a match window');
   const t = await (await fetch(`${BASE}/api/admin/commentary/test`, { method: 'POST', headers: ADMIN })).json();
   const feed = t.results.find(r => /status feed/i.test(r.name));
   assert.ok(feed && feed.ok === false, 'Test stream reports the unreachable feed');

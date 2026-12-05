@@ -102,6 +102,8 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
   .lp-mute:focus-visible, .lp-pop:focus-visible, .lp-range:focus-visible { outline: 3px solid #FFC72C; outline-offset: 2px; }
   .lp-range { width: 140px; accent-color: #E31E24; }
   .lp-pop { border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 999px; padding: 8px 14px; cursor: pointer; font: 700 12px/1 'Barlow Condensed', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
+  /* Aeson mode: the button opens Aeson's page, so there is nothing to stop, mute or pop out here. */
+  .lp--partner .lp-controls, .lp--partner .lp-eq, .lp--partner .lp-stop { display: none !important; }
   .lp--mini { border-radius: 0; min-height: 100vh; padding: 14px; box-shadow: none; }
   .lp--mini .lp-top { margin-bottom: 10px; }
   .lp--mini .lp-play { width: 64px; height: 64px; box-shadow: 0 0 0 5px rgba(227,30,36,.25); }
@@ -189,7 +191,15 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
     const pop = $<HTMLButtonElement>('[data-lp-popout]');
     let lastMatchKey = '';
 
-    playBtn.addEventListener('click', () => engine.toggle());
+    // Aeson mode: Listen opens Aeson Sports Radio's Lobi Stars page in a new tab
+    // (no audio plays here). Counted as a listen in the Broadcast report.
+    const partnerUrl = () => (!engine.info?.streamUrl && engine.info?.listenUrl) || '';
+    playBtn.addEventListener('click', () => {
+      const url = partnerUrl();
+      if (!url) { engine.toggle(); return; }
+      (window as any).lsTrack?.('commentary_play', engine.info?.fixture?.id || '');
+      window.open(url, '_blank', 'noopener');
+    });
     const stopBtn = $<HTMLButtonElement>('[data-lp-stop]');
     stopBtn?.addEventListener('click', () => engine.end());
     vol?.addEventListener('input', () => engine.setVolume(Number(vol.value) / 100));
@@ -207,25 +217,28 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
       // On a match page, only that match's commentary can be played here.
       const otherMatch = !!forSlug && !!f && f.slug !== forSlug;
       const thisUpcoming = forSlug ? info?.upcoming.find(u => u.slug === forSlug) : null;
-      const canPlay = !!info?.streamUrl && !otherMatch;
+      const partner = info?.listenMode === 'partner' || !!partnerUrl();
+      const canPlay = !!(info?.streamUrl || info?.listenUrl) && !otherMatch;
       const st = engine.status;
       const busy = st === 'connecting' || st === 'reconnecting';
       const on = engine.playing || busy;
+      const toAeson = 'Listen live on Aeson Sports Radio (opens in a new tab)';
 
       if (variant === 'compact') {
         root.hidden = !canPlay && !on;
         root.classList.toggle('is-playing', on);
         root.querySelector('[data-lp-label]')!.textContent = st === 'connecting' ? 'Connecting…' : st === 'reconnecting' ? 'Reconnecting…' : engine.playing ? 'Pause' : 'Listen Live';
-        root.setAttribute('aria-label', engine.playing ? 'Pause Lobi Stars FC Live' : 'Listen live to Lobi Stars FC Live');
+        root.setAttribute('aria-label', partner ? toAeson : engine.playing ? 'Pause Lobi Stars FC Live' : 'Listen live to Lobi Stars FC Live');
         return;
       }
 
+      root.classList.toggle('lp--partner', partner);
       if (stopBtn) stopBtn.hidden = !engine.active;
       playBtn.disabled = !canPlay && !on;
       playBtn.classList.toggle('is-playing', engine.playing);
       playBtn.classList.toggle('is-busy', busy);
       playBtn.setAttribute('aria-pressed', String(on));
-      playBtn.setAttribute('aria-label', on ? 'Pause Lobi Stars FC Live' : 'Play Lobi Stars FC Live');
+      playBtn.setAttribute('aria-label', partner ? toAeson : on ? 'Pause Lobi Stars FC Live' : 'Play Lobi Stars FC Live');
       eq!.classList.toggle('on', engine.playing);
 
       const state = otherMatch ? 'off' : info?.state || 'off';
@@ -245,8 +258,8 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
       else if (info && !info.enabled) text = 'Off air';
       else if (otherMatch) text = thisUpcoming?.commentaryStart ? `Off air – commentary starts at ${when(thisUpcoming.commentaryStart)}` : 'Live commentary for this match is not available.';
       else if (forSlug && !f && thisUpcoming?.commentaryStart) text = `Off air – commentary starts at ${when(thisUpcoming.commentaryStart)}`;
-      else if (waitingForBroadcast) text = 'Commentary is about to start – press play';
-      else if (canPlay) text = 'Press play to listen live';
+      else if (waitingForBroadcast) text = partner ? 'Commentary is about to start – tap to listen on Aeson Sports Radio' : 'Commentary is about to start – press play';
+      else if (canPlay) text = partner ? 'Tap to listen live on Aeson Sports Radio' : 'Press play to listen live';
       else if (state === 'today' && f?.commentaryStart) text = `Off air – commentary starts at ${when(f.commentaryStart)}`;
       else if (next) text = `Off air – next match: ${next.home_team} vs ${next.away_team}, ${when(next.commentaryStart || next.event_date)}`;
       else if (f?.commentaryStart) text = `Off air – commentary starts at ${when(f.commentaryStart)}`;

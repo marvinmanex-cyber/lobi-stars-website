@@ -46,9 +46,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
     listeners: partner.stale ? null : partner.listeners,
     broadcast: { title: partner.broadcast?.title || c.brand || 'Lobi Stars FC Live', commentators, startedAt: partner.broadcast?.startedAt || null },
     liveMatch,
-    // Shown as live: a match's commentary window is open with a stream, and the
-    // partner says it is on air (or its feed can't be read, so we don't block fans).
-    live: c.state === 'live' && !!c.streamUrl && (partner.stale || partner.onAir),
+    // Shown as live: a match's commentary window is open with a stream (or Aeson's
+    // listen page), and the partner says it is on air (or its feed can't be read,
+    // so we don't block fans).
+    live: c.state === 'live' && !!(c.streamUrl || c.listenUrl) && (partner.stale || partner.onAir),
     nextMatch: c.state === 'live' ? null : (c.fixture || c.upcoming?.[0] || null),
     statusUpdatedAt: partner.updatedAt,
   };
