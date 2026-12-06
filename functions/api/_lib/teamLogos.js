@@ -29,6 +29,11 @@ export const TEAM_LOGOS = {
   // Other Nigerian sides
   'Kano Pillars': '/images/kano-pillars-logo.png',
 };
+// A team saved with or without "FC" (e.g. "Mighty Jets FC" and "Mighty Jets") gets the same badge.
+for (const [name, file] of Object.entries(TEAM_LOGOS)) {
+  const other = / FC$/i.test(name) ? name.replace(/ FC$/i, '') : `${name} FC`;
+  if (!TEAM_LOGOS[other]) TEAM_LOGOS[other] = file;
+}
 
 export function teamLogo(name) {
   return TEAM_LOGOS[name] || null;

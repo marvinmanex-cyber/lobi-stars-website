@@ -1,0 +1,38 @@
+/* "Follow live" buttons (src/lib/followLive.ts): Listen live, Watch on YouTube, Watch on Facebook.
+   Large, high-contrast buttons on the dark red match-day backgrounds. */
+.fl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; width: 100%; max-width: 900px; margin: 0 auto; }
+.fl-btn {
+  display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; border-radius: 14px; border: 0;
+  text-decoration: none; text-align: left; cursor: pointer; font: inherit; position: relative;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28); transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.fl-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); filter: brightness(1.04); }
+.fl-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fl-icon { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.fl-icon svg { width: 24px; height: 24px; }
+.fl-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.fl-text strong { font: 400 23px/1 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+.fl-sub { font: 700 12px/1.25 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; overflow-wrap: anywhere; }
+.fl-go { font-size: 20px; font-weight: 700; flex-shrink: 0; }
+
+.fl-listen { background: #FFC72C; color: #15181D; }
+.fl-listen .fl-icon { background: #15181D; color: #FFC72C; }
+.fl-youtube { background: #fff; color: #15181D; }
+.fl-youtube .fl-icon { background: #FF0000; color: #fff; }
+.fl-facebook { background: #1565D8; color: #fff; }
+.fl-facebook .fl-icon { background: #fff; color: #1565D8; }
+
+/* On air / streaming now: a pulsing ring and a LIVE tag. */
+.fl-btn.is-live::after {
+  content: 'LIVE'; position: absolute; top: -8px; right: 12px; padding: 3px 8px; border-radius: 999px;
+  background: #E31E24; color: #fff; font: 700 11px/1 'Barlow Condensed', sans-serif; letter-spacing: 1.5px; box-shadow: 0 0 0 2px #fff;
+}
+.fl-btn.is-live .fl-icon { animation: flpulse 1.6s ease-out infinite; }
+@keyframes flpulse { 0% { box-shadow: 0 0 0 0 rgba(227, 30, 36, .7); } 100% { box-shadow: 0 0 0 14px rgba(227, 30, 36, 0); } }
+
+@media (max-width: 520px) {
+  .fl { grid-template-columns: 1fr; gap: 8px; }
+  .fl-btn { min-height: 60px; padding: 10px 14px; }
+  .fl-text strong { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .fl-btn { transition: none; } .fl-btn:hover { transform: none; } .fl-btn.is-live .fl-icon { animation: none; } }

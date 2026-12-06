@@ -8,6 +8,24 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-06: match day is impossible to miss (homepage MATCHDAY block, Follow live buttons)
+
+- **Homepage:** on the day of a Lobi Stars match (from midnight until full
+  time), a big **MATCHDAY** block sits at the very top. It shows both badges,
+  kick-off time, a countdown (then LIVE and the score), the line "Live on
+  YouTube & Facebook, with live commentary", and three large buttons:
+  **Listen live** (Aeson Sports Radio's Lobi Stars page once commentary
+  starts; before that, the Commentary tab), **Watch on YouTube** and **Watch on
+  Facebook** (the match's own live links from Live Match Control, or the club
+  channels). It replaces the thin LIVE NOW banner.
+- **Matchday Live page:** the same three buttons right under the scoreboard,
+  no longer hidden behind the tabs.
+- **Badges:** teams saved with or without "FC" (e.g. "Mighty Jets FC") now show
+  their badge instead of initials.
+- **Phones:** long breadcrumb names now shorten with "…" instead of overlapping.
+- **Staff:** paste today's YouTube and Facebook live links in Live Match
+  Control › Live stream (Watch Live) so the buttons open the live video itself.
+
 ## 2026-12-05: commentary is now on Aeson Sports Radio's website
 
 - **Fans:** during a match's commentary window, the red Listen button on

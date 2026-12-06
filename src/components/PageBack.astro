@@ -57,7 +57,9 @@ const parent = crumbs[crumbs.length - 1][1];
   .pback-trail { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; min-width: 0; flex: 1 1 auto; overflow: hidden; white-space: nowrap; font-size: 14px; color: var(--lt); }
   .pback-trail :global(li) { display: flex; align-items: center; min-width: 0; }
   .pback-trail :global(li + li)::before { content: '›'; margin: 0 8px; color: var(--d4); font-weight: 700; }
-  .pback-trail :global(a) { color: var(--lt); text-decoration: none; }
+  /* Long names shorten with "…" instead of running into the next item (phones). */
+  .pback-trail :global(a) { color: var(--lt); text-decoration: none; display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pback-trail :global(li:not(:last-child)) { flex: 0 1 auto; max-width: 45%; }
   .pback-trail :global(a:hover) { color: var(--white); text-decoration: underline; }
   .pback-trail :global([aria-current]) { color: var(--white); font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: block; }
   @media (max-width: 640px) {
