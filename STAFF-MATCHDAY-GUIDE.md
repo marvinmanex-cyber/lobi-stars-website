@@ -61,10 +61,10 @@ section 35.
    link** and/or the **Facebook live link** for this game and press **Save**.
    Leave them empty to show links to the official channels instead.
    - Only YouTube and Facebook links are accepted.
-   - These links feed the big **MATCHDAY** block at the top of the homepage and
+   - These links feed the **Watch live** button on the homepage match card and
      the **Follow live** buttons on Matchday Live (Listen live, Watch on YouTube,
-     Watch on Facebook). The block shows from midnight on match day until full
-     time. With a link saved, fans go straight to the live video, not just the channel.
+     Watch on Facebook). With a link saved, fans go straight to the live video,
+     not just the channel.
 5. **Live commentary:** in **Admin → Match Tickets & Settings**, edit the match and check
    *Live commentary available for this match* is ticked. Change *Commentary
    starts* only if it shouldn't start 15 minutes before kick-off. This works

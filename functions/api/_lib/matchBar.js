@@ -7,6 +7,10 @@
 //   | Sun 8 Nov | 4:00 PM | Kick-off in 25d 05h 42m 10s | [Buy ticket from ₦1,000] [More ▾]
 // One main button: Buy ticket (home match on sale), Listen live (live match),
 // otherwise Match Centre. The other actions are in the "More" menu.
+// In the middle (since 6 Dec 2026): "Live commentary & live stream" with two
+// buttons, Live commentary and Watch live (home games are streamed on YouTube
+// and Facebook). MatchBar.astro points Live commentary straight at Aeson Sports
+// Radio's listen page while the commentary is on air.
 import { WEB_LOGOS as TEAM_LOGOS } from './teamLogos.js'; // WebP copies for web pages
 import { matchSlug } from './matchSlug.js';
 import { matchBarMatch, naira } from './tickets/rules.js';
@@ -45,8 +49,17 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
   // No commentary for this match: promote Watch Live (Matchday Live) instead of Listen Live.
   const watch = (cls, role) => `<a class="${cls}" href="/matches/${esc(slug)}/live/"${role} data-track="watch_click" data-track-label="${esc(slug)}" aria-label="Watch ${esc(title)} live">${cls.includes('mb-btn') ? '<span class="mb-live-dot" aria-hidden="true"></span>' : ''}Watch live</a>`;
   const liveLink = m.commentary === false ? watch : listen;
+  // How to follow the match: Live commentary (when the match has it) and Watch live (home games).
+  const canListen = m.commentary !== false, canWatch = home;
+  const follow = !postponed && (canListen || canWatch);
+  const ICON_LISTEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/></svg>';
+  const ICON_WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
+  const followHtml = !follow ? '' : `<div class="mb-follow">
+<p class="mb-follow-h"><span class="mb-follow-dot" aria-hidden="true"></span>${canListen && canWatch ? 'Live commentary &amp; live stream' : canListen ? 'Live commentary' : 'Live stream'}</p>
+<div class="mb-follow-btns">${canListen ? `<a class="mb-fbtn mb-fbtn--listen" href="${home ? `/matches/${esc(slug)}/live/#commentary` : '/commentary/'}" data-mb-listen data-match="${esc(m.id)}" data-track="commentary_click" data-track-label="${esc(slug)}"><span class="mb-fbtn-i">${ICON_LISTEN}</span><span class="mb-fbtn-t">Live commentary<small data-mb-listen-sub>On Aeson Sports Radio</small></span></a>` : ''}${canWatch ? `<a class="mb-fbtn mb-fbtn--watch" href="/matches/${esc(slug)}/live/#watch" data-track="watch_click" data-track-label="${esc(slug)}"><span class="mb-fbtn-i">${ICON_WATCH}</span><span class="mb-fbtn-t">Watch live<small>YouTube &amp; Facebook</small></span></a>` : ''}</div>
+</div>`;
   let primary;
-  if (live) primary = liveLink('mb-btn mb-btn--primary', '');
+  if (live && !follow) primary = liveLink('mb-btn mb-btn--primary', '');
   else if (home && !postponed && t.state === 'on_sale') primary = `<a class="mb-btn mb-btn--primary" href="/tickets/?event=${encodeURIComponent(m.id)}">${t.free ? 'Get free ticket' : 'Buy ticket'}${t.fromKobo ? ` <small>from ${esc(naira(t.fromKobo))}</small>` : ''}</a>`;
   else primary = `<a class="mb-btn mb-btn--primary" href="${centre}">Match Centre</a>`;
   const item = html => `<li role="none">${html}</li>`;
@@ -54,7 +67,7 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
   if (!primary.includes(`href="${centre}"`)) more.push(item(`<a role="menuitem" href="${centre}">Match Centre</a>`));
   if (!postponed && p) more.push(item(`<a role="menuitem" href="/api/calendar?match=${encodeURIComponent(slug)}">Add to calendar</a>`));
   more.push(item(`<button type="button" role="menuitem" data-fx-share data-url="${centre}" data-title="${esc(title)}">Share</button>`));
-  if (!live) more.push(item(liveLink('', ' role="menuitem"')));
+  if (!live && !follow) more.push(item(liveLink('', ' role="menuitem"')));
 
   const mid = live && Number.isInteger(m.home_score) && Number.isInteger(m.away_score)
     ? `<span class="mb-score" aria-label="Score ${esc(m.home_score)} to ${esc(m.away_score)}">${esc(m.home_score)}<span aria-hidden="true">–</span>${esc(m.away_score)}</span>`
@@ -71,6 +84,7 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
 <div class="mb-main"><div class="mb-meta"><span class="mb-ha mb-ha--${home ? 'home' : 'away'}">${home ? 'Home' : 'Away'}</span>${m.matchday ? `<span class="mb-md">Matchday ${esc(m.matchday)}</span>` : `<span class="mb-md">${esc(m.competition || 'Next match')}</span>`}</div>
 <div class="mb-teams">${team(m.home_team, 'h')}${mid}${team(m.away_team, 'a')}</div>
 <p class="mb-venue"><span class="mb-sr">Venue: </span>${esc(m.venue || 'Venue to be confirmed')}</p></div>
+${followHtml}
 ${when}
 ${status}
 <div class="mb-acts">${primary}${home && !postponed && !KITCHEN_OPENING_SOON ? '<a class="mb-btn mb-btn--food" href="https://matchdaykitchen.com.ng/kitchen/" data-track="kitchen_click" data-track-label="match_bar">Order food to your seat</a>' : ''}<div class="mb-more"><button type="button" class="mb-btn mb-btn--more" aria-haspopup="true" aria-expanded="false" aria-controls="mbMenu">More <span aria-hidden="true">&#9662;</span></button><ul class="mb-menu" id="mbMenu" role="menu" aria-label="More for ${esc(title)}" hidden>${more.join('')}</ul></div></div>

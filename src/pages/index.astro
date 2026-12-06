@@ -8,7 +8,6 @@ import NextMatches from '../components/news/NextMatches.astro';
 import NewsCarousel from '../components/news/NewsCarousel.astro';
 import ShopCard from '../components/ShopCard.astro';
 import PartnersShowcase from '../components/partners/PartnersShowcase.astro';
-import MatchdayHero from '../components/MatchdayHero.astro';
 import WhatsAppChannel from '../components/WhatsAppChannel.astro';
 import HomeHero from '../components/HomeHero.astro';
 import MatchdayGames from '../components/fans/MatchdayGames.astro';
@@ -75,8 +74,6 @@ const websiteJsonLd = {
   description="Official website of Lobi Stars FC of Makurdi, Benue State: fixtures, results, news, tickets, membership and the club shop."
   jsonLd={[teamJsonLd, websiteJsonLd]}
 >
-  <!-- Match day: the big MATCHDAY block (badges, countdown or score, Listen / Watch on YouTube / Watch on Facebook). -->
-  <MatchdayHero />
   <!-- "FULL TIME" banner for 24 hours after a match: filled in on the server (functions/index.js). -->
   <div class="ftb" id="ftBanner" hidden></div>
   <HomeHero />

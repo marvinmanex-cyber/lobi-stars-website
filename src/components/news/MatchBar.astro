@@ -16,8 +16,8 @@ import '../../styles/club-logo.css';
     display: grid; align-items: center; gap: 12px 16px; box-sizing: border-box;
     /* Desktop: names and venue on the left; date, countdown and buttons on the
        right in two rows, so the club names always keep one straight line. */
-    grid-template-columns: minmax(max-content, 1fr) auto auto;
-    grid-template-areas: "main when cd" "main acts acts";
+    grid-template-columns: max-content minmax(0, 1fr) auto auto;
+    grid-template-areas: "main follow when cd" "main follow acts acts";
     padding: 14px 22px; min-height: 88px;
     background: var(--d2); color: var(--white); border-radius: 14px; border-top: 4px solid var(--red);
     box-shadow: 0 2px 6px rgba(16, 24, 40, .08), 0 14px 32px -16px rgba(16, 24, 40, .35);
@@ -66,13 +66,31 @@ import '../../styles/club-logo.css';
   .mb :global(.mb-menu a:hover), .mb :global(.mb-menu a:focus-visible), .mb :global(.mb-menu button:hover), .mb :global(.mb-menu button:focus-visible) { background: var(--d3); color: var(--red-text); outline: none; }
   .mb :global(a:focus-visible), .mb :global(button:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
 
+  /* Live commentary & live stream: in the middle of the card. */
+  .mb :global(.mb-follow) { grid-area: follow; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  .mb :global(.mb-follow-h) { display: inline-flex; align-items: center; gap: 7px; margin: 0; font: 700 13px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--red-text); text-align: center; }
+  .mb :global(.mb-follow-dot) { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex: none; box-shadow: 0 0 0 3px rgba(227, 30, 36, .2); animation: mb-pulse 1.4s infinite; }
+  .mb :global(.mb-follow-btns) { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .mb :global(.mb-fbtn) { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 16px 6px 7px; border-radius: 999px; text-decoration: none; box-sizing: border-box; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .35); }
+  .mb :global(.mb-fbtn:hover) { transform: translateY(-1px); box-shadow: 0 8px 18px -6px rgba(16, 24, 40, .45); }
+  .mb :global(.mb-fbtn-i) { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .mb :global(.mb-fbtn-i svg) { width: 19px; height: 19px; }
+  .mb :global(.mb-fbtn-t) { display: flex; flex-direction: column; gap: 2px; font: 700 15px/1 'Barlow Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .mb :global(.mb-fbtn-t small) { font: 600 11px/1 'Barlow', sans-serif; letter-spacing: 0; text-transform: none; opacity: .85; }
+  .mb :global(.mb-fbtn--listen) { background: #FFC72C; color: #15181D; }
+  .mb :global(.mb-fbtn--listen .mb-fbtn-i) { background: #15181D; color: #FFC72C; }
+  .mb :global(.mb-fbtn--watch) { background: #15181D; color: #fff; }
+  .mb :global(.mb-fbtn--watch .mb-fbtn-i) { background: var(--red); color: #fff; }
+  /* On air now: a small LIVE tag on the button. */
+  .mb :global(.mb-fbtn.is-live::after) { content: 'LIVE'; position: absolute; top: -8px; right: 10px; padding: 2px 7px; border-radius: 999px; background: var(--red); color: #fff; font: 700 10px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .12em; box-shadow: 0 0 0 2px var(--d2); }
+
   /* Below 1180px: a compact card. Row 1: crests and names, venue under them;
      row 2: date and time left, countdown right; then the buttons. */
   @media (max-width: 1179px) {
     .mb { margin-top: -28px; }
     .mb :global(.mb-card) {
       grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "main main" "when cd" "acts acts";
+      grid-template-areas: "main main" "follow follow" "when cd" "acts acts";
       gap: 10px 14px; padding: 14px 16px;
     }
     .mb :global(.mb-teams) { justify-content: space-between; }
@@ -89,7 +107,9 @@ import '../../styles/club-logo.css';
   }
   /* Phones: the countdown gets its own full-width row under the date and time. */
   @media (max-width: 480px) {
-    .mb :global(.mb-card) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "when" "cd" "acts"; }
+    .mb :global(.mb-card) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "follow" "when" "cd" "acts"; }
+    .mb :global(.mb-follow), .mb :global(.mb-follow-btns) { justify-self: stretch; }
+    .mb :global(.mb-fbtn) { flex: 1 1 140px; }
     .mb :global(.mb-cd) { justify-self: stretch; }
     .mb :global(.mb-tile) { flex: 1; }
   }
@@ -101,7 +121,7 @@ import '../../styles/club-logo.css';
     .mb :global(.mb-tile) { min-width: 44px; padding: 6px 4px 5px; }
     .mb :global(.mb-tile b) { font-size: 22px; }
   }
-  @media (prefers-reduced-motion: reduce) { .mb :global(.mb-pulse), .mb :global(.mb-live-dot) { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .mb :global(.mb-pulse), .mb :global(.mb-live-dot), .mb :global(.mb-follow-dot) { animation: none; } .mb :global(.mb-fbtn) { transition: none; } }
 </style>
 
 <script>
@@ -110,6 +130,25 @@ import '../../styles/club-logo.css';
   import { startCountdowns } from '../../lib/fixtureCards';
   startCountdowns();
   const bar = document.getElementById('matchBar');
+  // While the match's commentary is on air, "Live commentary" opens Aeson Sports Radio's
+  // Lobi Stars page directly (in a new tab) and shows a LIVE tag.
+  const listenBtn = bar?.querySelector<HTMLAnchorElement>('[data-mb-listen]');
+  if (listenBtn) {
+    const base = listenBtn.getAttribute('href') || '/commentary/';
+    const sub = listenBtn.querySelector('[data-mb-listen-sub]');
+    const check = async () => {
+      try {
+        const c = await (await fetch('/api/commentary')).json();
+        const on = c.state === 'live' && c.fixture?.id === listenBtn.dataset.match && !!(c.listenUrl || c.streamUrl);
+        listenBtn.classList.toggle('is-live', on);
+        if (on && c.listenUrl) { listenBtn.href = c.listenUrl; listenBtn.target = '_blank'; listenBtn.rel = 'noopener'; listenBtn.dataset.track = 'commentary_play'; listenBtn.dataset.trackLabel = c.fixture.id; }
+        else { listenBtn.href = on ? '/commentary/' : base; listenBtn.removeAttribute('target'); listenBtn.dataset.track = 'commentary_click'; }
+        if (sub) sub.textContent = on ? 'Listen now · Aeson Sports Radio' : 'On Aeson Sports Radio';
+      } catch { /* keep the link to the commentary page */ }
+    };
+    check();
+    setInterval(check, 60_000);
+  }
   const btn = bar?.querySelector<HTMLButtonElement>('.mb-btn--more');
   const menu = bar?.querySelector<HTMLElement>('.mb-menu');
   if (btn && menu) {
