@@ -32,11 +32,11 @@ export function followStates(m, { now = Date.now() } = {}) {
   const playing = LIVE.includes(m.status);
   const start = ko - COMMENTARY_LEAD_MS;
   const listen = over ? { state: 'ended', badge: 'Full-time', sub: 'Commentary has ended' }
-    : start > now ? { state: 'soon', badge: `Starts ${t12(start)}`, sub: `Commentary starts at ${t12(start)}` }
-    : { state: 'soon', badge: 'Soon', sub: 'Commentary about to start' };
+    : start > now ? { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `Commentary starts at ${t12(start)}` }
+    : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: 'Commentary about to start' };
   const watch = playing ? { state: 'live', badge: 'Live', sub: 'Watch now · YouTube & Facebook' }
     : over ? (m.has_stream ? { state: 'ended', badge: 'Replay', sub: 'Watch the replay' } : { state: 'ended', badge: 'Full-time', sub: 'YouTube & Facebook' })
-    : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `YouTube & Facebook from ${t12(ko)}` };
+    : { state: 'soon', badge: '', sub: 'YouTube & Facebook' };
   return { listen, watch };
 }
 const LIVE = ['live', 'half-time', 'half_time'];
@@ -75,7 +75,7 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
   const ICON_LISTEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/></svg>';
   const ICON_WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
   const fs = followStates(m, { now });
-  const badge = s => `<span class="mb-fbadge mb-fbadge--${s.state}" data-badge>${esc(s.badge)}</span>`;
+  const badge = s => `<span class="mb-fbadge mb-fbadge--${s.state}" data-badge${s.badge ? '' : ' hidden'}>${esc(s.badge)}</span>`;
   const followHtml = !follow ? '' : `<div class="mb-follow" data-match="${esc(m.id)}" data-ko="${esc(new Date(Date.parse(m.event_date)).toISOString())}" data-status="${esc(m.status || 'scheduled')}" data-has-stream="${m.has_stream ? '1' : ''}">
 <p class="mb-follow-h"><span class="mb-follow-dot" aria-hidden="true"></span>${canListen && canWatch ? 'Live commentary &amp; live stream' : canListen ? 'Live commentary' : 'Live stream'}</p>
 <div class="mb-follow-btns">${canListen ? `<a class="mb-fbtn mb-fbtn--listen" href="${home ? `/matches/${esc(slug)}/live/#commentary` : '/commentary/'}" data-mb-listen data-match="${esc(m.id)}" data-track="commentary_click" data-track-label="${esc(slug)}">${badge(fs.listen)}<span class="mb-fbtn-i">${ICON_LISTEN}</span><span class="mb-fbtn-t">Live commentary<small data-sub>${esc(fs.listen.sub)}</small></span></a>` : ''}${canWatch ? `<a class="mb-fbtn mb-fbtn--watch" href="/matches/${esc(slug)}/live/#watch" data-mb-watch data-track="watch_click" data-track-label="${esc(slug)}">${badge(fs.watch)}<span class="mb-fbtn-i">${ICON_WATCH}</span><span class="mb-fbtn-t">Watch live<small data-sub>${esc(fs.watch.sub)}</small></span></a>` : ''}</div>

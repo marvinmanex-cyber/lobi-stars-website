@@ -83,6 +83,7 @@ import '../../styles/club-logo.css';
   .mb :global(.mb-fbtn--watch .mb-fbtn-i) { background: var(--red); color: #fff; }
   /* The badge on each button: STARTS <time> (grey), LIVE (red, pulsing), FULL-TIME / REPLAY (dark). */
   .mb :global(.mb-fbadge) { position: absolute; top: -9px; right: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #5B6270; color: #fff; font: 700 10px/1.3 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 0 2px var(--d2); }
+  .mb :global(.mb-fbadge[hidden]) { display: none; }
   .mb :global(.mb-fbadge--live) { background: var(--red); }
   .mb :global(.mb-fbadge--live)::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: mb-pulse 1.2s infinite; }
   .mb :global(.mb-fbadge--ended) { background: #15181D; }
@@ -149,7 +150,7 @@ import '../../styles/club-logo.css';
     const paint = (btn: HTMLElement | null, st: St) => {
       if (!btn) return;
       const b = btn.querySelector<HTMLElement>('[data-badge]'), sub = btn.querySelector<HTMLElement>('[data-sub]');
-      if (b) { b.className = `mb-fbadge mb-fbadge--${st.state}`; b.textContent = st.badge; }
+      if (b) { b.className = `mb-fbadge mb-fbadge--${st.state}`; b.textContent = st.badge; b.hidden = !st.badge; }
       if (sub) sub.textContent = st.sub;
     };
     type S = { state?: string; live?: boolean; listenUrl?: string | null; streamUrl?: string | null; serverTime?: string;
@@ -173,8 +174,8 @@ import '../../styles/club-logo.css';
         const start = startIso ? Date.parse(startIso) : ko - 15 * 60_000;
         paint(listenBtn, over ? { state: 'ended', badge: 'Full-time', sub: 'Commentary has ended' }
           : onAir ? { state: 'live', badge: 'Live', sub: 'Listen now · Aeson Sports Radio' }
-          : start > now ? { state: 'soon', badge: `Starts ${t12(start)}`, sub: `Commentary starts at ${t12(start)}` }
-          : { state: 'soon', badge: 'Soon', sub: 'Commentary about to start' });
+          : start > now ? { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `Commentary starts at ${t12(start)}` }
+          : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: 'Commentary about to start' });
         // During the commentary window: Aeson's listen page (its pre-show view until Go live).
         if (windowOpen && !over && s!.listenUrl) { listenBtn.href = s!.listenUrl; listenBtn.target = '_blank'; listenBtn.rel = 'noopener'; }
         else { listenBtn.href = windowOpen && !over ? '/commentary/' : base; listenBtn.removeAttribute('target'); }
@@ -186,7 +187,7 @@ import '../../styles/club-logo.css';
         const playing = status === 'live' || status === 'half-time';
         paint(watchBtn, playing ? { state: 'live', badge: 'Live', sub: 'Watch now · YouTube & Facebook' }
           : over ? (follow.dataset.hasStream ? { state: 'ended', badge: 'Replay', sub: 'Watch the replay' } : { state: 'ended', badge: 'Full-time', sub: 'YouTube & Facebook' })
-          : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `YouTube & Facebook from ${t12(ko)}` });
+          : { state: 'soon', badge: '', sub: 'YouTube & Facebook' });
       }
     };
     check();

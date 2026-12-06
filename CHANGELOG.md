@@ -13,7 +13,8 @@ in HANDOVER-TODO.md.
 - **Problem:** the homepage match card and the commentary player showed **LIVE**
   as soon as the commentary time window opened (even with nobody on air).
 - **Now:** each button on the match card has a badge with three states:
-  - **Starts 3:45 PM** (grey): not on air yet. The real start time is shown.
+  - **Starts 4:00 PM** (grey, kick-off time) on *Live commentary* before it is on air;
+    *Watch live* shows no badge until the match starts.
   - **LIVE** (red, pulsing): *Live commentary* only when Aeson Sports Radio's
     studio is on air (their **Go live**); *Watch live* only while the match is
     live in Live Match Control (**Start Match** to **End Match**).
