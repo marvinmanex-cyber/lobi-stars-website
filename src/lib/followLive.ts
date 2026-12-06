@@ -7,7 +7,7 @@ import { fmtTime } from './matchUi';
 export type FollowMatch = { id: string; slug: string; home_team: string; away_team: string; event_date: string; status?: string; is_home?: boolean; commentary?: boolean };
 export type FollowStream = { youtube: { url: string } | null; facebook: { url: string } | null } | null | undefined;
 /** /api/live-status (or /api/commentary): `live` is true only when Aeson says it is on air. */
-export type FollowComm = { state?: string; live?: boolean; fixture?: { id: string; status?: string; commentaryStart?: string | null } | null; upcoming?: { id: string; commentaryStart?: string | null }[]; listenUrl?: string | null; streamUrl?: string | null } | null;
+export type FollowComm = { state?: string; live?: boolean; fixture?: { id: string; status?: string; commentaryStart?: string | null } | null; upcoming?: { id: string; commentaryStart?: string | null }[]; listenUrl?: string | null; listenPage?: string | null; streamUrl?: string | null } | null;
 
 const ICONS = {
   listen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/></svg>',
@@ -73,7 +73,8 @@ export function followLive({ m, stream, comm, channels, onCommentaryTab, comment
     else if (c.windowOpen) add({ kind: 'listen', title: 'Listen live', sub: 'Commentary about to start · Aeson Sports Radio', href: c.href, external: c.external });
     else {
       const sub = `Live commentary from ${c.start ? fmtTime(c.start) : ko}`;
-      if (onCommentaryTab) add({ kind: 'listen', title: 'Listen live', sub, onClick: onCommentaryTab });
+      if (comm?.listenPage) add({ kind: 'listen', title: 'Listen live', sub, href: comm.listenPage, external: true });
+      else if (onCommentaryTab) add({ kind: 'listen', title: 'Listen live', sub, onClick: onCommentaryTab });
       else add({ kind: 'listen', title: 'Listen live', sub, href: commentaryPage || '/commentary/' });
     }
   }

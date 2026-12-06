@@ -318,6 +318,8 @@ export async function publicCommentaryState(env, now = Date.now()) {
     listenMode: s.listenMode,
     // Aeson's listen page: only while a match's commentary window is open.
     listenUrl: live && partner ? s.listenUrl : null,
+    // The same page at any time (Aeson shows its own off-air / starts-at view): where every Listen button goes.
+    listenPage: s.enabled && partner ? s.listenUrl : null,
     streamUrl: live && !partner ? s.streamUrl : null,
     backupUrl: live && !partner && s.backupUrl ? s.backupUrl : null,
     commentators: s.commentators || null,

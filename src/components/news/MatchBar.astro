@@ -139,13 +139,13 @@ import '../../styles/club-logo.css';
   // The two buttons' badges. Live commentary is LIVE only while Aeson Sports Radio's studio
   // is on air (/api/live-status "live": set by Go live, never by the date); Watch live is LIVE
   // while the match is live in Live Match Control. No answer: the safe "Starts …" state, never LIVE.
-  type S = { state?: string; live?: boolean; listenUrl?: string | null; streamUrl?: string | null; serverTime?: string;
+  type S = { state?: string; live?: boolean; listenUrl?: string | null; listenPage?: string | null; streamUrl?: string | null; serverTime?: string;
     fixture?: { id: string; status?: string; commentaryStart?: string | null } | null; upcoming?: { id: string; commentaryStart?: string | null }[] };
-  // Every copy of the buttons: the match card, and the hero on phones and tablets.
+  // The buttons in the match card.
   const painters = [...document.querySelectorAll<HTMLElement>('.mb-follow')].map(follow => {
     const listenBtn = follow.querySelector<HTMLAnchorElement>('[data-mb-listen]');
     const watchBtn = follow.querySelector<HTMLAnchorElement>('[data-mb-watch]');
-    const base = listenBtn?.getAttribute('href') || '/commentary/';
+    const base = listenBtn?.dataset.clubHref || '/commentary/';
     const id = follow.dataset.match || '';
     const ko = Date.parse(follow.dataset.ko || '');
     const t12 = (ms: number) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Lagos' });
@@ -172,8 +172,10 @@ import '../../styles/club-logo.css';
           : start > now ? { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `Commentary starts at ${t12(start)}` }
           : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: 'Commentary about to start' });
         // During the commentary window: Aeson's listen page (its pre-show view until Go live).
-        if (windowOpen && !over && s!.listenUrl) { listenBtn.href = s!.listenUrl; listenBtn.target = '_blank'; listenBtn.rel = 'noopener'; }
-        else { listenBtn.href = windowOpen && !over ? '/commentary/' : base; listenBtn.removeAttribute('target'); }
+        // Aeson's listen page at any time (it shows its own off-air / starts-at view); no answer: leave the link as it is.
+        const page = s ? (s.listenUrl || s.listenPage || null) : undefined;
+        if (page) { listenBtn.href = page; listenBtn.target = '_blank'; listenBtn.rel = 'noopener'; }
+        else if (page === null) { listenBtn.href = windowOpen && !over ? '/commentary/' : base; listenBtn.removeAttribute('target'); }
         listenBtn.dataset.track = onAir ? 'commentary_play' : 'commentary_click';
         listenBtn.dataset.trackLabel = onAir ? id : listenBtn.dataset.trackLabel || '';
       }

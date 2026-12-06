@@ -8,6 +8,20 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-06: one listening page everywhere; buttons only in the match card
+
+- **Every Listen button now opens Aeson Sports Radio's Lobi Stars page**
+  (`https://www.aesonsports.com/listen/lobi-stars`) at any time, on phones and
+  laptops: the homepage *Live commentary* button, *Listen live* on Matchday Live,
+  and the play button of the club's own player (Commentary tab, /commentary).
+  Before Aeson goes live, their page shows its own off-air / starts-at view.
+  Before, before 3:45 PM, phones were sent to the club's own off-air player instead.
+- **Removed** the copy of the Live commentary / Watch live buttons from the top
+  picture on phones (they appeared twice); they stay in the match card.
+- **Who it affects:** fans. Staff: nothing to do.
+
+---
+
 ## 2026-12-06: phones see Live commentary & Watch live on the first screen
 
 - **Problem:** on phones and tablets the homepage's first screen was only the

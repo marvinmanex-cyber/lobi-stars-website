@@ -29,7 +29,7 @@ export type LiveInfo = {
   enabled: boolean; brand: string; state: 'live' | 'today' | 'off'; fixture: LiveFixture | null;
   streamUrl: string | null; backupUrl: string | null; commentators: string | null; upcoming: LiveFixture[]; serverTime: string;
   // "partner": the Listen buttons open Aeson Sports Radio's page (listenUrl, only while a commentary window is open).
-  listenMode?: 'partner' | 'here'; listenUrl?: string | null;
+  listenMode?: 'partner' | 'here'; listenUrl?: string | null; listenPage?: string | null;
   // From /api/live-status (absent in the page's embedded first state):
   live?: boolean; onAir?: boolean; stale?: boolean; listeners?: number | null;
   broadcast?: { title: string; commentators: string[]; startedAt: string | null } | null;

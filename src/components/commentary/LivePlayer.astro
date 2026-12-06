@@ -193,7 +193,7 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
 
     // Aeson mode: Listen opens Aeson Sports Radio's Lobi Stars page in a new tab
     // (no audio plays here). Counted as a listen in the Broadcast report.
-    const partnerUrl = () => (!engine.info?.streamUrl && engine.info?.listenUrl) || '';
+    const partnerUrl = () => (!engine.info?.streamUrl && (engine.info?.listenUrl || engine.info?.listenPage)) || '';
     playBtn.addEventListener('click', () => {
       const url = partnerUrl();
       if (!url) { engine.toggle(); return; }
@@ -234,7 +234,8 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
 
       root.classList.toggle('lp--partner', partner);
       if (stopBtn) stopBtn.hidden = !engine.active;
-      playBtn.disabled = !canPlay && !on;
+      // Aeson mode: the button opens Aeson's page at any time (it shows its own off-air view).
+      playBtn.disabled = !canPlay && !on && !(partner && !otherMatch && partnerUrl());
       playBtn.classList.toggle('is-playing', engine.playing);
       playBtn.classList.toggle('is-busy', busy);
       playBtn.setAttribute('aria-pressed', String(on));
