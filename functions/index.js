@@ -1,6 +1,6 @@
 import { renderPage, fill, publicMatches, nextMatchesHtml, fullTimeBannerHtml, previewSlugs } from './api/_lib/ssr.js';
 import { programmeStripData, programmeStripHtml } from './api/_lib/programmeStrip.js';
-import { matchBarHtml } from './api/_lib/matchBar.js';
+import { matchBarHtml, heroFollowHtml } from './api/_lib/matchBar.js';
 import { miniTableFor } from './api/_lib/miniTable.js';
 import { maybeRunScheduledNewsletters } from './api/_lib/newsletterSend.js';
 
@@ -19,6 +19,8 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const strip = programmeStripHtml(await programmeStripData(env, matches).catch(err => { console.error('[home] programme strip', err); return null; }));
   const res = await renderPage(request, env, '/', [
     ['#matchBar', { element(el) { const bar = matchBarHtml(matches); if (bar) { el.setInnerContent(bar, { html: true }); el.removeAttribute('hidden'); } } }],
+    // Phones and tablets: the same Live commentary / Watch live buttons in the hero, on the first screen.
+    ['#heroFollow', { element(el) { const h = heroFollowHtml(matches); if (h) { el.setInnerContent(h, { html: true }); el.removeAttribute('hidden'); } } }],
     ['[data-nm-track]', fill(nextMatchesHtml(matches, Date.now(), previews))],
     ['#ftBanner', { element(el) { if (banner) { el.setInnerContent(banner, { html: true }); el.removeAttribute('hidden'); } } }],
     // The league table in the page itself, so nothing jumps when it arrives (layout shift).

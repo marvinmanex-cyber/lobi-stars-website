@@ -60,6 +60,7 @@ import '../styles/follow-live.css';
   .ml :global(.ml-tab[aria-selected='true']) { background: #fff; color: var(--red-text); }
   .ml :global(.ml-tab:focus-visible) { outline: 3px solid #FFC72C; outline-offset: -3px; }
   .ml :global(.ml-panel) { padding: 30px 0 40px; min-height: 260px; }
+  .ml :global(.ml-tab) { scroll-margin-top: 90px; }
   .ml :global(.ml-card) { border: 1px solid var(--d4); border-radius: 14px; padding: 26px; background: #fff; text-align: center; max-width: 720px; margin: 0 auto; }
   .ml :global(.ml-card h2) { margin: 0 0 8px; font: 400 30px/1 'Bebas Neue', sans-serif; letter-spacing: 1px; }
   .ml :global(.ml-card p) { margin: 0 0 16px; color: var(--lt); line-height: 1.6; }
@@ -238,7 +239,7 @@ import '../styles/follow-live.css';
     if (!isOver(m)) {
       const follow = el('div', 'ml-follow');
       follow.append(el('p', 'ml-follow-h', isLive(m) ? 'Follow the match live' : `Live on YouTube & Facebook${m.commentary !== false ? ', with live commentary' : ''}`),
-        followLive({ m, stream: m.stream, comm, channels: { youtube: settings.youtubeChannel, facebook: settings.facebookPage }, onCommentaryTab: () => select('commentary') }));
+        followLive({ m, stream: m.stream, comm, channels: { youtube: settings.youtubeChannel, facebook: settings.facebookPage }, onCommentaryTab: () => openTab('commentary') }));
       inner.append(follow);
     }
     inner.append(info);
@@ -694,6 +695,12 @@ import '../styles/follow-live.css';
     note.append('Trouble playing? ', link(st[source]!.url, `Open on ${source === 'youtube' ? 'YouTube' : 'Facebook'}`, '', true));
     out.push(note);
     return out;
+  }
+
+  // Open a tab from a button higher up the page and bring its content into view (on a phone it is a screen or more below).
+  function openTab(id: string) {
+    select(id);
+    requestAnimationFrame(() => document.getElementById('mltab-' + id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
   }
 
   function select(id: string) {

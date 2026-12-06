@@ -8,6 +8,19 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-06: phones see Live commentary & Watch live on the first screen
+
+- **Problem:** on phones and tablets the homepage's first screen was only the
+  "Lobi Stars" picture; the Live commentary and Watch live buttons were below it.
+- **Now:** on screens up to 900px wide, the same heading and two buttons (with
+  their STARTS / LIVE / FULL-TIME badges) also sit inside the top picture, under
+  "Glory to Glory". Laptops are unchanged (the buttons stay in the match card).
+- **Matchday Live:** before the commentary starts, *Listen live* opens the
+  Commentary tab and now scrolls down to it (on a phone nothing seemed to happen).
+- **Who it affects:** fans on phones and tablets. Staff: nothing to do.
+
+---
+
 ## 2026-12-06: LIVE badges only when actually on air
 
 - **Problem:** the homepage match card and the commentary player showed **LIVE**

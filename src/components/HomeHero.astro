@@ -33,6 +33,8 @@ const photos = slides.length
   <div class="hh-inner">
     <h1 class="hh-title" id="hh-title"><span class="hh-lobi">Lobi</span> <span class="hh-stars">Stars</span><span class="hh-fc">Football Club</span></h1>
     <p class="hh-tag">Glory to Glory</p>
+    <!-- Phones and tablets: Live commentary / Watch live for the next match (filled on the server, functions/index.js; badges kept current by MatchBar.astro). -->
+    <div class="hh-follow" id="heroFollow" hidden></div>
     <div class="hh-acts">
       <a class="btn-p" href="/fixtures/">Lobi Stars match today</a>
       <a class="btn-o hh-o" href="/tickets">Buy Tickets</a>
@@ -72,6 +74,15 @@ const photos = slides.length
   .hh-fc { display: block; margin-top: 10px; font: 700 clamp(15px, 2.4vw, 24px)/1 'Barlow Condensed', sans-serif; letter-spacing: clamp(6px, 1.4vw, 14px); text-transform: uppercase; color: #fff; }
   .hh-tag { margin: 18px 0 0; font: 700 clamp(14px, 1.8vw, 18px)/1 'Barlow Condensed', sans-serif; letter-spacing: 6px; text-transform: uppercase; color: rgba(255,255,255,.9); }
   .hh-acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+  .hh-follow { margin-top: 22px; }
+  .hh-follow :global(.mb-follow-h) { color: #FFC72C; }
+  .hh-follow :global(.mb-fbadge) { box-shadow: 0 0 0 2px rgba(10, 10, 10, .55); }
+  @media (min-width: 901px) { .hh-follow { display: none !important; } }
+  @media (max-width: 600px) {
+    .hh-follow :global(.mb-follow-btns) { align-self: stretch; }
+    .hh-follow :global(.mb-fbtn) { flex: 1 1 150px; }
+    .hh-acts { margin-top: 22px; }
+  }
   .hh-o { color: #fff; border-color: rgba(255,255,255,.7); }
   .hh-o:hover { background: #fff; color: var(--rdp); border-color: #fff; }
   @media (max-width: 600px) {

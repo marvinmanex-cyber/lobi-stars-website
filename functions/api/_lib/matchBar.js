@@ -52,6 +52,31 @@ function countdown(iso) {
 <span class="fx-cd-plain"></span></div>`;
 }
 
+/** "Live commentary & live stream": the two buttons with their badges (match card, and the hero on phones). '' when not offered. */
+export function followBlock(m, { now = Date.now() } = {}) {
+  const home = typeof m.is_home === 'boolean' ? m.is_home : isLobi(m.home_team);
+  const slug = m.slug || matchSlug(m);
+  const postponed = m.status === 'postponed';
+  // How to follow the match: Live commentary (when the match has it) and Watch live (home games).
+  const canListen = m.commentary !== false, canWatch = home;
+  const follow = !postponed && (canListen || canWatch);
+  const ICON_LISTEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/></svg>';
+  const ICON_WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
+  const fs = followStates(m, { now });
+  const badge = s => `<span class="mb-fbadge mb-fbadge--${s.state}" data-badge${s.badge ? '' : ' hidden'}>${esc(s.badge)}</span>`;
+  if (!follow) return '';
+  return `<div class="mb-follow" data-match="${esc(m.id)}" data-ko="${esc(new Date(Date.parse(m.event_date)).toISOString())}" data-status="${esc(m.status || 'scheduled')}" data-has-stream="${m.has_stream ? '1' : ''}">
+<p class="mb-follow-h"><span class="mb-follow-dot" aria-hidden="true"></span>${canListen && canWatch ? 'Live commentary &amp; live stream' : canListen ? 'Live commentary' : 'Live stream'}</p>
+<div class="mb-follow-btns">${canListen ? `<a class="mb-fbtn mb-fbtn--listen" href="${home ? `/matches/${esc(slug)}/live/#commentary` : '/commentary/'}" data-mb-listen data-match="${esc(m.id)}" data-track="commentary_click" data-track-label="${esc(slug)}">${badge(fs.listen)}<span class="mb-fbtn-i">${ICON_LISTEN}</span><span class="mb-fbtn-t">Live commentary<small data-sub>${esc(fs.listen.sub)}</small></span></a>` : ''}${canWatch ? `<a class="mb-fbtn mb-fbtn--watch" href="/matches/${esc(slug)}/live/#watch" data-mb-watch data-track="watch_click" data-track-label="${esc(slug)}">${badge(fs.watch)}<span class="mb-fbtn-i">${ICON_WATCH}</span><span class="mb-fbtn-t">Watch live<small data-sub>${esc(fs.watch.sub)}</small></span></a>` : ''}</div>
+</div>`;
+}
+
+/** The follow block for the next match, for the homepage hero (phones and tablets). */
+export function heroFollowHtml(matches, { now = Date.now() } = {}) {
+  const m = matchBarMatch(matches, now);
+  return m ? followBlock(m, { now }) : '';
+}
+
 /** The bar's inside (escaped), or '' when there is no match left (the bar stays hidden). */
 export function matchBarHtml(matches, { now = Date.now() } = {}) {
   const m = matchBarMatch(matches, now);
@@ -69,17 +94,8 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
   // No commentary for this match: promote Watch Live (Matchday Live) instead of Listen Live.
   const watch = (cls, role) => `<a class="${cls}" href="/matches/${esc(slug)}/live/"${role} data-track="watch_click" data-track-label="${esc(slug)}" aria-label="Watch ${esc(title)} live">${cls.includes('mb-btn') ? '<span class="mb-live-dot" aria-hidden="true"></span>' : ''}Watch live</a>`;
   const liveLink = m.commentary === false ? watch : listen;
-  // How to follow the match: Live commentary (when the match has it) and Watch live (home games).
-  const canListen = m.commentary !== false, canWatch = home;
-  const follow = !postponed && (canListen || canWatch);
-  const ICON_LISTEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/></svg>';
-  const ICON_WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
-  const fs = followStates(m, { now });
-  const badge = s => `<span class="mb-fbadge mb-fbadge--${s.state}" data-badge${s.badge ? '' : ' hidden'}>${esc(s.badge)}</span>`;
-  const followHtml = !follow ? '' : `<div class="mb-follow" data-match="${esc(m.id)}" data-ko="${esc(new Date(Date.parse(m.event_date)).toISOString())}" data-status="${esc(m.status || 'scheduled')}" data-has-stream="${m.has_stream ? '1' : ''}">
-<p class="mb-follow-h"><span class="mb-follow-dot" aria-hidden="true"></span>${canListen && canWatch ? 'Live commentary &amp; live stream' : canListen ? 'Live commentary' : 'Live stream'}</p>
-<div class="mb-follow-btns">${canListen ? `<a class="mb-fbtn mb-fbtn--listen" href="${home ? `/matches/${esc(slug)}/live/#commentary` : '/commentary/'}" data-mb-listen data-match="${esc(m.id)}" data-track="commentary_click" data-track-label="${esc(slug)}">${badge(fs.listen)}<span class="mb-fbtn-i">${ICON_LISTEN}</span><span class="mb-fbtn-t">Live commentary<small data-sub>${esc(fs.listen.sub)}</small></span></a>` : ''}${canWatch ? `<a class="mb-fbtn mb-fbtn--watch" href="/matches/${esc(slug)}/live/#watch" data-mb-watch data-track="watch_click" data-track-label="${esc(slug)}">${badge(fs.watch)}<span class="mb-fbtn-i">${ICON_WATCH}</span><span class="mb-fbtn-t">Watch live<small data-sub>${esc(fs.watch.sub)}</small></span></a>` : ''}</div>
-</div>`;
+  const followHtml = followBlock(m, { now });
+  const follow = !!followHtml;
   let primary;
   if (live && !follow) primary = liveLink('mb-btn mb-btn--primary', '');
   else if (home && !postponed && t.state === 'on_sale') primary = `<a class="mb-btn mb-btn--primary" href="/tickets/?event=${encodeURIComponent(m.id)}">${t.free ? 'Get free ticket' : 'Buy ticket'}${t.fromKobo ? ` <small>from ${esc(naira(t.fromKobo))}</small>` : ''}</a>`;
