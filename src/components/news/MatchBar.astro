@@ -81,8 +81,12 @@ import '../../styles/club-logo.css';
   .mb :global(.mb-fbtn--listen .mb-fbtn-i) { background: #15181D; color: #FFC72C; }
   .mb :global(.mb-fbtn--watch) { background: #15181D; color: #fff; }
   .mb :global(.mb-fbtn--watch .mb-fbtn-i) { background: var(--red); color: #fff; }
-  /* On air now: a small LIVE tag on the button. */
-  .mb :global(.mb-fbtn.is-live::after) { content: 'LIVE'; position: absolute; top: -8px; right: 10px; padding: 2px 7px; border-radius: 999px; background: var(--red); color: #fff; font: 700 10px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .12em; box-shadow: 0 0 0 2px var(--d2); }
+  /* The badge on each button: STARTS <time> (grey), LIVE (red, pulsing), FULL-TIME / REPLAY (dark). */
+  .mb :global(.mb-fbadge) { position: absolute; top: -9px; right: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #5B6270; color: #fff; font: 700 10px/1.3 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 0 2px var(--d2); }
+  .mb :global(.mb-fbadge--live) { background: var(--red); }
+  .mb :global(.mb-fbadge--live)::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: mb-pulse 1.2s infinite; }
+  .mb :global(.mb-fbadge--ended) { background: #15181D; }
+  .mb :global(.mb-fbtn--watch .mb-fbadge--ended) { background: #fff; color: #15181D; }
 
   /* Below 1180px: a compact card. Row 1: crests and names, venue under them;
      row 2: date and time left, countdown right; then the buttons. */
@@ -121,7 +125,7 @@ import '../../styles/club-logo.css';
     .mb :global(.mb-tile) { min-width: 44px; padding: 6px 4px 5px; }
     .mb :global(.mb-tile b) { font-size: 22px; }
   }
-  @media (prefers-reduced-motion: reduce) { .mb :global(.mb-pulse), .mb :global(.mb-live-dot), .mb :global(.mb-follow-dot) { animation: none; } .mb :global(.mb-fbtn) { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .mb :global(.mb-pulse), .mb :global(.mb-live-dot), .mb :global(.mb-follow-dot), .mb :global(.mb-fbadge--live)::before { animation: none; } .mb :global(.mb-fbtn) { transition: none; } }
 </style>
 
 <script>
@@ -130,24 +134,63 @@ import '../../styles/club-logo.css';
   import { startCountdowns } from '../../lib/fixtureCards';
   startCountdowns();
   const bar = document.getElementById('matchBar');
-  // While the match's commentary is on air, "Live commentary" opens Aeson Sports Radio's
-  // Lobi Stars page directly (in a new tab) and shows a LIVE tag.
-  const listenBtn = bar?.querySelector<HTMLAnchorElement>('[data-mb-listen]');
-  if (listenBtn) {
-    const base = listenBtn.getAttribute('href') || '/commentary/';
-    const sub = listenBtn.querySelector('[data-mb-listen-sub]');
+  // The two buttons' badges. Live commentary is LIVE only while Aeson Sports Radio's studio
+  // is on air (/api/live-status "live": set by Go live, never by the date); Watch live is LIVE
+  // while the match is live in Live Match Control. No answer: the safe "Starts …" state, never LIVE.
+  const follow = bar?.querySelector<HTMLElement>('.mb-follow');
+  if (follow) {
+    const listenBtn = follow.querySelector<HTMLAnchorElement>('[data-mb-listen]');
+    const watchBtn = follow.querySelector<HTMLAnchorElement>('[data-mb-watch]');
+    const base = listenBtn?.getAttribute('href') || '/commentary/';
+    const id = follow.dataset.match || '';
+    const ko = Date.parse(follow.dataset.ko || '');
+    const t12 = (ms: number) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Lagos' });
+    type St = { state: 'soon' | 'live' | 'ended'; badge: string; sub: string };
+    const paint = (btn: HTMLElement | null, st: St) => {
+      if (!btn) return;
+      const b = btn.querySelector<HTMLElement>('[data-badge]'), sub = btn.querySelector<HTMLElement>('[data-sub]');
+      if (b) { b.className = `mb-fbadge mb-fbadge--${st.state}`; b.textContent = st.badge; }
+      if (sub) sub.textContent = st.sub;
+    };
+    type S = { state?: string; live?: boolean; listenUrl?: string | null; streamUrl?: string | null; serverTime?: string;
+      fixture?: { id: string; status?: string; commentaryStart?: string | null } | null; upcoming?: { id: string; commentaryStart?: string | null }[] };
     const check = async () => {
+      let s: S | null = null;
       try {
-        const c = await (await fetch('/api/commentary')).json();
-        const on = c.state === 'live' && c.fixture?.id === listenBtn.dataset.match && !!(c.listenUrl || c.streamUrl);
-        listenBtn.classList.toggle('is-live', on);
-        if (on && c.listenUrl) { listenBtn.href = c.listenUrl; listenBtn.target = '_blank'; listenBtn.rel = 'noopener'; listenBtn.dataset.track = 'commentary_play'; listenBtn.dataset.trackLabel = c.fixture.id; }
-        else { listenBtn.href = on ? '/commentary/' : base; listenBtn.removeAttribute('target'); listenBtn.dataset.track = 'commentary_click'; }
-        if (sub) sub.textContent = on ? 'Listen now · Aeson Sports Radio' : 'On Aeson Sports Radio';
-      } catch { /* keep the link to the commentary page */ }
+        const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+        const r = await fetch('/api/live-status', { cache: 'no-store', signal: ctrl.signal }); clearTimeout(t);
+        if (r.ok) s = await r.json();
+      } catch { s = null; }
+      const now = s?.serverTime ? Date.parse(s.serverTime) : Date.now();
+      const forThis = !!s && s.fixture?.id === id;
+      const status = (forThis && s!.fixture!.status) || follow.dataset.status || 'scheduled';
+      const over = status === 'full-time';
+      // Live commentary.
+      if (listenBtn) {
+        const windowOpen = forThis && s!.state === 'live' && !!(s!.listenUrl || s!.streamUrl);
+        const onAir = windowOpen && s!.live === true && !over;
+        const startIso = (forThis ? s!.fixture!.commentaryStart : s?.upcoming?.find(u => u.id === id)?.commentaryStart) || null;
+        const start = startIso ? Date.parse(startIso) : ko - 15 * 60_000;
+        paint(listenBtn, over ? { state: 'ended', badge: 'Full-time', sub: 'Commentary has ended' }
+          : onAir ? { state: 'live', badge: 'Live', sub: 'Listen now · Aeson Sports Radio' }
+          : start > now ? { state: 'soon', badge: `Starts ${t12(start)}`, sub: `Commentary starts at ${t12(start)}` }
+          : { state: 'soon', badge: 'Soon', sub: 'Commentary about to start' });
+        // During the commentary window: Aeson's listen page (its pre-show view until Go live).
+        if (windowOpen && !over && s!.listenUrl) { listenBtn.href = s!.listenUrl; listenBtn.target = '_blank'; listenBtn.rel = 'noopener'; }
+        else { listenBtn.href = windowOpen && !over ? '/commentary/' : base; listenBtn.removeAttribute('target'); }
+        listenBtn.dataset.track = onAir ? 'commentary_play' : 'commentary_click';
+        listenBtn.dataset.trackLabel = onAir ? id : listenBtn.dataset.trackLabel || '';
+      }
+      // Watch live: the match itself (Start Match / End Match in Live Match Control).
+      if (watchBtn) {
+        const playing = status === 'live' || status === 'half-time';
+        paint(watchBtn, playing ? { state: 'live', badge: 'Live', sub: 'Watch now · YouTube & Facebook' }
+          : over ? (follow.dataset.hasStream ? { state: 'ended', badge: 'Replay', sub: 'Watch the replay' } : { state: 'ended', badge: 'Full-time', sub: 'YouTube & Facebook' })
+          : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `YouTube & Facebook from ${t12(ko)}` });
+      }
     };
     check();
-    setInterval(check, 60_000);
+    setInterval(check, 20_000);
   }
   const btn = bar?.querySelector<HTMLButtonElement>('.mb-btn--more');
   const menu = bar?.querySelector<HTMLElement>('.mb-menu');

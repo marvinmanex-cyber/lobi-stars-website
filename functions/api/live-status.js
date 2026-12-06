@@ -44,12 +44,13 @@ export async function onRequestGet({ request, env, waitUntil }) {
     onAir: !!partner.onAir,
     stale: !!partner.stale,
     listeners: partner.stale ? null : partner.listeners,
-    broadcast: { title: partner.broadcast?.title || c.brand || 'Lobi Stars FC Live', commentators, startedAt: partner.broadcast?.startedAt || null },
+    broadcast: { title: partner.broadcast?.title || c.brand || 'Lobi Stars FC Live', commentators, startedAt: partner.broadcast?.startedAt || null, status: partner.broadcast?.status || null },
     liveMatch,
-    // Shown as live: a match's commentary window is open with a stream (or Aeson's
-    // listen page), and the partner says it is on air (or its feed can't be read,
-    // so we don't block fans).
-    live: c.state === 'live' && !!(c.streamUrl || c.listenUrl) && (partner.stale || partner.onAir),
+    // Shown as LIVE only when a match's commentary window is open with a stream (or
+    // Aeson's listen page) AND Aeson says it is on air (set by the studio's Go live,
+    // never by the date). If Aeson's feed can't be read: not live ("starts at …").
+    // The listen link itself still works during the window (Aeson's pre-show page).
+    live: c.state === 'live' && !!(c.streamUrl || c.listenUrl) && !partner.stale && !!partner.onAir,
     nextMatch: c.state === 'live' ? null : (c.fixture || c.upcoming?.[0] || null),
     statusUpdatedAt: partner.updatedAt,
   };

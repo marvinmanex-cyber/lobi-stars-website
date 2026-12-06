@@ -96,7 +96,7 @@ test('live-status: the expected fields; an unreachable feed means off air and st
   const d = await res.json();
   assert.equal(d.onAir, false);
   assert.equal(d.stale, true);
-  assert.equal(d.live, d.state === 'live' && !!(d.streamUrl || d.listenUrl), 'a stale feed does not block fans during a match window');
+  assert.equal(d.live, false, 'an unreadable feed never shows LIVE');
   const t = await (await fetch(`${BASE}/api/admin/commentary/test`, { method: 'POST', headers: ADMIN })).json();
   const feed = t.results.find(r => /status feed/i.test(r.name));
   assert.ok(feed && feed.ok === false, 'Test stream reports the unreachable feed');

@@ -244,7 +244,7 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
       const state = otherMatch ? 'off' : info?.state || 'off';
       // On air: a commentary window is open AND the broadcast says it is on air
       // (live-status's `live`; the page's first, embedded state only has the window).
-      const onAir = state === 'live' && (info?.live ?? true);
+      const onAir = state === 'live' && info?.live === true; // never LIVE unless Aeson says it is on air
       const waitingForBroadcast = state === 'live' && !onAir && canPlay;
       badge!.className = `lp-badge ${onAir ? 'live' : state === 'today' || waitingForBroadcast ? 'today' : ''}`;
       badge!.textContent = onAir ? 'Live now' : waitingForBroadcast ? 'Starting soon' : state === 'today' && f?.commentaryStart ? `Starts at ${time(f.commentaryStart)}` : 'Off air';

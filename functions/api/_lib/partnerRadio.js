@@ -128,6 +128,8 @@ export function cleanStatus(raw) {
       title: cleanText(b.title ?? b.name ?? b.show, 80) || null,
       commentators: list(b.commentators ?? b.presenters ?? b.djs ?? b.dj),
       startedAt: iso(b.startedAt ?? b.started_at ?? b.start),
+      // Set by the studio's Go live / End (not worked out from the date).
+      status: ['scheduled', 'live', 'reconnecting', 'ended'].includes(b.status) ? b.status : null,
     } : null,
     liveMatch: cleanMatch(r.liveMatch ?? r.match ?? b?.liveMatch ?? b?.match),
     partnerStale: r.stale === true,

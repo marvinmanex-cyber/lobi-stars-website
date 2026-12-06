@@ -8,6 +8,23 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-06: LIVE badges only when actually on air
+
+- **Problem:** the homepage match card and the commentary player showed **LIVE**
+  as soon as the commentary time window opened (even with nobody on air).
+- **Now:** each button on the match card has a badge with three states:
+  - **Starts 3:45 PM** (grey): not on air yet. The real start time is shown.
+  - **LIVE** (red, pulsing): *Live commentary* only when Aeson Sports Radio's
+    studio is on air (their **Go live**); *Watch live* only while the match is
+    live in Live Match Control (**Start Match** to **End Match**).
+  - **Full-time** after End Match, or **Replay** on Watch live when a stream
+    link was saved.
+- If the website can't read the status (no answer, error or slow), it shows
+  **Starts …**, never LIVE.
+- The same rule now applies to the commentary player and the Matchday Live page.
+- **Who it affects:** fans. Staff: nothing changes. Aeson's **Go live** / **End**
+  and our **Start Match** / **End Match** are what switch the badges.
+
 ## 2026-12-06: match day is impossible to miss (Live commentary & Watch live buttons)
 
 - **Homepage match card** (under the hero): a new middle section, "Live

@@ -6,7 +6,8 @@ import { fmtTime } from './matchUi';
 
 export type FollowMatch = { id: string; slug: string; home_team: string; away_team: string; event_date: string; status?: string; is_home?: boolean; commentary?: boolean };
 export type FollowStream = { youtube: { url: string } | null; facebook: { url: string } | null } | null | undefined;
-export type FollowComm = { state?: string; fixture?: { id: string; commentaryStart?: string | null } | null; upcoming?: { id: string; commentaryStart?: string | null }[]; listenUrl?: string | null; streamUrl?: string | null } | null;
+/** /api/live-status (or /api/commentary): `live` is true only when Aeson says it is on air. */
+export type FollowComm = { state?: string; live?: boolean; fixture?: { id: string; status?: string; commentaryStart?: string | null } | null; upcoming?: { id: string; commentaryStart?: string | null }[]; listenUrl?: string | null; streamUrl?: string | null } | null;
 
 const ICONS = {
   listen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor"/></svg>',
@@ -14,11 +15,18 @@ const ICONS = {
   facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 22v-8.4h2.8l.5-3.4h-3.3V8.1c0-1 .3-1.6 1.7-1.6H17V3.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.6H7.5v3.4h2.8V22h3.3z"/></svg>',
 };
 
-/** The commentary state for this match: on air now (with where to listen), and when it starts. */
+/**
+ * The commentary for this match:
+ * - onNow (LIVE): only when Aeson's studio is on air (`live` from /api/live-status), never from the date;
+ * - href: Aeson's listen page while the commentary window is open (its pre-show view before Go live);
+ * - start: when the commentary starts. No answer from the server = not live.
+ */
 export function commentaryFor(m: FollowMatch, comm: FollowComm) {
-  const onNow = !!comm && comm.state === 'live' && comm.fixture?.id === m.id && !!(comm.listenUrl || comm.streamUrl);
-  const start = (comm?.fixture?.id === m.id ? comm.fixture?.commentaryStart : comm?.upcoming?.find(u => u.id === m.id)?.commentaryStart) || null;
-  return { onNow, start, href: onNow ? (comm!.listenUrl || '/commentary/') : null, external: onNow && !!comm!.listenUrl };
+  const forThis = !!comm && comm.fixture?.id === m.id;
+  const windowOpen = forThis && comm!.state === 'live' && !!(comm!.listenUrl || comm!.streamUrl);
+  const onNow = windowOpen && comm!.live === true && m.status !== 'full-time';
+  const start = (forThis ? comm!.fixture?.commentaryStart : comm?.upcoming?.find(u => u.id === m.id)?.commentaryStart) || null;
+  return { onNow, windowOpen, start, href: windowOpen ? (comm!.listenUrl || '/commentary/') : null, external: windowOpen && !!comm!.listenUrl };
 }
 
 type Opts = {
@@ -62,6 +70,7 @@ export function followLive({ m, stream, comm, channels, onCommentaryTab, comment
   if (m.commentary !== false && !over) {
     const c = commentaryFor(m, comm);
     if (c.onNow) add({ kind: 'listen', title: 'Listen live', sub: 'Live commentary · Aeson Sports Radio', href: c.href, external: c.external, isLive: true, track: ['commentary_play', m.id] });
+    else if (c.windowOpen) add({ kind: 'listen', title: 'Listen live', sub: 'Commentary about to start · Aeson Sports Radio', href: c.href, external: c.external });
     else {
       const sub = `Live commentary from ${c.start ? fmtTime(c.start) : ko}`;
       if (onCommentaryTab) add({ kind: 'listen', title: 'Listen live', sub, onClick: onCommentaryTab });

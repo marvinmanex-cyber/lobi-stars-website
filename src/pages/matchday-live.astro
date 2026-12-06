@@ -735,9 +735,9 @@ import '../styles/follow-live.css';
       }
       if (data.serverTime) clockOffset = new Date(data.serverTime).getTime() - Date.now();
       if (!data.match.is_home) { location.replace(`/matches/${data.match.slug}/`); return; }
-      const prevComm = JSON.stringify([comm?.state, comm?.listenUrl, comm?.fixture?.id]);
-      if (data.match.commentary !== false) comm = await fetch('/api/commentary').then(r => (r.ok ? r.json() : comm)).catch(() => comm);
-      const commChanged = prevComm !== JSON.stringify([comm?.state, comm?.listenUrl, comm?.fixture?.id]);
+      const prevComm = JSON.stringify([comm?.state, comm?.live, comm?.listenUrl, comm?.fixture?.id]);
+      if (data.match.commentary !== false) comm = await fetch('/api/live-status', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null); // no answer: not live
+      const commChanged = prevComm !== JSON.stringify([comm?.state, comm?.live, comm?.listenUrl, comm?.fixture?.id]);
       const key = (x: M) => `${x.status}${x.home_score}${x.away_score}${JSON.stringify(x.stream || {})}`;
       const before = match ? key(match) : '';
       match = data.match;

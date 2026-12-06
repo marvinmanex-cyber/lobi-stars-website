@@ -71,6 +71,10 @@ section 35.
    for home **and** away games. Since 5 Dec 2026 fans listen on Aeson Sports
    Radio's website: on the day, open `https://www.aesonsports.com/listen/lobi-stars`
    on a phone and check it plays once Aeson is on air (see STAFF-GUIDE.md, section 9).
+   - The **LIVE** badge on the homepage *Live commentary* button appears only
+     when Aeson's studio presses **Go live**; before that it shows
+     **Starts <time>**. *Watch live* shows LIVE from **Start Match** until
+     **End Match** in Live Match Control.
 6. **In-seat food:** check the menu (**Food: Menu & Prices**): prices, photos,
    which dishes are ON (ready) or OFF, and that ordering is **Automatic** or will be opened.
    Set up the kitchen tablet with **Food: Live Order Board** and make sure the
