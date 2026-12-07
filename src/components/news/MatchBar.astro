@@ -69,6 +69,8 @@ import '../../styles/club-logo.css';
   /* Live commentary & live stream: in the middle of the card. */
   .mb :global(.mb-follow) { grid-area: follow; }
   :global(.mb-follow) { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  /* Before the match the Live Commentary button already says when it starts: no repeat heading (7 Dec 2026). */
+  :global(.mb-follow[data-state="soon"] .mb-follow-h) { display: none; }
   :global(.mb-follow-h) { display: inline-flex; align-items: center; gap: 7px; margin: 0; font: 700 13px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--red-text); text-align: center; }
   :global(.mb-follow .mb-follow-dot) { display: none; }
   :global(.mb-follow[data-state="live"] .mb-follow-dot) { display: inline-block; }

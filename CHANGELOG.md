@@ -8,6 +8,13 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: Match bar: start time shown once
+
+- Before a match, the line "Live commentary starts on … by 3:30 PM" above the buttons is hidden: the
+  Live Commentary button already says "Commentary starts at 3:30 PM". "Live now" and "Full-time" still show.
+
+---
+
 ## 2026-12-07: No emojis on the website, and matches read "VS"
 
 - **No emojis anywhere** (owner's rule): every emoji was taken off the public pages, the admin, the Media Centre, the
