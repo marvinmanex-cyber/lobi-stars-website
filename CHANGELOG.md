@@ -13,6 +13,7 @@ in HANDOVER-TODO.md.
 - Before a match, the line "Live commentary starts on … by 3:30 PM" above the buttons is hidden: the
   Live Commentary button already says when it starts. "Live now" and "Full-time" still show.
 - The button now reads "Commentary starts by 3:30 PM on Sun 13 Dec" ("... by 3:30 PM today" on match day).
+- The two lines of writing on the Live Commentary and Watch Live buttons are centred under each other.
 
 ---
 
