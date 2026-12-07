@@ -641,7 +641,6 @@ const PAGES: Record<string, () => Promise<void>> = {
           <div class="mk-field"><label for="vZones">Delivery zones (one per line, e.g. North: Popular Stand, Grand Stand). Leave empty for no zones.</label><textarea id="vZones" rows="3">${esc(vn.settings.zonesText || '')}</textarea></div>
           <button class="mk-btn go" type="submit">Save venue settings</button></form></section>
         <section class="mk-section"><h2>Settings</h2><form class="mk-box" id="setF">
-          <div class="mk-field"><label for="sTg">Telegram channel link (shows the Telegram updates button)</label><input id="sTg" placeholder="https://t.me/yourchannel" value="${esc(d.settings.telegramUrl)}" /></div>
           <div class="mk-filters" style="align-items:flex-start">
           <div class="mk-field"><label for="sLate">Orders are late after (minutes)</label><input id="sLate" type="number" min="1" max="120" value="${d.settings.lateMinutes}" /></div></div>
           <p class="mk-status" style="text-transform:none;letter-spacing:0">Only supervisors and Super Admins confirm, reject and cancel orders, change prices, add dishes and delete dishes.</p>
@@ -702,7 +701,7 @@ const PAGES: Record<string, () => Promise<void>> = {
         act(form.querySelector('button'), async () => { const r = await api('staff', { method: 'POST', body: { action: 'add', name: $('aName').value, role: $('aRole').value, loginCode: $('aCode').value } }); codeShown = r; toast('Staff account added.'); await draw(); });
       } else if (form.id === 'setF') {
         const vals = (n: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${n}"]:checked`)].map(i => i.value);
-        act(form.querySelector('button'), async () => { await api('staff', { method: 'POST', body: { action: 'settings', telegramUrl: $('sTg').value.trim(), cancelRoles: vals('cancel'), lateMinutes: $('sLate').value } }); toast('Settings saved.'); shell?.shiftChanged(); await draw(); });
+        act(form.querySelector('button'), async () => { await api('staff', { method: 'POST', body: { action: 'settings', cancelRoles: vals('cancel'), lateMinutes: $('sLate').value } }); toast('Settings saved.'); shell?.shiftChanged(); await draw(); });
       } else if (form.dataset.editform) {
         const g = (n: string) => form.querySelector(`[name="${n}"]`) as HTMLInputElement;
         act(form.querySelector('button'), async () => { const r = await api('staff', { method: 'POST', body: { action: 'edit', id: form.dataset.editform, name: g('name').value, phone: g('phone').value, ...(g('zoneId') ? { zoneId: g('zoneId').value } : {}), role: g('role').value, active: g('active').checked, loginCode: g('loginCode').value } }); if (r.loginCode) codeShown = r; toast('Changes saved.'); await draw(); });

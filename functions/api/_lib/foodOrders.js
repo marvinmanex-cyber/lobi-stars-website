@@ -238,7 +238,7 @@ export async function afterFoodPaid(env, order, paid, { waitUntil, origin = 'htt
 
   // Staff alert "PAID – start preparing" (sent once).
   await raiseFoodAlert(env, 'paid', paid, { waitUntil, origin }).catch(err => console.error('[food] paid alert', err));
-  // Kitchen alert (Kitchen Screen push + Telegram), repeated until accepted.
+  // Kitchen alert (Kitchen Screen push), repeated until accepted.
   try {
     const { kitchenOnPaid } = await import('./kitchenNotify.js');
     const job = kitchenOnPaid(env, order.id, waitUntil);

@@ -193,7 +193,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const later = (async () => {
     const k = await import('../../_lib/kitchenNotify.js');
     if (b.status === 'PAID' && order.order_status !== 'PAID') await k.kitchenOnPaid(env, order.id);
-    if (['ACCEPTED', 'PREPARING'].includes(b.status) && order.order_status === 'PAID') await k.clearTelegramButtons(env, env.DB, order.id, `${k.escHtml(order.ref)} accepted by ${k.escHtml(admin.name)}`);
   })().catch(err => console.error('[food] kitchen', err));
   if (waitUntil) waitUntil(later); else await later;
   return Response.json({ ok: true }, { headers: noStore });

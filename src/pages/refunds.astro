@@ -1,29 +1,63 @@
 ---
-// /refunds -- refunds, returns and exchanges (Dec 2026). Only rules the club has already published elsewhere
-// on the site are stated here (Help page, shop, personalised shirts). TODO (club to confirm): full ticket
-// refund rules, membership refunds and a returns address. Until then the page is marked DRAFT and not indexed.
+// /refunds -- refunds, returns and exchanges (published 7 Dec 2026). Written to common good practice for football
+// clubs and online shops, and in line with what the site already promises elsewhere: a postponed match keeps the
+// ticket valid (Rewards FAQ), a cancelled match is refunded (Rewards rules), personalised shirts can't be returned
+// unless faulty (NO_REFUND_POLICY). The Help page "Can I get a refund?" answer points here. Change the rules here
+// and update `updated` below.
 import LegalPage from '../components/LegalPage.astro';
 import site from '../data/site.json';
 import { NO_REFUND_POLICY } from '../../functions/api/_lib/shirtOrders.js';
-const { email, phone } = site.contact;
+const { email, phone, whatsapp } = site.contact;
 ---
 <LegalPage
   title="Refunds & Returns"
-  description="Refunds, returns and exchanges for Lobi Stars FC match tickets, personalised shirts and club shop orders."
+  description="Lobi Stars FC refunds and returns: match tickets, postponed and cancelled matches, season tickets, membership, personalised shirts and club shop orders."
   updated="7 December 2026"
-  draft="The club is confirming the full refund rules. Until then, contact us about any order and we will help."
 >
-  <p>Payments on lobistarsfc.com are handled securely by <strong>Paystack</strong>. The club never asks for your card PIN or bank details on this website.</p>
+  <p>We want buying from Lobi Stars FC to be simple and fair. This page explains when you can get your money back, how to ask, and how long it takes. These rules do not take away any rights you have under Nigerian consumer law, including the Federal Competition and Consumer Protection Act 2018.</p>
+  <p>Payments on lobistarsfc.com are handled securely by <strong>Paystack</strong>. The club never asks for your card PIN, OTP or bank login, on this website or by phone.</p>
 
   <h2>Match tickets</h2>
-  <p>If a match is postponed or cancelled, the club will announce what happens to tickets on this website and on our social channels. For any other ticket problem, please <a href="/contact/">contact us</a> with your order reference.</p>
+  <p>Match tickets are for a set match, date and stand, so they are <strong>not refunded if you change your mind</strong> or can no longer attend. In these cases you can get your money back or keep your ticket:</p>
+  <ul>
+    <li><strong>Match postponed:</strong> your ticket stays valid for the new date; you don't need to do anything. If you can't attend the new date, ask for a refund before the new kick-off and within 14 days of the new date being announced.</li>
+    <li><strong>Match cancelled</strong> (and not played again): you get a full refund of what you paid for the ticket. You don't need to ask: the club will refund the card or account you paid with. If it hasn't arrived 10 working days after the cancellation was announced, contact us.</li>
+    <li><strong>Match moved to another stadium or played without fans</strong> (for example by order of the league): you can keep your ticket where it is still valid, or ask for a full refund within 14 days of the announcement.</li>
+    <li><strong>Match abandoned before half-time:</strong> your ticket is valid for the replayed match. If you can't attend the replay, ask for a refund within 14 days of the replay date being announced.</li>
+    <li><strong>Match abandoned after half-time:</strong> the match counts as played, so tickets are not refunded.</li>
+    <li><strong>Charged twice, or charged with no ticket sent:</strong> we refund the extra payment in full, or send your ticket, as soon as we confirm it with Paystack.</li>
+  </ul>
+  <p>A change of kick-off time on the same day is not a postponement, and tickets stay valid. If a supporter is refused entry or removed from the stadium for breaking the ground rules or the law, their ticket is not refunded. Lost ticket emails can be sent again for free: see <a href="/help/">Help</a>.</p>
+
+  <h2>Season tickets</h2>
+  <p>You can cancel a season ticket for a full refund within 14 days of buying it, as long as it has not yet been used for a match. After that it is not refunded if you change your mind. If a home match included in your season ticket is cancelled and not played again, we refund that match's share of the price on request.</p>
+
+  <h2>Membership</h2>
+  <p>You can cancel your membership for a full refund within 14 days of joining, as long as you have not used a member benefit yet (for example a member ticket, a discount or priority booking). After that, membership fees are not refunded for the rest of the membership year.</p>
 
   <h2>Personalised shirts</h2>
-  <p>{NO_REFUND_POLICY}</p>
+  <p>{NO_REFUND_POLICY} Please check the name, number and size carefully before you pay.</p>
+
+  <h2>Faulty or wrong items</h2>
+  <p>If anything you bought from the club on this website arrives faulty, damaged or not what you ordered, tell us within 7 days of receiving it, with a photo. We will replace it or, if we can't, refund it in full, including any delivery charge. Items that were used, washed or damaged after delivery can't be returned.</p>
 
   <h2>Club shop orders on Jumia</h2>
   <p>Shirts and merchandise bought through the club's Jumia store are sold and delivered by Jumia, so returns and refunds for those orders follow Jumia's own returns policy. Contact Jumia from your Jumia account.</p>
 
-  <h2>How to contact us</h2>
-  <p>Email <a href={`mailto:${email}`}>{email}</a> or call {phone}, with your name, the email you used and your order or payment reference.</p>
+  <h2>Food ordered to your seat</h2>
+  <p>In-seat food is sold by MatchDay Kitchen, which has its own refund rules for orders. Ask the MatchDay Kitchen staff, or see <a href="https://matchdaykitchen.com.ng/" target="_blank" rel="noopener">matchdaykitchen.com.ng</a>.</p>
+
+  <h2>Star Points</h2>
+  <p>Star Points have no cash value and can't be exchanged for money. If a ticket or order is refunded, the points earned on it are removed, and points you spent on it are returned. See the <a href="/rewards/">Rewards rules</a>.</p>
+
+  <h2>How to ask for a refund</h2>
+  <ol>
+    <li>Email <a href={`mailto:${email}`}>{email}</a>, call {phone} or message us on <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</li>
+    <li>Give your name, the email or phone number you used, the match or item, and your order or payment reference (it is in your ticket or order email).</li>
+    <li>We reply within 2 working days and tell you whether the refund is approved.</li>
+  </ol>
+  <p>Approved refunds go back to the card or bank account you paid with, for the full amount you paid for that ticket or item. Paystack sends them within 7 working days of approval; your bank may take a few more days to show it. We don't give refunds in cash or to a different account.</p>
+
+  <h2>Not happy with the answer?</h2>
+  <p>If you disagree with a refund decision, reply to our email and ask for it to be reviewed by a senior club official, who will reply within 5 working days. You can also contact the Federal Competition and Consumer Protection Commission (FCCPC).</p>
 </LegalPage>

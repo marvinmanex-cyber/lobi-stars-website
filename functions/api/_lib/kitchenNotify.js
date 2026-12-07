@@ -1,9 +1,8 @@
-// Kitchen order alerts. When an order becomes PAID the kitchen is told by:
-//   1. push notifications to the Kitchen Screen devices (/admin/kitchen/),
-//      with the ticket inside the (encrypted) push, and
-//   2. the Telegram kitchen group, with an "Accept" button.
-// Both are free. The kitchen must accept the order (Kitchen Screen, live
-// order board or the Telegram button); until then it is alerted again every
+// Kitchen order alerts. When an order becomes PAID the kitchen is told by
+// push notifications to the Kitchen Screen devices (/admin/kitchen/), with the
+// ticket inside the (encrypted) push. (The Telegram kitchen group was dropped
+// on 7 Dec 2026.) The kitchen must accept the order (Kitchen Screen or live
+// order board); until then it is alerted again every
 // few minutes (Admin › Commerce › Kitchen Alerts), up to a maximum.
 //
 // Kitchen tickets never contain phone numbers, totals or payment details.
@@ -52,14 +51,14 @@ export async function ensureKitchenSchema(db) {
 }
 
 // ── Settings (food_settings, keys kitchen.*) ──
-export const KITCHEN_DEFAULTS = { enabled: true, telegram: true, repeatMinutes: 3, maxRepeats: 5 };
+export const KITCHEN_DEFAULTS = { enabled: true, repeatMinutes: 3, maxRepeats: 5 };
 export async function kitchenSettings(db) {
   await ensureKitchenSchema(db);
   const { results } = await db.prepare(`SELECT key, value FROM food_settings WHERE key LIKE 'kitchen.%'`).all();
   const s = { ...KITCHEN_DEFAULTS };
   for (const r of results) {
     const k = r.key.slice(8);
-    if (k === 'enabled' || k === 'telegram') s[k] = r.value === '1';
+    if (k === 'enabled') s.enabled = r.value === '1';
     if (k === 'repeatMinutes') s.repeatMinutes = Math.min(30, Math.max(1, Number(r.value) || 3));
     if (k === 'maxRepeats') s.maxRepeats = Math.min(20, Math.max(0, Number.isFinite(Number(r.value)) ? Number(r.value) : 5));
   }
@@ -67,14 +66,13 @@ export async function kitchenSettings(db) {
 }
 export async function saveKitchenSettings(db, v, by) {
   const now = nowIso();
-  const pairs = [['enabled', v.enabled ? '1' : '0'], ['telegram', v.telegram ? '1' : '0'],
+  const pairs = [['enabled', v.enabled ? '1' : '0'],
     ['repeatMinutes', String(Math.min(30, Math.max(1, Math.round(Number(v.repeatMinutes) || 3))))],
     ['maxRepeats', String(Math.min(20, Math.max(0, Math.round(Number(v.maxRepeats)))))]];
   await db.batch(pairs.map(([k, val]) => db.prepare(`INSERT INTO food_settings (key, value, updated_at, updated_by) VALUES (?, ?, ?, ?)
     ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = excluded.updated_by`).bind(`kitchen.${k}`, val, now, by || '')));
   return kitchenSettings(db);
 }
-export const telegramReady = env => !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_KITCHEN_CHAT_ID);
 
 // ── The ticket ──
 const itemsOf = o => { try { return JSON.parse(o.items_json); } catch { return []; } };
@@ -111,42 +109,6 @@ export function buildKitchenTicket(order, attempt = 'initial') {
     attempt === 'whatsapp' ? 'Not paid yet: do not cook' : '',
   ].filter(Boolean).join('\n');
   return { title, body, longText };
-}
-/** Telegram message (HTML; everything from the order is escaped). */
-function telegramHtml(order, attempt) {
-  const t = buildKitchenTicket(order, attempt);
-  if (attempt === 'test') return `<b>${escHtml(t.title)}</b>\n${escHtml(t.body)}`;
-  if (attempt === 'cancel') return `<b>${escHtml(t.title)}</b>\n${escHtml(whereText(order))}`;
-  if (attempt === 'rejected') return `<b>${escHtml(t.title)}</b>\n${escHtml(REJECT_REASONS[order.reject_reason] || '')}`;
-  return `<b>${escHtml(t.title)}</b>\n\n${escHtml(t.longText)}`;
-}
-
-// ── Telegram ──
-async function telegram(env, method, body) {
-  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok || !d.ok) throw new Error(d.description || `Telegram ${r.status}`);
-  return d.result;
-}
-export async function sendTelegram(env, html, ref, withAcceptButton) {
-  const body = { chat_id: env.TELEGRAM_KITCHEN_CHAT_ID, text: html, parse_mode: 'HTML', disable_web_page_preview: true };
-  if (withAcceptButton && ref) body.reply_markup = { inline_keyboard: [[{ text: 'Accept', callback_data: `ack:${ref}` }]] };
-  const res = await telegram(env, 'sendMessage', body);
-  return res?.message_id ? String(res.message_id) : null;
-}
-export { telegram as telegramApi };
-
-/** After an order is accepted (anywhere), remove the Accept button from its Telegram messages. */
-export async function clearTelegramButtons(env, db, orderId, note) {
-  if (!telegramReady(env)) return;
-  try {
-    await ensureKitchenSchema(db);
-    const { results } = await db.prepare(`SELECT message_id FROM food_notification_log WHERE order_id = ? AND channel = 'telegram' AND message_id IS NOT NULL AND attempt IN ('initial', 'repeat')`).bind(orderId).all();
-    for (const { message_id } of results) {
-      await telegram(env, 'editMessageReplyMarkup', { chat_id: env.TELEGRAM_KITCHEN_CHAT_ID, message_id: Number(message_id), reply_markup: { inline_keyboard: [] } }).catch(() => {});
-    }
-    if (note && results.length) await telegram(env, 'sendMessage', { chat_id: env.TELEGRAM_KITCHEN_CHAT_ID, text: note, parse_mode: 'HTML', reply_to_message_id: Number(results[results.length - 1].message_id) }).catch(() => {});
-  } catch (err) { console.error('[kitchen] clear buttons', err); }
 }
 
 // ── Push to Kitchen Screen devices ──
@@ -196,7 +158,7 @@ async function log(db, order, channel, attempt, success, error, messageId = null
  * becomes PAID), 'repeat' (still not accepted), 'whatsapp' (a new WhatsApp order
  * to confirm: not paid yet, so it never uses up the paid alert), 'cook' (confirmed
  * and paid: cooking is pending), 'cancel' (an
- * alerted order was cancelled) or 'test'. Returns { sent, push, telegram } and never throws.
+ * alerted order was cancelled) or 'test'. Returns { sent, push } and never throws.
  */
 export async function notifyKitchen(env, orderId, attempt = 'initial') {
   const db = env.DB;
@@ -225,22 +187,13 @@ export async function notifyKitchen(env, orderId, attempt = 'initial') {
     }
     const grouped = burst >= 3;
     const payload = { kind: 'kitchen', attempt, title: grouped ? `${burst} new orders` : t.title, body: grouped ? 'Tap to see them' : attempt === 'repeat' || attempt === 'initial' ? `${t.body}${order.notes ? ` | ${order.notes}` : ''}` : t.body, ref: grouped ? 'burst' : order.ref, url: `/admin/kitchen/?order=${encodeURIComponent(order.ref)}`, mkUrl: grouped ? '/matchday-kitchen/?open=live' : `/matchday-kitchen/?open=${encodeURIComponent(`orders/${order.ref}`)}` };
-    const button = attempt === 'initial' || attempt === 'repeat';
-    const toGroup = !['out', 'delivered'].includes(attempt);
-    // Both channels at once; each is logged as soon as it finishes, and one failing never stops the other.
     const pushJob = pushKitchen(env, db, payload, grouped ? 'burst' : order.ref, { event, order, attempt })
       .catch(err => ({ ok: false, error: err.message }))
       // Each device is logged as it is sent to; this line is for when none could be tried.
       .then(async r => { if (!r.ok) await log(db, order, 'push', attempt, false, r.error, null, { event }); return r; });
-    const tgJob = !s.telegram || !toGroup ? Promise.resolve(null)
-      : (telegramReady(env)
-        ? sendTelegram(env, telegramHtml(order, attempt), order.ref, button).then(id => ({ ok: true, id }), err => ({ ok: false, error: err.message }))
-        : Promise.resolve({ ok: false, error: 'Telegram not set up (bot token / chat id missing)' }))
-        .then(async r => { await log(db, order, 'telegram', attempt, r.ok, r.error, r.id || null, { event }); return r; });
-    const [push, tg] = await Promise.allSettled([pushJob, tgJob]);
+    const [push] = await Promise.allSettled([pushJob]);
     const pushRes = push.status === 'fulfilled' ? push.value : { ok: false, error: push.reason?.message };
-    const tgRes = tg.status === 'fulfilled' ? tg.value : { ok: false, error: tg.reason?.message };
-    return { sent: true, push: pushRes, telegram: tgRes };
+    return { sent: true, push: pushRes };
   } catch (err) {
     console.error('[kitchen] notify', err);
     return { sent: false, reason: err.message };
@@ -329,21 +282,15 @@ export async function testAlerts(env, venueId) {
   return { people, otherDevices: admins.length, otherReached: admins.filter(r => r.ok).length, reached: results.filter(r => r.ok).length, total: results.length };
 }
 
-/** A test alert to every kitchen device and the Telegram group. */
+/** A test alert to every kitchen device. */
 export async function testKitchen(env) {
   const db = env.DB;
   await ensureKitchenSchema(db);
-  const s = await kitchenSettings(db);
   const fake = { id: null, ref: 'TEST', customer_name: '', items_json: '[]' };
   const t = buildKitchenTicket(fake, 'test');
   const pushRes = await pushKitchen(env, db, { kind: 'kitchen', attempt: 'test', title: t.title, body: t.body, ref: 'TEST', url: '/admin/kitchen/' }, 'test').catch(err => ({ ok: false, error: err.message }));
   await log(db, fake, 'push', 'test', pushRes.ok, pushRes.error);
-  let tgRes = null;
-  if (s.telegram) {
-    tgRes = telegramReady(env) ? await sendTelegram(env, telegramHtml(fake, 'test'), null, false).then(id => ({ ok: true, id })).catch(err => ({ ok: false, error: err.message })) : { ok: false, error: 'Telegram not set up (bot token / chat id missing)' };
-    await log(db, fake, 'telegram', 'test', tgRes.ok, tgRes.error, tgRes.id || null);
-  }
-  return { push: pushRes, telegram: tgRes };
+  return { push: pushRes };
 }
 
 /**

@@ -101,7 +101,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       // How to pay goes out straight away: by email if they gave one, on WhatsApp once Meta is connected.
       payment ? customerUpdate(env, { ...order, channel: 'whatsapp', payment_status: 'pending', order_status: 'AWAITING_WHATSAPP', view_token: token }, 'payment') : null,
       raiseFoodAlert(env, 'whatsapp', order, { waitUntil, origin }).catch(err => console.error('[food] whatsapp alert', err)),
-      // The kitchen's own devices and Telegram group (the kitchen app also rings until someone confirms it).
+      // The kitchen's own devices (the kitchen app also rings until someone confirms it).
       notifyKitchen(env, id, 'whatsapp'),
       (async () => { const n = splitName(name); await captureContact(env, { source: 'food_order', refTable: 'food_orders', refId: id, email: email || null, phone, firstName: n.firstName, surname: n.surname, label: ref }); })()
         .catch(err => console.error('[food] contact', err)),

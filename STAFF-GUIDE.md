@@ -1056,7 +1056,7 @@ seat), the menu by category ("Match Day Combos" first), a cart, and checkout
 with **Pay online** (Paystack) or **Order via WhatsApp**. After ordering, the
 same page shows the order's progress: Received, Preparing, On the way,
 Delivered (it follows the status you set in Orders). Orders arrive in the
-admin, the Kitchen Screen and Telegram exactly as before. A fan who wants it
+admin and the Kitchen Screen exactly as before. A fan who wants it
 at half-time chooses "At half-time" and the order note starts with "Deliver at
 half-time."
 
@@ -1223,20 +1223,16 @@ When an order is **paid**, the kitchen is alerted straight away and must
   ON/OFF** switches this device's alerts.
 - **Phone notifications** arrive even when the screen is closed; tap one to
   open the order.
-- **Telegram:** each paid order is also posted in the kitchen Telegram group
-  with an **✅ Accept** button. The first person to tap it accepts the order
-  ("Accepted by Ada at 19:43").
 - **Not accepted?** The alert repeats every 3 minutes (up to 5 times) with
-  "⚠️ STILL WAITING". Accepting anywhere (Kitchen Screen, live board or
-  Telegram) stops it. A cancelled order sends "❌ CANCELLED, do not cook".
+  "STILL WAITING". Accepting anywhere (Kitchen Screen or live board) stops it. A cancelled order sends "❌ CANCELLED, do not cook".
 - **Kitchen staff accounts:** give cooks a login with the **Kitchen Staff** role.
   It only opens the Kitchen Screen (no customer details).
 - **Admin › Commerce › Food: Kitchen Alerts:** the page reads top to bottom:
   the 4 steps of how alerts work; **Setup** (4 cards, ✅ when that part is
   ready, ⚠️ with what is missing); **Settings** on the left (switches for
-  kitchen alerts and Telegram, how often to repeat and how many times, then
+  kitchen alerts, how often to repeat and how many times, then
   **Save settings**); **Kitchen devices** on the right (remove lost ones);
-  and the **Last 50 alerts** with buttons to show All / Push / Telegram /
+  and the **Last 50 alerts** with buttons to show All / Push /
   Failed (on a phone each alert shows as a small card). **Send test alert**
   is at the top right. The orders list shows each order's kitchen status
   ("Alerted 19:42", "Accepted by …", "⚠️ Not accepted, 4 min") and a
@@ -4651,7 +4647,7 @@ fans' ordering page.)
 **The home screen** shows big buttons hanging from a rail like order tickets, each
 with a picture of what it does. Each button opens its page as a **tab** (up to 6,
 shown in full on their own row under the top bar), without leaving the page. **Home** (top left, and on every page) goes back to the buttons and keeps the
-tabs open. WhatsApp and Telegram open in their own apps.
+tabs open. WhatsApp opens in its own app. (The Telegram buttons were removed on 7 Dec 2026.)
 
 | Button | What it does |
 | --- | --- |
@@ -4663,7 +4659,6 @@ tabs open. WhatsApp and Telegram open in their own apps.
 | **One order** | All details and a button for each next status the website allows (the next step in green). **Cancel** (red, asks first) only for roles allowed to cancel. |
 | **Menu and prices** | An **ON / OFF switch on every dish** (anyone). ON: fans see **Ready** and can order it. OFF: fans see **Not ready** and can't. Supervisors and Super Admins also have **Turn all ON** / **Turn all OFF**, **Save name** (rename), **Save price**, **Add a dish** and **Delete**. |
 | **Kitchen WhatsApp** (also the green **WhatsApp** button, always in the top bar) | Opens the kitchen's WhatsApp chats (+234 708 009 4985) in WhatsApp Web, in another tab of the same browser (always the same tab). WhatsApp does not allow its chats to be shown inside another website, so they can't appear on the dashboard itself. The first time, scan the QR code on the screen with the kitchen phone (WhatsApp › Linked devices) and keep that tab open. On a phone it opens the WhatsApp app. |
-| **Telegram updates** (also the blue **Telegram** button next to WhatsApp in the top bar) | Opens the kitchen Telegram channel in another tab. Until its link is pasted in Staff accounts › Settings, a Super Admin who taps it is taken there, and staff are told to ask a Super Admin. |
 | **Handover notes** | Notes for the next shift. Supervisors and Super Admins can pin and delete any note; others delete their own. |
 | **My shift** | **Start shift** / **End shift**, who is in the kitchen now, your last 10 shifts. |
 | **Food analytics** | For a day: orders, sales, average, cancelled, top 10 dishes, orders by hour (paid orders; cancelled left out). |
@@ -4985,7 +4980,7 @@ Lobi Stars app.
   After signing in, the page opens straight away.
 - **Fan menu** (top bar) opens the public ordering page in the normal browser, so
   you can see prices, sold-out items and what a fan sees.
-- **WhatsApp** and **Telegram** open in their own apps, as before.
+- **WhatsApp** opens in its own app, as before.
 - **No connection:** the app shows a "No connection" screen with **Try again**,
   instead of a browser error. Orders are always live, never old copies.
 - **Updates:** the app always loads the latest version. There is nothing to update

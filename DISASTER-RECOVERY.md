@@ -147,7 +147,7 @@ Allow about half a day. Work through it in order.
    | `ADMIN_CODE` | new: a long temporary code, only for the rebuild (step 13 switches it off) |
    | `SUPER_ADMIN_EMAILS` | `dkakaan2@gmail.com,dkakaan@lobistarsfc.com,marvinmanex@gmail.com` |
    | `BACKUP_KEY` | the **same** backup key (so the old encrypted copies stay readable) |
-   | `SESSION_SECRET`, `CRON_SECRET`, `ANALYTICS_SALT`, `INBOX_INBOUND_KEY`, `MEDIA_INBOUND_KEY`, `TELEGRAM_WEBHOOK_SECRET` | new random values |
+   | `SESSION_SECRET`, `CRON_SECRET`, `ANALYTICS_SALT`, `INBOX_INBOUND_KEY`, `MEDIA_INBOUND_KEY` | new random values |
    | `RESEND_API_KEY`, `RESEND_FROM`, `REPLY_TO_EMAIL`, `INBOX_REPLY_DOMAIN` | Resend (resend.com): make a new Full access API key; the others as in HANDOVER-TODO.md A1 and A2 |
    | `PAYSTACK_SECRET_KEY` | Paystack dashboard › Settings › API Keys |
    | `PAYSTACK_KITCHEN_SECRET_KEY` | The MatchDay Kitchen business in Paystack › Settings › API Keys |
@@ -177,8 +177,7 @@ Allow about half a day. Work through it in order.
       `https://lobistarsfc.com/api/inbox/inbound?key=<new INBOX_INBOUND_KEY>`.
     - DMARC record `v=DMARC1; p=none;`.
     - Paystack webhooks stay `https://lobistarsfc.com/api/paystack-webhook` (main account) and `https://lobistarsfc.com/api/paystack-webhook-kitchen` (MatchDay Kitchen's account).
-    - Telegram: run the webhook script again (DEPLOYMENT.md, "Kitchen Order
-      Alerts"). Google Search Console: verify the domain again (new DNS TXT).
+    - Google Search Console: verify the domain again (new DNS TXT).
 
 ### E. People back in
 13. Sign in at lobistarsfc.com/admin with the temporary `ADMIN_CODE` ›

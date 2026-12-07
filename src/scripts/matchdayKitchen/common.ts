@@ -90,7 +90,6 @@ export const GROUPS: Group[] = [
   ] },
   { title: 'Team and messages', tiles: [
     { id: 'whatsapp', title: 'Kitchen WhatsApp', text: 'Open the kitchen chats (+234 708 009 4985)', external: 'whatsapp', style: 'wa' },
-    { id: 'telegram', title: 'Telegram updates', text: 'Automated kitchen messages', external: 'telegram', style: 'tg' },
     { id: 'handover', title: 'Handover notes', text: 'Leave notes for the next shift' },
   ] },
   { title: 'Shift and records', tiles: [

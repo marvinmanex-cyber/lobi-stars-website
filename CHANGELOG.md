@@ -8,6 +8,28 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: Refund rules published, ticket and WhatsApp notes, Telegram kitchen link removed
+
+- **Refunds & Returns (/refunds) is now live** (no longer a draft, and Google can list it). Rules written to common
+  good practice and Nigerian consumer law: no refunds for a change of mind on tickets; postponed match = ticket
+  valid for the new date or a refund if you can't go (ask within 14 days); cancelled match = full refund without
+  asking; match moved or played without fans = refund on request; abandoned before half-time = valid for the
+  replay; double charges refunded. Season tickets and membership: 14-day cooling-off if not used yet. Faulty or
+  wrong items: replaced or refunded (tell us within 7 days). Personalised shirts, Jumia orders, MatchDay Kitchen
+  and Star Points explained. How to ask, a 2-working-day reply, refunds to the card/account used within 7 working
+  days of approval, and a review by a senior official.
+- The Help page refund answer and the Rewards page now point to these rules (merchandise is refunded only if
+  faulty or wrong).
+- **Short notes** (CMS › Site Settings › Ticket and WhatsApp nudges): under the homepage buttons and on Tickets,
+  "Buy online and skip the ticket office queue: your QR ticket comes by email, ready to scan at the gate."; on the
+  WhatsApp card, "Get kick-off times, team news and ticket releases first, free on your phone."
+- **Telegram kitchen link removed** (owner's decision): kitchen alerts are now push notifications to the Kitchen
+  Screen devices only. The Telegram switch, the Telegram rows on Kitchen Alerts, the Telegram button and "Telegram
+  updates" tile in MatchDay Kitchen, the Telegram setting, the webhook and its health check are gone. The Share
+  Hub's posts to the club's public Telegram channel are separate and unchanged.
+
+---
+
 ## 2026-12-07: Old headlines cleaned
 
 - 6 older stories saved in Facebook "fancy" letters now use plain letters in the saved file (titles and

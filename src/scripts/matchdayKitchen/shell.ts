@@ -2,7 +2,7 @@
 // inside this browser tab (iframes of the panel page), the clock, and the
 // shared-tablet idle sign-out ("Still there?" after 2 hours without a tap,
 // then a 60-second countdown). Inner pages report taps through window.mkShell.
-import { $, esc, api, session, loadSession, setSignedOutHandler, GROUPS, whatsappUrl, WA_PATH, TG_PATH, iconFor, pageTitle, hm } from './common';
+import { $, esc, api, session, loadSession, setSignedOutHandler, GROUPS, whatsappUrl, WA_PATH, iconFor, pageTitle, hm } from './common';
 import { startAlarms, stopAlarms, alarmsNow, markSources } from './alarm';
 import { initPush } from './push';
 
@@ -174,16 +174,13 @@ function frameFor(page: string) {
   $('frames').append(f);
   return f;
 }
-/** Opens a page as a tab (or switches to it); WhatsApp / Telegram open in their apps. */
+/** Opens a page as a tab (or switches to it); WhatsApp opens in its app. */
 function open(page: string, { log = true, focus = true } = {}) {
   if (page === 'whatsapp' && !session.waDevice) { toast('Replies go only from the official MatchDay Kitchen WhatsApp device (0708 009 4985).'); return; }
-  if (page === 'whatsapp' || page === 'telegram') {
-    const url = page === 'whatsapp' ? whatsappUrl() : session.settings.telegramUrl;
+  if (page === 'whatsapp') {
+    const url = whatsappUrl();
     // The same browser tab each time (named), so WhatsApp Web stays signed in and isn't opened twice.
-    if (url) { window.open(url, page === 'whatsapp' ? 'mdk-whatsapp' : 'mdk-telegram'); api('open', { method: 'POST', body: { page } }).catch(() => {}); }
-    // No Telegram link yet: Super Admins go to the setting; staff are told who can add it.
-    else if (session.perms.staff) { open('staff'); toast('Paste the Telegram channel link in Settings (at the bottom of Staff accounts).'); }
-    else toast("The Telegram channel hasn't been set up yet. Ask a super admin.");
+    if (url) { window.open(url, 'mdk-whatsapp'); api('open', { method: 'POST', body: { page } }).catch(() => {}); }
     return;
   }
   const have = tabs.find(t => t.page === page);
@@ -208,8 +205,6 @@ function closeAllTabs(save = true) { while (tabs.length) tabs.pop()!.frame.remov
 $('homeBtn').addEventListener('click', home);
 $('waPath').setAttribute('d', WA_PATH);
 $('waBtn').addEventListener('click', () => open('whatsapp'));
-$('tgPath').setAttribute('d', TG_PATH);
-$('tgBtn').addEventListener('click', () => open('telegram'));
 let toastT = 0;
 function toast(t: string) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = window.setTimeout(() => { el.hidden = true; }, 6000); }
 // The tab frames fill the space under the top bar (taller when the tabs row is showing).

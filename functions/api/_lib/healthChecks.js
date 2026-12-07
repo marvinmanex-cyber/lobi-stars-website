@@ -218,9 +218,6 @@ export const INFO = {
   push_keys: { category: 'outside', name: 'Phone notification keys set', who: DEV,
     why: 'Match alerts and kitchen order alerts use phone notifications.',
     fix: ['Send the details to the developer (VAPID keys, HANDOVER-TODO.md A5).'] },
-  telegram: { category: 'outside', name: 'Telegram kitchen bot answers', who: SA,
-    why: 'The kitchen is alerted about new paid orders on Telegram.',
-    fix: ['Check the bot in Telegram (@BotFather › your bot).', 'If you made a new token, save it in Cloudflare as TELEGRAM_BOT_TOKEN.'] },
 
   // ── Squad & Staff Data Portal ──
   squad_portal: { category: 'security', name: 'Squad & Staff Data Portal stays private', who: SA,
@@ -883,13 +880,6 @@ export async function stepOutside(ctx) {
     out.push(result('social_links', broken.length ? 'WARNING' : missing.length ? 'WARNING' : 'PASS', { problem: broken.length ? `Not found: ${list(broken.map(b => b.name))}.` : missing.length ? `No profile address set for: ${list(missing)}.` : `${withUrl.length} social links set and answering.`, details: res }));
   }
   out.push(result('push_keys', env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY ? 'PASS' : 'WARNING', { problem: env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY ? 'Phone notification keys are set.' : 'VAPID keys are not set: phone notifications (match and kitchen alerts) do not work.' }));
-  if (!env.TELEGRAM_BOT_TOKEN) out.push(result('telegram', 'SKIPPED', { problem: 'The Telegram kitchen bot is not set up (optional).' }));
-  else {
-    const f = await timedFetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getMe`, {}, 6000);
-    const ok = f.res && f.res.ok;
-    await drain(f.res);
-    out.push(result('telegram', ok ? 'PASS' : 'WARNING', { problem: ok ? 'The Telegram bot answers.' : `The Telegram bot did not answer (${f.res?.status || f.error}).` }));
-  }
   return out;
 }
 

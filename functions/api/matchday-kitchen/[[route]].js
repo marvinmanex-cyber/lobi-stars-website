@@ -126,11 +126,11 @@ async function handle(context) {
         return json({ ok: true }, 200, { 'Set-Cookie': clearKitchenCookie() });
       case 'GET session':
         return json({ csrf: S.csrf, user: { name: user.name, firstName: user.firstName, code: user.code, role: user.role, roleLabel: user.roleLabel, kind: user.kind, id: user.id },
-          perms, settings: { telegramUrl: settings.telegramUrl, lateMinutes: late }, venueId: user.venueId || null, shift: await shiftState(db, user), pushKey: env.VAPID_PUBLIC_KEY || '', waDevice: await onWaDevice() });
+          perms, settings: { lateMinutes: late }, venueId: user.venueId || null, shift: await shiftState(db, user), pushKey: env.VAPID_PUBLIC_KEY || '', waDevice: await onWaDevice() });
       case 'POST open': {
         const name = PAGES[body.page];
         if (!name) return json({ error: 'Unknown page.' }, 400);
-        await mkLog(db, user, body.page === 'whatsapp' || body.page === 'telegram' ? `Went to ${name}` : `Opened ${name}`, { kind: 'open', request });
+        await mkLog(db, user, body.page === 'whatsapp' ? `Went to ${name}` : `Opened ${name}`, { kind: 'open', request });
         return json({ ok: true });
       }
       case 'GET delivery': {
@@ -361,7 +361,7 @@ async function handle(context) {
         if (body.action === 'settings') {
           const r = await saveSettings(db, user.code, body);
           if (r.error) return json({ error: r.error }, 400);
-          await mkLog(db, user, 'Changed MatchDay Kitchen settings', { kind: 'settings', details: `Telegram: ${oneLine(body.telegramUrl, 120) || 'none'}; cancel: ${(body.cancelRoles || []).join(', ') || 'super admins only'}; late after ${body.lateMinutes} min`, request });
+          await mkLog(db, user, 'Changed MatchDay Kitchen settings', { kind: 'settings', details: `cancel: ${(body.cancelRoles || []).join(', ') || 'super admins only'}; late after ${body.lateMinutes} min`, request });
           return json({ ok: true });
         }
         return json({ error: 'Unknown action.' }, 400);

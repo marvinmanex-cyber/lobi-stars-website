@@ -1,7 +1,7 @@
 import { requireAdminUser } from '../../../../_lib/adminEvents.js';
 import { logAdminAction } from '../../../../_lib/adminSession.js';
 import { moveOrder } from '../../../../_lib/foodOrders.js';
-import { ensureKitchenSchema, clearTelegramButtons, escHtml } from '../../../../_lib/kitchenNotify.js';
+import { ensureKitchenSchema } from '../../../../_lib/kitchenNotify.js';
 
 // POST /api/admin/kitchen/orders/:ref/accept     PAID -> ACCEPTED (stops repeat alerts)
 // POST /api/admin/kitchen/orders/:ref/preparing  ACCEPTED -> PREPARING
@@ -25,10 +25,6 @@ export async function onRequestPost({ request, env, params, waitUntil }) {
     const err = await moveOrder(env.DB, order, move[1], admin.name, env);
     if (err) return Response.json({ error: err }, { status: 409 });
     await logAdminAction(env.DB, admin, 'kitchen_order', `${order.ref}: ${move[0]} → ${move[1]}`);
-    if (params.action === 'accept') {
-      const job = clearTelegramButtons(env, env.DB, order.id, `${escHtml(order.ref)} accepted by ${escHtml(admin.name)} on the Kitchen Screen`);
-      if (waitUntil) waitUntil(job); else await job;
-    }
     return Response.json({ ok: true, status: move[1] }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {
     console.error('[kitchen] move', err);

@@ -6,7 +6,7 @@ import { ensureKitchenSchema, testKitchen } from '../../../_lib/kitchenNotify.js
 // GET  /api/admin/kitchen/push/public-key   the VAPID public key for subscribing
 // POST /api/admin/kitchen/push/subscribe    { subscription, deviceName } -> this device gets kitchen alerts
 // POST /api/admin/kitchen/push/unsubscribe  { endpoint } -> stop
-// POST /api/admin/kitchen/push/test         a test push to every kitchen device + Telegram
+// POST /api/admin/kitchen/push/test         a test push to every kitchen device
 export async function onRequestGet({ request, env, params }) {
   const { denied } = await requireAdminUser(request, env);
   if (denied) return denied;
@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env, params }) {
   }
   if (params.action === 'test') {
     const r = await testKitchen(env);
-    await logAdminAction(db, admin, 'kitchen_test', `push ${r.push?.ok ? 'ok' : 'failed'}, telegram ${r.telegram ? (r.telegram.ok ? 'ok' : 'failed') : 'off'}`);
+    await logAdminAction(db, admin, 'kitchen_test', `push ${r.push?.ok ? 'ok' : 'failed'}`);
     return Response.json({ ok: true, result: r });
   }
   return Response.json({ error: 'Not found' }, { status: 404 });

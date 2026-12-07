@@ -1,5 +1,5 @@
 ---
-// Commerce › Kitchen Alerts: switch kitchen alerts and Telegram on or off,
+// Commerce › Kitchen Alerts: switch kitchen alerts on or off,
 // how often unaccepted orders are alerted again, the registered Kitchen
 // Screen devices, a test alert and the last 50 alerts sent.
 import Layout from '../../../layouts/Layout.astro';
@@ -15,8 +15,8 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
     </header>
     <ol class="ka-flow" aria-label="How kitchen alerts work">
       <li><b>1</b><span>A fan <strong>pays</strong> for an order</span></li>
-      <li><b>2</b><span>Kitchen devices get a <strong>push alert</strong> and the <strong>Telegram</strong> group a message</span></li>
-      <li><b>3</b><span>Someone taps <strong>Accept</strong> (Kitchen Screen, order board or Telegram)</span></li>
+      <li><b>2</b><span>Kitchen devices get a <strong>push alert</strong></span></li>
+      <li><b>3</b><span>Someone taps <strong>Accept</strong> (Kitchen Screen or order board)</span></li>
       <li><b>4</b><span>Not accepted? It is <strong>sent again</strong> until it is</span></li>
     </ol>
     <p class="ka-msg" id="msg" role="status" aria-live="polite" hidden></p>
@@ -29,7 +29,6 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
         <h2 id="setH">Settings</h2>
         <p class="ka-sub">Changes apply to the next order.</p>
         <label class="ka-sw"><span><b>Kitchen alerts</b><small>Push notifications to Kitchen Screen devices</small></span><input type="checkbox" role="switch" name="enabled" /></label>
-        <label class="ka-sw"><span><b>Telegram kitchen group</b><small>A message with an Accept button</small></span><input type="checkbox" role="switch" name="telegram" /></label>
         <div class="ka-row">
           <label>Alert again every<span class="ka-unit"><input type="number" name="repeatMinutes" min="1" max="30" /><em>minutes</em></span></label>
           <label>Stop after<span class="ka-unit"><input type="number" name="maxRepeats" min="0" max="20" /><em>repeats</em></span></label>
@@ -50,7 +49,6 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
         <div class="ka-filter" id="filter" role="group" aria-label="Show">
           <button type="button" data-f="all" aria-pressed="true">All</button>
           <button type="button" data-f="push" aria-pressed="false">Push</button>
-          <button type="button" data-f="telegram" aria-pressed="false">Telegram</button>
           <button type="button" data-f="failed" aria-pressed="false">Failed</button>
         </div>
       </div>
@@ -146,7 +144,7 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
   }
   function msg(t, ok) { const m = $('msg'); m.textContent = t; m.className = 'ka-msg ' + (ok ? 'ok' : 'err'); m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, 7000); }
   function drawLog() {
-    const rows = log.filter(l => filter === 'all' || (filter === 'failed' ? !l.success : (l.channel === 'telegram' ? 'telegram' : 'push') === filter));
+    const rows = log.filter(l => filter === 'all' || (filter === 'failed' ? !l.success : l.channel === filter));
     $('log').innerHTML = rows.length ? `<table><thead><tr><th>Time</th><th>Order</th><th>Alert</th><th>Channel</th><th>Result</th></tr></thead><tbody>${rows.map(l => `<tr><td>${esc(wat(l.created_at))}</td><td><b>${esc(l.ref || '–')}</b></td><td><span class="pill n">${esc(ATT[l.attempt] || l.attempt)}</span></td><td>${l.channel === 'telegram' ? 'Telegram' : 'Push'}</td><td>${l.success ? '<span class="pill ok">Sent</span>' : `<span class="pill no">Failed</span>${l.error ? `<span class="ka-err">${esc(l.error)}</span>` : ''}`}</td></tr>`).join('')}</tbody></table>`
       : `<div class="empty-state">${log.length ? 'Nothing matches this filter.' : 'No alerts sent yet.'}</div>`;
   }
@@ -154,12 +152,10 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
     try {
       const d = await api();
       const f = $('form').elements, s = d.settings;
-      f.enabled.checked = s.enabled; f.telegram.checked = s.telegram; f.repeatMinutes.value = s.repeatMinutes; f.maxRepeats.value = s.maxRepeats;
+      f.enabled.checked = s.enabled; f.repeatMinutes.value = s.repeatMinutes; f.maxRepeats.value = s.maxRepeats;
       const r = d.ready;
       $('ready').innerHTML = [
         [r.push, 'Push notifications', r.push ? 'VAPID keys set' : 'Needs VAPID keys on the server'],
-        [r.telegram, 'Telegram group', r.telegram ? 'Bot and group set' : 'Needs TELEGRAM_BOT_TOKEN and TELEGRAM_KITCHEN_CHAT_ID'],
-        [r.webhook, 'Telegram Accept button', r.webhook ? 'Webhook secret set' : 'Needs TELEGRAM_WEBHOOK_SECRET + the webhook script'],
         [r.cron, 'Repeat alerts (cron)', r.cron ? 'CRON_SECRET set' : 'Needs CRON_SECRET + the cron Worker (repeats still run while the Kitchen Screen is open)'],
       ].map(([ok, t, sub]) => `<div class="ka-r ${ok ? 'ok' : 'no'}"><i aria-hidden="true">${ok ? '✓' : '✕'}</i><span><b>${esc(t)}</b>${esc(sub)}</span></div>`).join('');
       devices = d.devices;
@@ -178,7 +174,7 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
   });
   $('form').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target.elements;
-    try { await api({ settings: { enabled: f.enabled.checked, telegram: f.telegram.checked, repeatMinutes: Number(f.repeatMinutes.value), maxRepeats: Number(f.maxRepeats.value) } }); msg('Settings saved.', true); load(); }
+    try { await api({ settings: { enabled: f.enabled.checked, repeatMinutes: Number(f.repeatMinutes.value), maxRepeats: Number(f.maxRepeats.value) } }); msg('Settings saved.', true); load(); }
     catch (err) { msg(err.message, false); }
   });
   $('devices').addEventListener('click', async e => {
@@ -192,7 +188,7 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
       const res = await fetch('/api/admin/kitchen/push/test', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-code': code } });
       const d = await res.json();
       const r = d.result || {};
-      msg(`Test sent. Push: ${r.push && r.push.ok ? 'sent' : 'not sent (' + ((r.push && r.push.error) || '') + ')'}. Telegram: ${r.telegram ? (r.telegram.ok ? 'sent' : 'not sent (' + (r.telegram.error || '') + ')') : 'switched off'}.`, !!(r.push && r.push.ok) || !!(r.telegram && r.telegram.ok));
+      msg(`Test sent. Push: ${r.push && r.push.ok ? 'sent' : 'not sent (' + ((r.push && r.push.error) || '') + ')'}.`, !!(r.push && r.push.ok));
       load();
     } catch (err) { msg(err.message, false); }
   });

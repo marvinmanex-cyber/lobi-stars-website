@@ -12,7 +12,7 @@ Last checked: 12 October 2026 (209 automated tests, all passing).
 **One action unlocks several items:** signing in to the Cloudflare account
 that runs lobistarsfc.com (about 2 minutes, in a private browser window, with
 the website manager) lets these be finished together: A5 push keys, A10
-kitchen Telegram (the bot token is already saved locally) and cron Worker,
+kitchen cron Worker (the kitchen Telegram link was dropped on 7 Dec 2026),
 A11 programme file storage, A12 Telegram channel secrets, and A14.
 
 ---
@@ -41,7 +41,7 @@ Suggested start: 1, then 2.
 12. One Cloudflare sign-in with the website manager (about 2 minutes): unlocks A5, A10, A11, A12 and A14.
 13. Newsletter: Resend key, sender address, sponsor details (C14) and the send day.
 14. **A9** staff logins; **M1** Media Centre users; **M5** media desk code.
-15. **K2** kitchen Telegram channel link; **M6** club WhatsApp channel link.
+15. ~~**K2** kitchen Telegram channel link~~ (dropped 7 Dec 2026); **M6** club WhatsApp channel link.
 16. **A23**: free uptime monitor (uptimerobot.com).
 17. Delete the local "Secrets" file.
 
@@ -76,7 +76,7 @@ Suggested start: 1, then 2.
 | A4g | **Automatic customer WhatsApp (optional)** (built 6 Nov 2026, switched off) | Fans get accepted, on-its-way and delivered updates on WhatsApp with no staff involved | Connect a Meta WhatsApp Business Platform account and add `WHATSAPP_CLOUD_TOKEN` and `WHATSAPP_PHONE_NUMBER_ID` in Cloudflare. This may take 0708 009 4985 off the normal WhatsApp app and WhatsApp Web, so plan it after the first match. |
 | A4h | **Backup alerts for supervisors (optional)** (built 6 Nov 2026) | A message to supervisors when nobody opens a new order after 60 seconds | Needs Termii (`TERMII_API_KEY`, A6) or Meta (A4g), and a phone number on each supervisor in Staff accounts › Edit. |
 | A5 | **Phone notifications** (VAPID keys) | **Done (17 Oct 2026):** keys generated and stored in Cloudflare (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`). Fans can turn on Match alerts; kitchen and staff alerts work. | Nothing more (F7: test on a phone). |
-| A10 | **Kitchen alerts (Telegram + cron)** | Create a Telegram bot (@BotFather) and a kitchen group with the bot in it; send me (or add in Cloudflare) `TELEGRAM_BOT_TOKEN`, `TELEGRAM_KITCHEN_CHAT_ID`, a `TELEGRAM_WEBHOOK_SECRET`, a `CRON_SECRET`; then run the webhook script and deploy the cron Worker (DEPLOYMENT.md, "Kitchen Order Alerts"). The same cron Worker also sends fans the "radio show is live" alert and finishes big match-alert sends. Plus which phone/tablet is the kitchen device and logins (role Kitchen) for the cooks. |
+| A10 | **Kitchen alerts (cron)** (Telegram part dropped 7 Dec 2026: no bot or kitchen group needed) | Add a `CRON_SECRET` in Cloudflare and deploy the cron Worker (DEPLOYMENT.md, "Kitchen Order Alerts"). The same cron Worker also sends fans the "radio show is live" alert and finishes big match-alert sends. Plus which phone/tablet is the kitchen device and logins (role Kitchen) for the cooks. |
 | A11 | **Match Day Programme file storage** (Cloudflare R2) | **Done (17 Oct 2026):** bucket `lobistars-programmes` created and connected (`PROGRAMME_BUCKET`). | Upload the first real programme PDF (C17) and decide who prints the QR posters. |
 | A12 | **Share Hub: Telegram channel bot** | Automatic programme posts to the club's public Telegram channel | Create a bot with @BotFather, make it an admin of the channel (Post Messages), add `TELEGRAM_PUBLIC_BOT_TOKEN` and `TELEGRAM_PUBLIC_CHANNEL` (DEPLOYMENT.md, "Share Hub"). Also the club's **profile links** for each platform (Admin › Share › Edit platforms). |
 | A13 | **Share Hub: Facebook Page token** (optional) | Automatic posts to the Facebook Page (otherwise staff use the share window) | A Page admin creates a Meta app and a Page token with `pages_manage_posts` (steps in DEPLOYMENT.md, "Share Hub"); add `FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_TOKEN`. |
@@ -218,7 +218,7 @@ Suggested start: 1, then 2.
 | # | Item | What is needed |
 | --- | --- | --- |
 | K1 | **Add the kitchen staff** | A Super Admin signs in at lobistarsfc.com/matchday-kitchen (press **Super Admin? Sign in with your website email**), opens **Staff accounts** › **Add staff**: full name and role (cook, pass / order handler, or kitchen supervisor), then **Add staff and make login code**. Send the 8-number code with **Send on WhatsApp**; it shows only once. No email or password for staff. A supervisor can then add the cooks and pass staff herself or himself. STAFF-GUIDE §42. |
-| K2 | **Telegram channel link** (reminder requested 1 Nov 2026) | The blue **Telegram** button (top bar, next to WhatsApp) and the Telegram updates button need the kitchen's Telegram channel link. Sign in to lobistarsfc.com/matchday-kitchen as a Super Admin or kitchen supervisor › **Staff accounts** › **Settings** (bottom of the page) › paste the link (https://t.me/…) › **Save settings**. Until then, staff who tap it are told to ask a supervisor or Super Admin. |
+| K2 | ~~**Telegram channel link**~~ **DROPPED 7 Dec 2026 (owner's decision): the Telegram buttons were removed from MatchDay Kitchen, nothing to do.** | The blue **Telegram** button (top bar, next to WhatsApp) and the Telegram updates button need the kitchen's Telegram channel link. Sign in to lobistarsfc.com/matchday-kitchen as a Super Admin or kitchen supervisor › **Staff accounts** › **Settings** (bottom of the page) › paste the link (https://t.me/…) › **Save settings**. Until then, staff who tap it are told to ask a supervisor or Super Admin. |
 | K3 | **Set up the kitchen tablet(s)** | On each kitchen tablet or phone, open lobistarsfc.com/matchday-kitchen and press **Install the Kitchen app** (iPhone/iPad: Share › Add to Home Screen). The **MD Kitchen** app then opens straight to the kitchen (STAFF-GUIDE §42). Check who may cancel orders and change prices (Settings; default: cancel = pass and supervisor, prices = supervisor). |
 | K4 | **Print the MatchDay Kitchen posters** | Open **lobistarsfc.com/kitchen/poster/** and press **Print A4 poster** for walls, kiosks and the programme. On match day, open the same page on the big screen computer and press **Big screen: full screen**. Optional: add pickup points (Admin › Food › Ordering) if fans may collect food themselves; they then get collection numbers. |
 | K5 | **Pay by bank transfer** (added 9 Nov 2026) | 1. Paystack dashboard (the account food payments go to) › **Settings** › **Preferences** › **Payment channels**: make sure **Transfer** is ticked (ask Paystack support to turn it on if it isn't there). 2. MatchDay Kitchen › **Menu and prices** › **🏦 Pay by bank transfer** › tick it › **Save**. Then try one small order with **Pay by bank transfer**. |
@@ -380,6 +380,6 @@ Dropped on 30 Nov 2026 (owner's decision): the kitchen runs on its own website a
 
 ## A49. Refund rules and nudge lines (7 Dec 2026)
 
-1. **Refunds & Returns page** (/refunds): it only says what the site already says (postponed matches are announced; personalised shirts can't be refunded unless faulty; Jumia orders follow Jumia's policy). Send the website manager the club's full rules for ticket refunds, membership refunds and an address for returns; then the DRAFT label comes off and Google can list the page.
-2. **Nudge lines (optional):** CMS › Site Settings › *Ticket and WhatsApp nudges*. Example: "Limited tickets left in the East Stand" (only when true) and "Join 1,000+ fans on WhatsApp" (use the real follower number). Leave empty to hide.
+1. **DONE 7 Dec 2026: full refund rules written to good practice and published (no longer a draft). Read them once and tell the website manager anything to change (e.g. the 14-day limits or the 2-working-day reply).** Refunds & Returns page (/refunds): it only says what the site already says (postponed matches are announced; personalised shirts can't be refunded unless faulty; Jumia orders follow Jumia's policy). Send the website manager the club's full rules for ticket refunds, membership refunds and an address for returns; then the DRAFT label comes off and Google can list the page.
+2. **DONE 7 Dec 2026: both lines written (no made-up numbers). Change them any time in the CMS.** Nudge lines (optional): CMS › Site Settings › *Ticket and WhatsApp nudges*. Example: "Limited tickets left in the East Stand" (only when true) and "Join 1,000+ fans on WhatsApp" (use the real follower number). Leave empty to hide.
 3. **Footer phone:** the footer shows 0903 039 9416 (Site Settings › contact). Change it there if fans should call a different number.
