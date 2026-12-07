@@ -4,8 +4,8 @@
 import { clubValues, communityContent, clubDocuments } from './club';
 
 export type NavLink = { label: string; href: string; description?: string; external?: boolean };
-/** highlight: shown as a green pill button with a small food icon (MatchDay Kitchen). */
-export type NavItem = NavLink & { children?: NavLink[]; highlight?: boolean };
+/** highlight: shown as a green pill button with a small food icon (MatchDay Kitchen). mobileOnly: in the phone menu, not the desktop bar. */
+export type NavItem = NavLink & { children?: NavLink[]; highlight?: boolean; mobileOnly?: boolean };
 
 // Values, Community and Transparency only appear once they have content.
 const community = await communityContent();
@@ -33,7 +33,6 @@ export const MAIN_NAV: NavItem[] = [
   },
   { label: 'MatchDay Kitchen', href: 'https://matchdaykitchen.com.ng/kitchen/?from=lobistars', description: 'Order food and drinks to your seat at McCarthy Stadium', highlight: true },
   { label: 'Squad', href: '/squad', description: 'The First Team squad' },
-  { label: 'Video', href: '/video', description: 'Press conferences, training and highlights' },
   {
     // Everything for a visit to McCarthy Stadium on match day.
     label: 'Tickets', href: '/tickets',
@@ -45,8 +44,11 @@ export const MAIN_NAV: NavItem[] = [
   },
   { label: 'Shop', href: '/shop', description: 'Official club merchandise' },
   {
+    // Desktop bar (7 Dec 2026): News, Matches, MatchDay Kitchen, Squad, Tickets, Shop, Club. Video and Membership live here.
     label: 'Club', href: '/club',
     children: [
+      { label: 'Membership', href: '/membership', description: 'Join as an official member' },
+      { label: 'Video', href: '/video', description: 'Press conferences, training and highlights' },
       { label: 'History', href: '/club/history', description: 'The story of Lobi Stars FC' },
       { label: 'Honours', href: '/club/honours', description: 'Trophies and titles' },
       { label: 'Stadium', href: '/club/stadium', description: 'McCarthy Stadium, Makurdi' },
@@ -57,8 +59,8 @@ export const MAIN_NAV: NavItem[] = [
       ...optionalClub,
     ],
   },
-  { label: 'Membership', href: '/membership', description: 'Join as an official member' },
-  { label: 'Help', href: '/help', description: 'Help and contact details' },
+  // Help: in the phone menu and the footer only.
+  { label: 'Help', href: '/help', description: 'Help and contact details', mobileOnly: true },
 ];
 
 // Other public pages that search should know about.

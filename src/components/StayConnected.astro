@@ -1,0 +1,115 @@
+---
+// "Stay connected" (homepage): the club's WhatsApp Channel and the free weekly
+// email newsletter side by side, with a short link to match alerts. Replaces the
+// separate Match alerts, WhatsApp Channel and newsletter blocks and the footer form
+// (7 Dec 2026). The form posts to /api/newsletter like the /newsletter page.
+import { WHATSAPP_CHANNEL_URL, WHATSAPP_CHANNEL_SHOWN, WHATSAPP_ICON } from '../data/social';
+const url = WHATSAPP_CHANNEL_URL;
+const showWa = WHATSAPP_CHANNEL_SHOWN;
+---
+<section class="sc" aria-labelledby="sc-title">
+  <div class="sc-inner">
+    <div class="sc-head">
+      <p class="sc-kicker">Never miss a match</p>
+      <h2 id="sc-title">Stay connected</h2>
+    </div>
+    <div class:list={['sc-grid', { 'sc-grid--one': !showWa }]}>
+      {showWa && (
+        <div class="sc-card sc-wa">
+          <div class="sc-wa-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={WHATSAPP_ICON} /></svg></div>
+          <h3>WhatsApp Channel</h3>
+          <p>Match-day updates, team news, ticket releases and behind-the-scenes content on your phone. Free; your number stays private.</p>
+          {url
+            ? <a class="sc-wa-btn" href={url} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="channel-home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={WHATSAPP_ICON} /></svg>
+                Join the WhatsApp Channel<span class="sr-only"> (opens WhatsApp)</span>
+              </a>
+            : <span class="sc-wa-btn sc-soon" aria-disabled="true" title="Coming soon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={WHATSAPP_ICON} /></svg>
+                Join the WhatsApp Channel<span class="sr-only"> (coming soon)</span>
+              </span>}
+        </div>
+      )}
+      <form class="sc-card sc-news" id="scNewsForm" novalidate>
+        <h3>Weekly email newsletter</h3>
+        <p>Club news, ticket releases and the next match, every week. <a href="/newsletter/">Newsletter options</a></p>
+        <div class="sc-fields">
+          <div><label class="sr-only" for="scName">Full name</label><input id="scName" name="fullName" placeholder="Full name" autocomplete="name" required maxlength="100" /></div>
+          <div><label class="sr-only" for="scPhone">Phone number</label><input id="scPhone" name="phone" type="tel" inputmode="tel" placeholder="Phone (e.g. 0803 123 4567)" autocomplete="tel" required /></div>
+          <div><label class="sr-only" for="scEmail">Email address</label><input id="scEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required /></div>
+          <div><label class="sr-only" for="scEmail2">Confirm email address</label><input id="scEmail2" name="confirmEmail" type="email" placeholder="Confirm email" autocomplete="email" required /></div>
+        </div>
+        <label class="sc-consent"><input type="checkbox" name="consent" required /> <span>Yes, send me Lobi Stars news by email. I agree to the <a href="/privacy/">Privacy Policy</a>.</span></label>
+        <button type="submit" class="btn-p sc-btn">Sign up free</button>
+        <p class="sc-msg" id="scNewsMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="sc-alerts"><span aria-hidden="true">🔔</span> Prefer phone notifications for kick-off and goals? <a href="/fixtures/#match-alerts">Turn on match alerts</a></p>
+  </div>
+</section>
+
+<style>
+  .sc { background: linear-gradient(120deg, #15181D 0%, #2A0507 70%, #8B0E12 100%); color: #fff; padding: 48px 0; }
+  .sc-inner { max-width: 1280px; margin: 0 auto; padding: 0 5%; }
+  .sc-kicker { margin: 0 0 6px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #FFC72C; }
+  .sc h2 { margin: 0 0 22px; font: 400 clamp(32px, 4vw, 44px)/1 'Bebas Neue', sans-serif; letter-spacing: 1px; color: #fff; }
+  .sc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 18px; align-items: stretch; }
+  .sc-grid--one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .sc-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+  .sc h3 { margin: 0; font: 700 22px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .5px; text-transform: uppercase; color: #fff; }
+  .sc-card p { margin: 0; line-height: 1.55; color: rgba(255, 255, 255, .85); }
+  .sc-card a:not([class]), .sc-alerts a, .sc-consent a { color: #FFC72C; }
+  .sc-wa-badge { width: 46px; height: 46px; border-radius: 50%; background: #25D366; display: grid; place-items: center; }
+  .sc-wa-badge svg { width: 26px; height: 26px; fill: #fff; }
+  .sc-wa-btn { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 20px; border-radius: 999px; background: #25D366; color: #0B1F12; font: 700 16px/1 'Barlow Condensed', sans-serif; letter-spacing: .5px; text-transform: uppercase; text-decoration: none; }
+  .sc-wa-btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .sc-wa-btn:hover, .sc-wa-btn:focus-visible { background: #fff; }
+  .sc-soon { opacity: .6; cursor: not-allowed; }
+  .sc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sc-fields input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .3); background: #fff; color: #15181D; font: 500 15px/1.2 'Barlow', sans-serif; }
+  .sc-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .85); }
+  .sc-consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+  .sc-btn { align-self: flex-start; background: #FFC72C; color: #15181D; }
+  .sc-btn:hover, .sc-btn:focus-visible { background: #fff; color: #15181D; }
+  .sc-msg { margin: 0; min-height: 1.2em; font-weight: 600; }
+  .sc-msg.ok { color: #7CE39B; }
+  .sc-msg.err { color: #FFB4B4; }
+  .sc-alerts { margin: 18px 0 0; color: rgba(255, 255, 255, .85); }
+  @media (max-width: 860px) { .sc-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .sc-fields { grid-template-columns: 1fr; } .sc-btn, .sc-wa-btn { align-self: stretch; justify-content: center; text-align: center; } }
+</style>
+
+<script>
+  const form = document.getElementById('scNewsForm') as HTMLFormElement | null;
+  if (form) {
+    const msg = document.getElementById('scNewsMsg')!;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      msg.className = 'sc-msg';
+      const f = new FormData(form);
+      const v = (k: string) => String(f.get(k) || '').trim();
+      const show = (t: string, ok = false) => { msg.textContent = t; msg.classList.add(ok ? 'ok' : 'err'); };
+      if (!v('fullName')) return show('Please enter your full name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return show('Please enter a valid email address.');
+      if (v('email').toLowerCase() !== v('confirmEmail').toLowerCase()) return show('The email addresses do not match.');
+      if (!f.get('consent')) return show('Please tick the box to agree to receive club news.');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/newsletter', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName: v('fullName'), phone: v('phone'), email: v('email'), confirmEmail: v('confirmEmail'), consent: true, source: location.pathname }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not sign you up. Please try again.');
+        show(data.message || "Thanks! You're on the list.", true);
+        (window as any).lsGa?.('newsletter_signup', { location: 'home' });
+        form.reset();
+      } catch (err) {
+        show((err as Error).message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+</script>

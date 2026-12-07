@@ -7,12 +7,14 @@
 ---
 <div class="cc" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden>
   <p class="cc-text">
-    We use essential cookies to keep the site working (like staying logged in) and count page views anonymously.
+    <span class="cc-long">We use essential cookies to keep the site working (like staying logged in) and count page views anonymously.
     With your permission we'd also use Google Analytics cookies to understand how the site is used and recognise returning visitors.
-    No advertising cookies. <a href="/privacy/#cookies">Privacy Policy</a>
+    No advertising cookies.</span>
+    <span class="cc-short">We use cookies to run the site and, if you agree, Google Analytics.</span>
+    {" "}<a href="/privacy/#cookies"><span class="cc-long">Privacy Policy</span><span class="cc-short">Privacy</span></a>
   </p>
   <div class="cc-actions">
-    <button type="button" class="cc-btn cc-reject" data-consent="rejected">Reject non-essential</button>
+    <button type="button" class="cc-btn cc-reject" data-consent="rejected"><span class="cc-long">Reject non-essential</span><span class="cc-short">Reject</span></button>
     <button type="button" class="cc-btn cc-accept" data-consent="accepted">Accept</button>
   </div>
 </div>
@@ -34,8 +36,17 @@
   .cc-reject { background: transparent; color: #fff; }
   .cc-accept { background: #E31E24; border-color: #E31E24; color: #fff; }
   .cc-btn:focus-visible { outline: 3px solid #FFC72C; outline-offset: 2px; }
-  /* Sit above the homepage's mobile tab bar. */
-  @media (max-width: 420px) { .cc-btn { flex: 1; } }
+  .cc-short { display: none; }
+  /* Phones: a compact bar (one sentence, Reject and Accept side by side) just above the bottom tab bar, never over it. */
+  @media (max-width: 639px) {
+    .cc { left: 8px; right: 8px; bottom: calc(68px + env(safe-area-inset-bottom)); max-height: 30vh; overflow: auto;
+      flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 10px; }
+    .cc-long { display: none; }
+    .cc-short { display: inline; }
+    .cc-text { flex: 1 1 180px; font-size: 13px; line-height: 1.4; }
+    .cc-actions { flex: 1 1 auto; flex-wrap: nowrap; gap: 8px; }
+    .cc-btn { flex: 1; min-height: 42px; padding: 8px 12px; }
+  }
 </style>
 
 <script is:inline>

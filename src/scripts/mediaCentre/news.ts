@@ -168,7 +168,13 @@ async function editor(main: HTMLElement, id: string) {
   });
   $('#coverBtn')?.addEventListener('click', async () => {
     const f = await pickFile('image/jpeg,image/png,image/webp'); if (!f) return;
-    try { toast('Uploading the photo…'); const up = await upload(f, { section: 'news' }); cover = { url: up.url, id: up.id }; drawCover(); changed(); toast('Photo added.'); } catch (err: any) { toast(err.message, 9000); }
+    // Small photos look soft on big screens: warn below 1200 px wide (the photo is still added).
+    const width = await createImageBitmap(f).then(b => { const w = b.width; b.close(); return w; }).catch(() => 0);
+    try {
+      toast('Uploading the photo…'); const up = await upload(f, { section: 'news' }); cover = { url: up.url, id: up.id }; drawCover(); changed();
+      if (width && width < 1200) toast(`Photo added, but it is only ${width} pixels wide, so it may look blurry on big screens. If you can, use a photo at least 1200 pixels wide (the original, not a WhatsApp or Facebook copy).`, 14000);
+      else toast('Photo added.');
+    } catch (err: any) { toast(err.message, 9000); }
   });
   $('#coverLib')?.addEventListener('click', async () => { const p = await pickFromLibrary(); if (p) { cover = p; drawCover(); changed(); } });
   $('#galBtn')?.addEventListener('click', async () => {

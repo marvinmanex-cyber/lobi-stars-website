@@ -3,18 +3,12 @@ import ProgrammeBanner from '../components/programme/ProgrammeBanner.astro';
 import MatchBar from '../components/news/MatchBar.astro';
 import FoodPromo from '../components/FoodPromo.astro';
 import Layout from '../layouts/Layout.astro';
-import NewsHero from '../components/news/NewsHero.astro';
 import NextMatches from '../components/news/NextMatches.astro';
 import NewsCarousel from '../components/news/NewsCarousel.astro';
 import ShopCard from '../components/ShopCard.astro';
 import PartnersShowcase from '../components/partners/PartnersShowcase.astro';
-import WhatsAppChannel from '../components/WhatsAppChannel.astro';
 import HomeHero from '../components/HomeHero.astro';
-import MatchdayGames from '../components/fans/MatchdayGames.astro';
-import ClubAtAGlance from '../components/ClubAtAGlance.astro';
-import NewsletterCta from '../components/NewsletterCta.astro';
-import MediaCta from '../components/MediaCta.astro';
-import MatchAlerts from '../components/MatchAlerts.astro';
+import StayConnected from '../components/StayConnected.astro';
 import MiniTable from '../components/league/MiniTable.astro';
 import { getSortedNews } from '../lib/news';
 import siteData from '../data/site.json';
@@ -24,11 +18,8 @@ import { CURRENT_SEASON } from '../lib/site';
 const news = await getSortedNews();
 // With fewer than 3 published stories the news rows would look empty, so they're hidden.
 const enoughNews = news.length >= 3;
-const featuredNews = enoughNews ? news.filter(a => a.data.isFeatured).slice(0, 5) : [];
-const videoNews = enoughNews ? news.filter(a => a.data.isVideo).slice(0, 12) : [];
-// "Across the Club": community, partner and off-pitch stories, kept out of Latest News.
-const clubNews = enoughNews ? news.filter(a => a.data.category === 'Club').slice(0, 12) : [];
-const latestNews = enoughNews ? news.filter(a => !(clubNews.length && a.data.category === 'Club')).slice(0, 12) : [];
+// One "Latest News" row (7 Dec 2026: the featured slider, Video and Across the Club rows were folded into it).
+const latestNews = enoughNews ? news.slice(0, 12) : [];
 const shopHighlights = shop.products.filter(p => p.inStock).slice(0, 4);
 
 const site = Astro.site!.toString().replace(/\/$/, '');
@@ -80,24 +71,14 @@ const websiteJsonLd = {
   <!-- One hero, then the next match as a slim bar and the programme as one line under it. -->
   <MatchBar />
   <ProgrammeBanner />
-
-  <NewsHero articles={featuredNews} />
+  <!-- Homepage order (7 Dec 2026): matches, news, table, kitchen, shop, membership, stay connected, partners.
+       Fan Zone (Man of the Match, Predict & Win) is in the Matches menu; media accreditation in the Club menu and footer. -->
   <NextMatches />
+  <NewsCarousel title="Latest News" eagerFirst articles={latestNews} viewAllHref="/news/" viewAllLabel="All Lobi Stars news" />
   <!-- League table widget: the same data as /table and Matchday Live. -->
   <div class="wrap hp-table"><MiniTable /></div>
-  <!-- Matchday services: In-Seat Food Ordering, next to the matches it is for. -->
+  <!-- Matchday services: In-Seat Food Ordering. -->
   <FoodPromo />
-  <MatchAlerts variant="band" />
-  <MatchdayGames />
-  <NewsCarousel title="Latest News" articles={latestNews} viewAllHref="/news/" viewAllLabel="All Lobi Stars news" />
-  <NewsCarousel title="Video" articles={videoNews} viewAllHref="/video/" viewAllLabel="All videos" tone="band" />
-  <NewsCarousel title="Across the Club" articles={clubNews} viewAllHref="/news/" viewAllLabel="More Lobi Stars news" />
-  <!-- Official WhatsApp Channel (hidden until its address is set in the CMS), then the newsletter. -->
-  <WhatsAppChannel variant="home" />
-  <NewsletterCta />
-
-  <MediaCta />
-
   <section class="hp-sec hp-sec--shop" aria-labelledby="shop-title">
     <div class="hp-inner">
       <div class="hp-head">
@@ -117,7 +98,6 @@ const websiteJsonLd = {
     </div>
   </section>
 
-  <ClubAtAGlance />
 
   <section class="hp-member" aria-labelledby="member-title">
     <div class="hp-inner hp-member-inner">
@@ -130,6 +110,8 @@ const websiteJsonLd = {
     </div>
   </section>
 
+  <!-- WhatsApp Channel + email newsletter (+ a link to match alerts), in one block. -->
+  <StayConnected />
   <PartnersShowcase />
 </Layout>
 

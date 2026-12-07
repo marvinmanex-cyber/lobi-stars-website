@@ -176,6 +176,12 @@ membership changes, Inbox replies, notes, assignments and status changes).
 
 ## 1. Add a news article
 
+> **Headlines and photos (Dec 2026):** headlines pasted in "fancy" Facebook letters are
+> changed to normal letters automatically, and all-capital headlines show in Title Case on
+> news cards. Use cover photos at least **1200 pixels wide**; the Media Centre warns you
+> when a photo is smaller. The homepage hero photo is the file `public/images/hero/hero.jpg`
+> (wide, at least 1920 pixels); without it the CMS hero slides are used.
+
 > **Published or Draft:** every story has a **Status**. **Published** stories appear on
 > the website; **Draft** stories are hidden from the website, Google and search
 > but stay in the CMS and on Admin → Manage news (marked "Draft"). The starter

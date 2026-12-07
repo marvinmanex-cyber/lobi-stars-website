@@ -5,14 +5,15 @@ import RelativeTime from './RelativeTime.astro';
 import { displayTitle } from '../../../functions/api/_lib/textClean.js';
 
 // priority: the first card at the top of a page loads its image straight away.
-interface Props { article: Article; priority?: boolean }
-const { article, priority = false } = Astro.props;
+// eager: loads at once without jumping the queue (e.g. the homepage's first news photo, below the hero).
+interface Props { article: Article; priority?: boolean; eager?: boolean }
+const { article, priority = false, eager = false } = Astro.props;
 const a = article.data;
 const href = `/news/${article.id}`;
 ---
 <article class="nc" data-cat={a.category}>
   <div class="nc-media fitpic" style={`--fit-bg:url("${a.coverImage}")`}>
-    <img src={a.coverImage} alt={a.imageAlt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" sizes="(max-width: 480px) 84vw, (max-width: 768px) 72vw, (max-width: 1100px) 33vw, 320px" />
+    <img src={a.coverImage} alt={a.imageAlt} loading={priority || eager ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" sizes="(max-width: 480px) 84vw, (max-width: 768px) 72vw, (max-width: 1100px) 33vw, 320px" />
     {a.isVideo && (
       <span class="nc-badge">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>

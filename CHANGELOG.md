@@ -8,6 +8,34 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: tidier homepage, menu, pictures, faster pages, smaller phone cookie bar
+
+- **Homepage order (10 sections):** hero and match card, upcoming matches, latest news,
+  league table, MatchDay Kitchen, club shop, membership, **Stay connected**, partners.
+  "Stay connected" puts the WhatsApp channel and the free email newsletter side by side,
+  with a link to turn on match alerts. It replaces the separate match alerts, WhatsApp,
+  weekly newsletter and "club at a glance" blocks. Fan Zone and media accreditation are
+  still in the menus and footer. The footer now has a small "sign up" newsletter link
+  instead of a second form.
+- **Desktop menu:** News, Matches, MatchDay Kitchen (green), Squad, Tickets, Shop, Club.
+  Video and Membership are now under Club; Help is in the footer and the phone "More"
+  menu. The phone menu still has everything.
+- **Hero photo:** put a wide photo named `hero.jpg` in `public/images/hero/` and the homepage
+  uses it (with a darker shade so the words stay readable). Without it, the CMS hero
+  slides are used as before.
+- **Pictures:** the first news picture loads at once; smaller copies are never listed
+  bigger than the original. The Media Centre warns when a cover photo is narrower than
+  1200 pixels (it is still added).
+- **Speed:** the homepage copy is fresh for 60 seconds and then shown instantly while a new
+  one is made in the background; database answers behind it are kept for 60 seconds.
+  Site files (styles, scripts, fonts, Media Centre uploads) are kept by browsers for a year;
+  other pictures for a week. Live status is never cached.
+- **Phone cookie bar:** one short sentence with Privacy, Reject and Accept side by side,
+  sitting above the bottom tab bar. Same choices as before.
+- **Back bar labels** are short: "Shop", "Squad", "News", "Tickets" and so on.
+
+---
+
 ## 2026-12-07: plain letters in news headlines (no more 𝗟𝗢𝗕𝗜 𝗦𝗧𝗔𝗥𝗦)
 
 - Headlines pasted from Facebook in "fancy" bold/italic letters now show as normal

@@ -66,19 +66,8 @@ const year = new Date().getFullYear();
         )}
       </div>
 
-      <form class="sf-news" id="newsletterForm" novalidate>
-        <h2 class="sf-news-title">Club Newsletter</h2>
-        <p>Get the free Lobi Stars Weekly Newsletter: club news, ticket releases and matchday updates by email. <a class="sf-news-more" href="/newsletter/">Newsletter options</a></p>
-        <div class="sf-news-grid">
-          <div><label class="sr-only" for="nlName">Full name</label><input id="nlName" name="fullName" placeholder="Full name" autocomplete="name" required maxlength="100" /></div>
-          <div><label class="sr-only" for="nlPhone">Phone number</label><input id="nlPhone" name="phone" type="tel" inputmode="tel" placeholder="Phone number (e.g. 0803 123 4567)" autocomplete="tel" required /></div>
-          <div><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required /></div>
-          <div><label class="sr-only" for="nlEmail2">Confirm email address</label><input id="nlEmail2" name="confirmEmail" type="email" placeholder="Confirm email address" autocomplete="email" required /></div>
-        </div>
-        <label class="sf-news-consent"><input type="checkbox" name="consent" required /> <span>Yes, send me Lobi Stars news by email. I agree to the <a href="/privacy/">Privacy Policy</a>.</span></label>
-        <button type="submit" class="btn-p sf-news-btn">Sign up</button>
-        <p class="sf-news-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
-      </form>
+      <!-- The newsletter sign-up form is on the homepage ("Stay connected") and /newsletter; here a short link (7 Dec 2026). -->
+      <p class="sf-news-link"><span aria-hidden="true">✉️</span> Free weekly email newsletter: <a href="/newsletter/">sign up</a></p>
     </div>
 
     <div class="sf-cols">
@@ -150,6 +139,8 @@ const year = new Date().getFullYear();
   .sf-social .sf-s--tiktok { background: #000; border-color: rgba(255, 255, 255, .35); }
   .sf-social .sf-s--whatsappChannel { background: #25D366; }
 
+  .sf-news-link { margin: 0; align-self: start; font-size: 15px; color: rgba(255, 255, 255, .85); }
+  .sf-news-link a { color: #FFC72C; font-weight: 700; }
   .sf-news-title { margin: 0; font: 400 26px/1 'Bebas Neue', sans-serif; letter-spacing: 1px; color: #fff; }
   .sf-news p { margin: 8px 0 14px; font-size: 14px; color: rgba(255, 255, 255, .7); }
   .sf-news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

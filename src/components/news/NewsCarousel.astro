@@ -10,8 +10,10 @@ interface Props {
   viewAllHref?: string;
   viewAllLabel?: string;
   tone?: 'light' | 'band';
+  /** The first card's photo loads at once (the homepage's first news picture). */
+  eagerFirst?: boolean;
 }
-const { title, articles, viewAllHref, viewAllLabel = 'View all news', tone = 'light' } = Astro.props;
+const { title, articles, viewAllHref, viewAllLabel = 'View all news', tone = 'light', eagerFirst = false } = Astro.props;
 const headingId = `car-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 {articles.length > 0 && (
@@ -30,7 +32,7 @@ const headingId = `car-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         </div>
       </div>
       <ul class="ncar-track" data-track>
-        {articles.map(article => <li class="ncar-item"><NewsCard article={article} /></li>)}
+        {articles.map((article, i) => <li class="ncar-item"><NewsCard article={article} eager={eagerFirst && i === 0} /></li>)}
       </ul>
     </div>
   </section>

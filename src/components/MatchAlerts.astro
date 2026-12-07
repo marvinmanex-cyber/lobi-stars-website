@@ -6,7 +6,7 @@
 interface Props { variant?: 'card' | 'band' }
 const { variant = 'card' } = Astro.props;
 ---
-<section class:list={['ma', `ma-${variant}`]} data-match-alerts aria-labelledby={`ma-h-${variant}`}>
+<section id="match-alerts" class:list={['ma', `ma-${variant}`]} data-match-alerts aria-labelledby={`ma-h-${variant}`}>
   <div class="ma-in">
     <div class="ma-text">
       <h2 id={`ma-h-${variant}`}>🔔 Match alerts</h2>

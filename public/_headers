@@ -17,3 +17,21 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(self), microphone=(), geolocation=(), usb=(), interest-cohort=()
   X-Robots-Tag: noindex, nofollow
+
+# Long-term browser caching (Dec 2026). Files under /_astro/ have a fingerprint in their
+# name (a new name on every change), and the font files never change, so they are kept for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+# Other pictures can be replaced at the same address from the CMS (hero photo, sponsor logos),
+# so browsers keep them for a week and check for a new copy in the background after that.
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/flags/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+# Media Centre uploads get a unique name each time, so they can be kept for a year too
+# (listed after /images/* so it replaces that rule instead of being joined to it).
+/images/news/mc/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

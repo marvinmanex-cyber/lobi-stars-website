@@ -32,6 +32,8 @@ export interface Props {
   themeColor?: string;
   /** Share button in the breadcrumb strip (default on; never on noindex, account, checkout or staff pages). */
   share?: boolean;
+  /** Short page name for the breadcrumb strip (e.g. "Shop"); default: a short label or the title before " | ". */
+  shortTitle?: string;
 }
 const {
   title: pageTitle,
@@ -46,6 +48,7 @@ const {
   manifest,
   themeColor,
   share = true,
+  shortTitle,
 } = Astro.props;
 import { fitDescription } from '../lib/seoText';
 // Google title and description overrides per page (src/data/seo.json, written
@@ -249,7 +252,7 @@ a{color:inherit;}
 <SiteHeader />
 
 <main id="main">
-  {showBack && <PageBack title={pageTitle} share={showShare} />}
+  {showBack && <PageBack title={pageTitle} shortTitle={shortTitle} share={showShare} />}
   <slot />
 </main>
 

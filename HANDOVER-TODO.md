@@ -372,3 +372,8 @@ Dropped on 30 Nov 2026 (owner's decision): the kitchen runs on its own website a
 3. Redeploy (Deployments › latest › Retry deployment) so it takes effect.
 4. Put the same key in Aeson's hosting settings (server side only, never in a web page).
 5. Test: `curl -i -H "x-feed-key: <key>" https://lobistarsfc.com/api/squad/feed.json` gives 200 and the squad; without the header, 401.
+
+## A48. Homepage hero photo and headline clean-up (7 Dec 2026)
+
+1. **Hero photo:** choose a wide, sharp photo (at least 1920 pixels wide, landscape), name it `hero.jpg`, and put it in the folder `public/images/hero/`. Commit and push (or send it to the website manager). The homepage uses it automatically after the next deploy.
+2. **Clean old headlines (optional):** in the website folder run `node scripts/clean-news-text.mjs` to see the list, then `node scripts/clean-news-text.mjs --write`, commit and push. The site already shows them clean; this only tidies the files.

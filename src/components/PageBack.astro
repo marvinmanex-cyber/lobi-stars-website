@@ -7,8 +7,17 @@
 // With share (the default on public pages) a Share button sits at the right.
 import ShareButton from './ShareButton.astro';
 // home: the homepage's own slim bar (no Back or trail): a welcome line and the Share button.
-interface Props { title: string; share?: boolean; home?: boolean }
-const { title, share = false, home = false } = Astro.props;
+// shortTitle: the page's name in the trail (otherwise a short label for top-level pages, or the title before " | ").
+interface Props { title: string; shortTitle?: string; share?: boolean; home?: boolean }
+const { title, shortTitle, share = false, home = false } = Astro.props;
+// Top-level pages: a short name instead of the long search-engine title ("Lobi Stars Shop: J…" -> "Shop").
+const SHORT: Record<string, string> = {
+  shop: 'Shop', squad: 'Squad', news: 'News', tickets: 'Tickets', fixtures: 'Fixtures', results: 'Results', table: 'Table', stats: 'Stats',
+  membership: 'Membership', club: 'The Club', video: 'Video', gallery: 'Gallery', help: 'Help', contact: 'Contact', search: 'Search',
+  partners: 'Partners', commentary: 'Live Commentary', watch: 'Watch Live', programme: 'Matchday Programme', hospitality: 'Hospitality',
+  media: 'Media', newsletter: 'Newsletter', awards: 'Fan Awards', 'predict-and-win': 'Predict & Win', 'man-of-the-match': 'Man of the Match',
+  privacy: 'Privacy Policy', terms: 'Terms of Use', accessibility: 'Accessibility', sitemap: 'Sitemap', rewards: 'Rewards', 'match-centre': 'Match Centre',
+};
 const SECTIONS: Record<string, [string, string] | null> = {
   news: ['Lobi Stars News', '/news/'], club: ['The Club', '/club/'], fixtures: ['Lobi Stars Fixtures & Results', '/fixtures/'], matches: ['Lobi Stars Fixtures & Results', '/fixtures/'],
   squad: ['Squad', '/squad/'], gallery: ['Gallery', '/gallery/'], tickets: ['Tickets', '/tickets/'], programme: ['Matchday Programme', '/programme/'],
@@ -19,7 +28,7 @@ const SECTIONS: Record<string, [string, string] | null> = {
 };
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 const segs = path.split('/').filter(Boolean);
-const pageName = title.split(' | ')[0];
+const pageName = shortTitle || (segs.length === 1 && SHORT[segs[0]]) || title.split(' | ')[0];
 const crumbs: [string, string][] = [['Home', '/']];
 segs.slice(0, -1).forEach(s => { const x = SECTIONS[s]; if (x && x[1] !== crumbs[crumbs.length - 1][1]) crumbs.push(x); });
 const parent = crumbs[crumbs.length - 1][1];

@@ -4,10 +4,16 @@
 // Slides", in order number) rather than showing just the first one, so
 // staff can add as many photos as they like.
 import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+// A real stadium / fans photo saved as public/images/hero/hero.jpg is the hero on its own;
+// without it, the CMS "Hero Slides" (then the old stadium picture) are used as before.
+const HERO_FILE = 'public/images/hero/hero.jpg';
 const slides = (await getCollection('heroSlides')).sort((a, b) => a.data.order - b.data.order);
-const photos = slides.length
-  ? slides.map(s => ({ src: s.data.photo, mobileFit: s.data.mobileFit }))
-  : [{ src: '/images/hero-1.jpg', mobileFit: 'cover' as const }];
+const photos = existsSync(HERO_FILE)
+  ? [{ src: '/images/hero/hero.jpg', mobileFit: 'cover' as const }]
+  : slides.length
+    ? slides.map(s => ({ src: s.data.photo, mobileFit: s.data.mobileFit }))
+    : [{ src: '/images/hero-1.jpg', mobileFit: 'cover' as const }];
 ---
 <section class="hh" aria-labelledby="hh-title" data-hero-slider>
   {photos.map((photo, i) => (
@@ -65,7 +71,8 @@ const photos = slides.length
   .hh-dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; gap: 7px; }
   .hh-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.35); transition: all .3s; }
   .hh-dot.active { background: #FFC72C; width: 22px; border-radius: 4px; }
-  .hh-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.35) 40%, rgba(77,11,13,.75) 100%); }
+  /* Dark gradient over the photo so the white text stays readable on any picture. */
+  .hh-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.42) 40%, rgba(77,11,13,.8) 100%); }
   .hh-inner { position: relative; padding: 48px 5%; max-width: 980px; }
   .hh-title { margin: 0; font: 400 clamp(64px, 14vw, 168px)/.86 'Bebas Neue', sans-serif; letter-spacing: 2px; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
   .hh-stars { color: #FFC72C; }

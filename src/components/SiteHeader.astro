@@ -26,7 +26,7 @@ const isActive = (href: string) => {
 
     <nav class="sh-nav" aria-label="Main">
       <ul class="sh-list">
-        {MAIN_NAV.map((item, i) => (
+        {MAIN_NAV.filter(item => !item.mobileOnly).map((item, i) => (
           <li class:list={['sh-item', { 'has-sub': item.children }]}>
             {item.children ? (
               <>
