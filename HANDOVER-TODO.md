@@ -17,6 +17,22 @@ A11 programme file storage, A12 Telegram channel secrets, and A14.
 
 ---
 
+## Status check (7 Dec 2026)
+
+Checked on the live site, in Cloudflare (key names only) and in the database:
+- **Done since the list below:** 1 (no played match is missing a score), 8 PageSpeed key, 10 Yusuf Afeez's name,
+  A5 phone-notification (VAPID) keys, the newsletter email keys (Resend, sender address), the cron secret,
+  programme and backup file storage (R2), A38 AI key (the weekly AI summary works again), A48 old headlines,
+  A49 refund rules and nudge lines, K2 dropped.
+- **Now handled on matchdaykitchen.com.ng, not here:** 2 K5, 3 A4b, 7 K1/K3 (the kitchen moved on 29 Nov 2026).
+- **Still open:** A12 Telegram channel secrets and the Facebook token (Share Hub automatic posts), 17 delete the
+  local "Secrets" file, A48 hero photo, A36 Search Console permission and keywords, S1–S7 and A45 SEO steps,
+  M5–M7, A9/M1 staff and media logins, A23 uptime monitor, newsletter sponsor details and send day (C14),
+  B1–B7, C2/C3/C9, D1–D9, logo files (C19, C21, C29, C31), C22–C27 Rewards launch, E1/E2 legal review
+  (now including the refund rules), L3, L7/T6, T1–T9 and the Paystack transfer/webhook items.
+
+---
+
 ## Priority list (18 Nov 2026): the 25 things to do, in order
 
 Kept at the owner's request to work through later. Details for each code are in the sections below.
