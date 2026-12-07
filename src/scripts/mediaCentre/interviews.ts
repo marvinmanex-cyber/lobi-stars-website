@@ -4,7 +4,7 @@
 import { api, esc, register, when, toast, go } from './core';
 
 const PILL: Record<string, string> = { new: 'submitted', proposed: 'scheduled', approved: 'published', declined: 'rejected', done: 'draft' };
-register({ path: 'interviews', label: 'Interview Requests', icon: '🎤', async render(main) {
+register({ path: 'interviews', label: 'Interview Requests', icon: '', async render(main) {
   main.innerHTML = '<p class="mc-muted">Loading…</p>';
   const d = await api('interviews');
   main.innerHTML = `<div class="mc-page-head"><h1>Interview Requests</h1></div>

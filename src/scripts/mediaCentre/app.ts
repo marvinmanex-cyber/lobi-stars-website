@@ -14,7 +14,7 @@ let unread = 0;
 async function refreshUnread() { if (!state.user) return; unread = await unreadEmails(); const b = document.querySelector('[data-badge="inbox"]'); if (b) { b.textContent = String(unread); (b as HTMLElement).hidden = !unread; } }
 setInterval(refreshUnread, 60e3);
 function nav(active: string) {
-  $('nav').innerHTML = visible().map(s => `<a href="/media-centre/${s.path ? `${s.path}/` : ''}" data-go="/${s.path}" class="${s.path === active ? 'on' : ''}"><span aria-hidden="true">${s.icon}</span>${esc(s.label)}${s.path === 'inbox' ? `<span class="mc-badge" data-badge="inbox" ${unread ? '' : 'hidden'}>${unread}</span>` : ''}${s.path === 'inbox' || s.path === 'approvals' ? (state.user?.desk ? '' : ' <span aria-label="locked">🔒</span>') : ''}</a>`).join('');
+  $('nav').innerHTML = visible().map(s => `<a href="/media-centre/${s.path ? `${s.path}/` : ''}" data-go="/${s.path}" class="${s.path === active ? 'on' : ''}">${esc(s.label)}${s.path === 'inbox' ? `<span class="mc-badge" data-badge="inbox" ${unread ? '' : 'hidden'}>${unread}</span>` : ''}${s.path === 'inbox' || s.path === 'approvals' ? (state.user?.desk ? '' : ' <span aria-label="locked"></span>') : ''}</a>`).join('');
 }
 async function route() {
   if (!state.user) return;

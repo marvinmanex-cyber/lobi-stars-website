@@ -163,7 +163,7 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
         const ul = document.createElement('ul'); ul.className = `lpm-g lpm-g--${side}`;
         ul.setAttribute('aria-label', `${side === 'home' ? f.home_team : f.away_team} goals`);
         for (const g of lm.scorers.filter(x => x.team === side)) {
-          const li = document.createElement('li'); li.textContent = `⚽ ${g.player}${g.minute ? ` ${g.minute}` : ''}`; ul.append(li);
+          const li = document.createElement('li'); li.textContent = `${g.player}${g.minute ? ` ${g.minute}` : ''}`; ul.append(li);
         }
         goals.append(ul);
       }
@@ -262,7 +262,7 @@ const { variant = 'full', forSlug = '', popout = variant === 'full' } = Astro.pr
       else if (waitingForBroadcast) text = partner ? 'Commentary is about to start – tap to listen on Aeson Sports Radio' : 'Commentary is about to start – press play';
       else if (canPlay) text = partner ? 'Tap to listen live on Aeson Sports Radio' : 'Press play to listen live';
       else if (state === 'today' && f?.commentaryStart) text = `Off air – commentary starts at ${when(f.commentaryStart)}`;
-      else if (next) text = `Off air – next match: ${next.home_team} vs ${next.away_team}, ${when(next.commentaryStart || next.event_date)}`;
+      else if (next) text = `Off air – next match: ${next.home_team} VS ${next.away_team}, ${when(next.commentaryStart || next.event_date)}`;
       else if (f?.commentaryStart) text = `Off air – commentary starts at ${when(f.commentaryStart)}`;
       else text = 'Off air – check back on matchday';
       if (status!.textContent !== text) status!.textContent = text;

@@ -1,5 +1,5 @@
 // Countries for nationality, national team and place of birth: stored as ISO
-// codes ("NG"), shown as "🇳🇬-style flag + name". Flags are local SVG files
+// codes ("NG"), shown as "-style flag + name". Flags are local SVG files
 // (public/flags/, flag-icons 7.5.0, MIT): no outside service.
 import { COUNTRIES } from './countries.data.js';
 

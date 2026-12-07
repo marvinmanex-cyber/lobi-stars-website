@@ -3,7 +3,7 @@
 import { esc, when, day, api, register, statusPill, itemPath } from './core';
 
 // ── Dashboard ──
-register({ path: '', label: 'Dashboard', icon: '🏠', async render(main) {
+register({ path: '', label: 'Dashboard', icon: '', async render(main) {
   main.innerHTML = '<p class="mc-muted">Loading…</p>';
   const d = await api('dashboard');
   const li = (i: any) => `<li><div class="t"><b>${esc(i.title)}</b><small>${esc(i.kindLabel)} · ${esc(when(i.updatedAt))}</small></div>${statusPill(i)} <a class="mc-btn mc-btn-o mc-btn-sm" href="/media-centre/${esc(itemPath(i))}/" data-go="/${esc(itemPath(i))}">Open</a>${i.comment && (i.status === 'returned' || i.correction === 'returned') ? `<p class="mc-comment"><b>Comment:</b> ${esc(i.comment)}</p>` : ''}</li>`;
@@ -11,7 +11,7 @@ register({ path: '', label: 'Dashboard', icon: '🏠', async render(main) {
   const deadlines = (d.deadlines || []).map((x: any) => `<li><div class="t"><b>${esc(x.title)}</b><small>${x.due ? `Due ${esc(when(x.due))}` : ''}${x.state ? ` · ${esc(x.state)}` : ''}</small></div></li>`).join('');
   main.innerHTML = `<div class="mc-page-head"><h1>Welcome, ${esc(d.user.fullName.split(' ')[0])}</h1></div>
     <div class="mc-grid two">
-      ${box('Returned to me', d.returned, 'Nothing returned. 👍', d.returned.length ? '<p class="mc-small mc-muted">These were sent back with a comment. Make the changes and send again.</p>' : '')}
+      ${box('Returned to me', d.returned, 'Nothing returned.', d.returned.length ? '<p class="mc-small mc-muted">These were sent back with a comment. Make the changes and send again.</p>' : '')}
       ${box('Waiting for approval', d.waiting, 'Nothing waiting.')}
       ${box('My drafts', d.drafts, 'No drafts.')}
       ${d.suggestions?.length ? box('Story suggestions (milestones)', d.suggestions, '', '<p class="mc-small mc-muted">Milestones from the match records (debut, first goal, 50 appearances…). Open one, write the story and send it for approval. Nothing is published automatically.</p>') : ''}

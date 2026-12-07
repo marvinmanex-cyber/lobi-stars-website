@@ -7,7 +7,6 @@ import { api, state, esc, toast } from './core';
 export function deskGate(main: HTMLElement, title: string, what: string, done: () => void, unread?: number) {
   main.innerHTML = `<div class="mc-page-head"><h1>${esc(title)}</h1></div>
     <section class="mc-card mc-desk">
-      <div class="mc-desk-ico" aria-hidden="true">🔒</div>
       <h2 class="mc-h3">Enter the media desk code</h2>
       <p class="mc-muted">${esc(what)} The code is given by a Super Admin. It unlocks the Approval Queue and the Media Inbox until you sign out.</p>
       ${state.user?.admin ? '<p class="mc-small"><b>Super Admin:</b> set or change the code in <a href="/admin/media-centre/#apForm" target="_blank" rel="noopener">Admin › Media Centre › Users &amp; settings › Media desk code</a>, then type it here.</p>' : ''}

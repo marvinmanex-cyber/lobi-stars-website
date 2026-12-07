@@ -64,7 +64,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const had = (await db.prepare(`SELECT COALESCE(SUM(quantity), 0) AS n FROM orders WHERE event_id = ? AND unit_price_kobo = 0 AND (buyer_email = ? OR buyer_phone = ?)
           AND ((payment_status = 'paid' AND refunded_at IS NULL) OR (payment_status = 'pending' AND created_at > datetime('now', '-30 minutes')))`).bind(l.eventId, email, phone).first())?.n || 0;
       if (had + l.quantity > max) {
-        const name = `${c.event.home_team} vs ${c.event.away_team}`;
+        const name = `${c.event.home_team} VS ${c.event.away_team}`;
         return Response.json({ error: had >= max ? `You already have the most free tickets allowed for ${name} (${max} per person).` : `Free tickets are limited to ${max} per person for ${name}. You can book ${max - had} more.`, eventId: l.eventId }, { status: 400 });
       }
     }
@@ -84,7 +84,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const m = memberId ? await membershipOf(db, memberId, (await seasonConfig(env, request)).currentSeason) : null;
       if (!m?.active) {
         const e = cat.get(early[0].eventId).event;
-        return Response.json({ error: `${e.home_team} vs ${e.away_team} is in the members' priority window. Members: please log in first.`, eventId: e.id, code: 'members_only' }, { status: 403 });
+        return Response.json({ error: `${e.home_team} VS ${e.away_team} is in the members' priority window. Members: please log in first.`, eventId: e.id, code: 'members_only' }, { status: 403 });
       }
     }
 
@@ -138,7 +138,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         }
       }
       const f = failed[0], e = cat.get(f.eventId).event;
-      return Response.json({ error: `Sorry, ${e.home_team} vs ${e.away_team} (${TIER_LABELS[f.tier] || f.tier}) has just sold out. Remove it and pay for the rest.`, eventId: f.eventId, tier: f.tier, soldOut: true }, { status: 409 });
+      return Response.json({ error: `Sorry, ${e.home_team} VS ${e.away_team} (${TIER_LABELS[f.tier] || f.tier}) has just sold out. Remove it and pay for the rest.`, eventId: f.eventId, tier: f.tier, soldOut: true }, { status: 409 });
     }
 
     const origin = new URL(request.url).origin;

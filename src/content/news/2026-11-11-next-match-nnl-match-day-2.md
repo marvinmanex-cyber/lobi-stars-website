@@ -14,7 +14,7 @@ matchDate: "2026-11-14"
 mcId: "new_kO259xdxNNGm"
 ---
 
-<p>The journey continues! 🔵🔴</p><p>Lobi Stars FC are on the road this Saturday as we take on Kada Warriors FC in what promises to be an exciting Match Day 2 encounter in the Nigeria National League.</p><p>Our mission remains clear, our ambition is strong, and the fight for promotion continues.</p><p>📅 Saturday, 14th November 2026<br>
-⏰ 4:00 PM<br>
-📍 Nasara Stadium, Kofar Doka, Zaria.</p><p>One badge, one mission, one destination. We carry the pride of Benue with us!</p><p>
-</p><p><strong>GLORY TO GLORY!</strong> 🔵🔴</p>
+<p>The journey continues!</p><p>Lobi Stars FC are on the road this Saturday as we take on Kada Warriors FC in what promises to be an exciting Match Day 2 encounter in the Nigeria National League.</p><p>Our mission remains clear, our ambition is strong, and the fight for promotion continues.</p><p>Saturday, 14th November 2026<br>
+4:00 PM<br>
+Nasara Stadium, Kofar Doka, Zaria.</p><p>One badge, one mission, one destination. We carry the pride of Benue with us!</p><p>
+</p><p><strong>GLORY TO GLORY!</strong></p>

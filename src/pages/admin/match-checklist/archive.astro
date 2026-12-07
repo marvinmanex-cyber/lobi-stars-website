@@ -44,7 +44,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
           <td class="nw"><span class="bar" aria-hidden="true"><i style="width:${a.pct}%"></i></span>${a.pct}% (${a.finished}/${a.total})</td>
           <td>${esc(day(a.closedAt))}${a.note ? `<br><span class="muted">${esc(a.note)}</span>` : ''}</td>
           <td class="nw"><a href="/admin/match-checklist/?id=${a.id}">View</a> · <a href="/api/admin/match-checklist/pdf?id=${a.id}&mode=report">PDF</a></td></tr>`).join('')}</tbody></table></div>`
-      : '<div class="empty-state"><b style="font-size:34px">🗂</b><p>No closed checklists yet. A checklist moves here when every task is finished, or when a Super Admin closes it.</p></div>';
+      : '<div class="empty-state"><b style="font-size:34px"></b><p>No closed checklists yet. A checklist moves here when every task is finished, or when a Super Admin closes it.</p></div>';
   }).catch(e => { document.getElementById('list').textContent = e.message; });
 })();
 </script>

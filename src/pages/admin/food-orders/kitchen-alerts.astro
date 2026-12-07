@@ -11,12 +11,12 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
     <AdminNav current="kitchen-alerts" />
     <header class="ka-head">
       <div><div class="stag">Commerce › In-Seat Food</div><h1 class="stitle">Kitchen <span class="r">Alerts</span></h1></div>
-      <div class="ka-tools" id="device"><PushEnable /><a class="btn-p" href="/admin/kitchen/" target="_blank" rel="noopener">👩‍🍳 Open the Kitchen Screen</a><button type="button" class="btn-o" id="test">🔔 Send test alert</button></div>
+      <div class="ka-tools" id="device"><PushEnable /><a class="btn-p" href="/admin/kitchen/" target="_blank" rel="noopener">Open the Kitchen Screen</a><button type="button" class="btn-o" id="test">Send test alert</button></div>
     </header>
     <ol class="ka-flow" aria-label="How kitchen alerts work">
       <li><b>1</b><span>A fan <strong>pays</strong> for an order</span></li>
       <li><b>2</b><span>Kitchen devices get a <strong>push alert</strong> and the <strong>Telegram</strong> group a message</span></li>
-      <li><b>3</b><span>Someone taps <strong>Accept</strong> (Kitchen Screen, order board or Telegram ✅)</span></li>
+      <li><b>3</b><span>Someone taps <strong>Accept</strong> (Kitchen Screen, order board or Telegram)</span></li>
       <li><b>4</b><span>Not accepted? It is <strong>sent again</strong> until it is</span></li>
     </ol>
     <p class="ka-msg" id="msg" role="status" aria-live="polite" hidden></p>
@@ -147,8 +147,8 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
   function msg(t, ok) { const m = $('msg'); m.textContent = t; m.className = 'ka-msg ' + (ok ? 'ok' : 'err'); m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, 7000); }
   function drawLog() {
     const rows = log.filter(l => filter === 'all' || (filter === 'failed' ? !l.success : (l.channel === 'telegram' ? 'telegram' : 'push') === filter));
-    $('log').innerHTML = rows.length ? `<table><thead><tr><th>Time</th><th>Order</th><th>Alert</th><th>Channel</th><th>Result</th></tr></thead><tbody>${rows.map(l => `<tr><td>${esc(wat(l.created_at))}</td><td><b>${esc(l.ref || '–')}</b></td><td><span class="pill n">${esc(ATT[l.attempt] || l.attempt)}</span></td><td>${l.channel === 'telegram' ? '✈️ Telegram' : '🔔 Push'}</td><td>${l.success ? '<span class="pill ok">Sent</span>' : `<span class="pill no">Failed</span>${l.error ? `<span class="ka-err">${esc(l.error)}</span>` : ''}`}</td></tr>`).join('')}</tbody></table>`
-      : `<div class="empty-state"><b>🔔</b>${log.length ? 'Nothing matches this filter.' : 'No alerts sent yet.'}</div>`;
+    $('log').innerHTML = rows.length ? `<table><thead><tr><th>Time</th><th>Order</th><th>Alert</th><th>Channel</th><th>Result</th></tr></thead><tbody>${rows.map(l => `<tr><td>${esc(wat(l.created_at))}</td><td><b>${esc(l.ref || '–')}</b></td><td><span class="pill n">${esc(ATT[l.attempt] || l.attempt)}</span></td><td>${l.channel === 'telegram' ? 'Telegram' : 'Push'}</td><td>${l.success ? '<span class="pill ok">Sent</span>' : `<span class="pill no">Failed</span>${l.error ? `<span class="ka-err">${esc(l.error)}</span>` : ''}`}</td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty-state">${log.length ? 'Nothing matches this filter.' : 'No alerts sent yet.'}</div>`;
   }
   async function load() {
     try {
@@ -161,12 +161,12 @@ import PushEnable from '../../../components/admin/PushEnable.astro';
         [r.telegram, 'Telegram group', r.telegram ? 'Bot and group set' : 'Needs TELEGRAM_BOT_TOKEN and TELEGRAM_KITCHEN_CHAT_ID'],
         [r.webhook, 'Telegram Accept button', r.webhook ? 'Webhook secret set' : 'Needs TELEGRAM_WEBHOOK_SECRET + the webhook script'],
         [r.cron, 'Repeat alerts (cron)', r.cron ? 'CRON_SECRET set' : 'Needs CRON_SECRET + the cron Worker (repeats still run while the Kitchen Screen is open)'],
-      ].map(([ok, t, sub]) => `<div class="ka-r ${ok ? 'ok' : 'no'}"><i aria-hidden="true">${ok ? '✅' : '⚠️'}</i><span><b>${esc(t)}</b>${esc(sub)}</span></div>`).join('');
+      ].map(([ok, t, sub]) => `<div class="ka-r ${ok ? 'ok' : 'no'}"><i aria-hidden="true">${ok ? '✓' : '✕'}</i><span><b>${esc(t)}</b>${esc(sub)}</span></div>`).join('');
       devices = d.devices;
       const active = devices.filter(x => x.is_active).length;
       $('devCount').textContent = `${active} active`;
-      $('devices').innerHTML = devices.length ? devices.map((x, i) => `<div class="ka-dev"><div><b>📱 ${esc(x.device || 'Kitchen device')} ${x.is_active ? '<span class="pill ok">Active</span>' : '<span class="pill no">Stopped</span>'}</b><small>Added by ${esc(x.staff_name || '–')} · ${esc(wat(x.created_at))}</small><small>Last alert received: ${esc(wat(x.last_ok_at))}</small></div><button type="button" data-rm="${i}">Remove</button></div>`).join('')
-        : '<div class="empty-state"><b>📱</b>No kitchen devices yet. Open the Kitchen Screen on the kitchen phone or tablet and tap <b>Turn on kitchen alerts</b>.</div>';
+      $('devices').innerHTML = devices.length ? devices.map((x, i) => `<div class="ka-dev"><div><b>${esc(x.device || 'Kitchen device')} ${x.is_active ? '<span class="pill ok">Active</span>' : '<span class="pill no">Stopped</span>'}</b><small>Added by ${esc(x.staff_name || '–')} · ${esc(wat(x.created_at))}</small><small>Last alert received: ${esc(wat(x.last_ok_at))}</small></div><button type="button" data-rm="${i}">Remove</button></div>`).join('')
+        : '<div class="empty-state">No kitchen devices yet. Open the Kitchen Screen on the kitchen phone or tablet and tap <b>Turn on kitchen alerts</b>.</div>';
       log = d.log; drawLog();
     } catch (err) { msg(err.message, false); }
   }

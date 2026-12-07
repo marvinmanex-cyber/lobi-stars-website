@@ -140,7 +140,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       $('saInvite').hidden = !SA.list.some(p => p.status === 'pending' || p.status === 'missing');
       $('rules').textContent = `For everyone: passwords of at least ${R.minPassword} characters (leaked passwords refused); signed out after ${R.idleMinutes} minutes without activity and after ${R.sessionHours} hours at most; locked for 15 minutes after ${R.lockAfter} wrong attempts (a human check appears after 3).`;
       $('grace').textContent = R.graceDays;
-      $('tsState').textContent = S.requireTwoStep ? `🔐 Required for every staff account since ${when(S.twoStepSince)}.` : 'Not required yet: each person chooses.';
+      $('tsState').textContent = S.requireTwoStep ? `Required for every staff account since ${when(S.twoStepSince)}.` : 'Not required yet: each person chooses.';
       $('tsOn').hidden = S.requireTwoStep; $('tsOff').hidden = !S.requireTwoStep;
       $('tsWarn').hidden = S.requireTwoStep || T.readyToRequire;
       $('tsWarn').textContent = 'Before you can require it: at least one Super Admin needs a personal staff account with two-step login turned on, and must have signed in with it once (so we know it works and nobody gets locked out).';
@@ -156,7 +156,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       $('alertOnly').innerHTML = '<option value="">Every Super Admin</option>' + (d.superAdmins?.list || []).map(p => `<option value="${p.email}">Only ${p.email}</option>`).join('');
       $('alertOnly').value = S.alertOnly || '';
       $('sessions').innerHTML = d.sessions.length ? '<table><thead><tr><th>Who</th><th>Device</th><th>Network</th><th>Signed in</th><th>Last active</th><th></th></tr></thead><tbody>' + d.sessions.map(s =>
-        `<tr><td>${esc(s.name)}<br><small class="muted">${esc(s.role)}</small></td><td>${esc(s.device)}${s.twoStep ? ' 🔐' : ''}${s.current ? ' <strong>(you, here)</strong>' : ''}</td><td>${esc(s.ip)}${s.country ? ' (' + esc(s.country) + ')' : ''}</td><td>${esc(when(s.signedIn))}</td><td>${esc(when(s.lastActive))}</td>` +
+        `<tr><td>${esc(s.name)}<br><small class="muted">${esc(s.role)}</small></td><td>${esc(s.device)}${s.twoStep ? ' <small>(two-step on)</small>' : ''}${s.current ? ' <strong>(you, here)</strong>' : ''}</td><td>${esc(s.ip)}${s.country ? ' (' + esc(s.country) + ')' : ''}</td><td>${esc(when(s.signedIn))}</td><td>${esc(when(s.lastActive))}</td>` +
         `<td>${s.current ? '' : `<button type="button" data-sid="${esc(s.id)}">Sign out</button> <button type="button" data-uid="${esc(s.userId)}" data-name="${esc(s.name)}">Sign out everywhere</button>`}</td></tr>`).join('') + '</tbody></table>'
         : '<p class="muted">Nobody else is signed in.</p>';
       $('clearEvWrap').hidden = !d.canClearEvents && !d.eventsClearedAt; $('clearEv').hidden = !d.canClearEvents;

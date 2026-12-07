@@ -83,7 +83,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     if (!r.ok) throw new Error(d.error || 'Request failed');
     return d;
   }
-  const fxOptions = sel => '<option value="">Choose the match…</option>' + data.fixtures.map(f => `<option value="${f.id}" ${f.id === sel ? 'selected' : ''}>MD${esc(f.matchday)} · ${esc(f.home)} v ${esc(f.away)} · ${esc(when(f.kickoff_at))}</option>`).join('');
+  const fxOptions = sel => '<option value="">Choose the match…</option>' + data.fixtures.map(f => `<option value="${f.id}" ${f.id === sel ? 'selected' : ''}>MD${esc(f.matchday)} · ${esc(f.home)} VS ${esc(f.away)} · ${esc(when(f.kickoff_at))}</option>`).join('');
   function draw() {
     const from = $('from'), keep = from.value;
     from.innerHTML = data.submitters.map(s => `<option value="submitter:${s.id}">${esc(s.club)} (${esc(s.name)})</option>`).join('') + '<option value="commentary">Commentary partner</option><option value="other">Someone else</option>';
@@ -95,11 +95,11 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       <div class="rv-score">${esc(r.fx_home || r.home_name || '?')} ${esc(r.home_goals ?? '–')}–${esc(r.away_goals ?? '–')} ${esc(r.fx_away || r.away_name || '?')} <small>${esc(ST[r.status] || r.status)}${r.minute ? ` ${esc(r.minute)}'` : ''}</small></div>
       <div class="rv-why">${esc(r.review_reason || 'Needs checking')}${r.confidence_notes ? ` · ${esc(r.confidence_notes)}` : ''}</div>
       <div class="rv-act"><select data-fx aria-label="Match">${fxOptions(r.fixture_id)}</select><button type="button" class="btn-p" data-act="approve">Approve</button><button type="button" class="btn-o" data-act="reject">Reject</button></div>
-    </div>`).join('') : '<p class="muted">Nothing waiting. 👍</p>';
+    </div>`).join('') : '<p class="muted">Nothing waiting.</p>';
     $('messages').innerHTML = data.messages.length ? data.messages.map(m => `<div class="mg" data-mid="${m.id}">
       <div><span class="chip ${esc(m.status)}">${esc({ read: 'Read', needs_review: 'Needs checking', closed: 'Closed', new: 'New' }[m.status] || m.status)}</span> ${esc(CH[m.channel] || m.channel)} from <b>${esc(m.sender_name || m.sender || 'unknown')}</b> · ${esc(when(m.received_at))}${m.method ? ` · read by ${m.method === 'claude' ? 'Claude' : 'rules'}` : ''}${m.entered_by ? ` · pasted by ${esc(m.entered_by)}` : ''}</div>
       ${m.subject ? `<div><b>${esc(m.subject)}</b></div>` : ''}<pre>${esc(m.body)}</pre>
-      <div>${m.result.map(r => r.error ? `⚠️ ${esc(r.home)} v ${esc(r.away)}: ${esc(r.error)}` : `${r.needsReview ? '🟡' : '✅'} ${esc(r.home)} ${esc(r.homeGoals ?? '–')}–${esc(r.awayGoals ?? '–')} ${esc(r.away)} (${esc(ST[r.status] || r.status)})`).join('<br />') || esc(m.error || '')}</div>
+      <div>${m.result.map(r => r.error ? `${esc(r.home)} VS ${esc(r.away)}: ${esc(r.error)}` : `${r.needsReview ? 'Check: ' : ''}${esc(r.home)} ${esc(r.homeGoals ?? '–')}–${esc(r.awayGoals ?? '–')} ${esc(r.away)} (${esc(ST[r.status] || r.status)})`).join('<br />') || esc(m.error || '')}</div>
       ${m.status === 'needs_review' && !m.result.length ? '<button type="button" class="btn-o sm" data-close>Mark as dealt with</button>' : ''}
     </div>`).join('') : '<p class="muted">No messages yet.</p>';
   }
@@ -110,7 +110,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     const f = e.target, btn = f.querySelector('button'); btn.disabled = true;
     try {
       const r = await api({ action: 'paste', text: f.text.value, from: f.from.value, fromName: f.fromName.value });
-      $('pasteResult').innerHTML = `<p>${r.reports.length ? r.reports.map(x => x.error ? `⚠️ ${esc(x.home)} v ${esc(x.away)}: ${esc(x.error)}` : `${x.needsReview ? '🟡 waiting for you' : '✅ counted'}: ${esc(x.home)} ${esc(x.homeGoals ?? '–')}–${esc(x.awayGoals ?? '–')} ${esc(x.away)}${x.reason ? ` (${esc(x.reason)})` : ''}`).join('<br />') : `No score found: ${esc(r.error || '')}`}</p>`;
+      $('pasteResult').innerHTML = `<p>${r.reports.length ? r.reports.map(x => x.error ? `${esc(x.home)} VS ${esc(x.away)}: ${esc(x.error)}` : `${x.needsReview ? 'waiting for you' : 'counted'}: ${esc(x.home)} ${esc(x.homeGoals ?? '–')}–${esc(x.awayGoals ?? '–')} ${esc(x.away)}${x.reason ? ` (${esc(x.reason)})` : ''}`).join('<br />') : `No score found: ${esc(r.error || '')}`}</p>`;
       f.text.value = ''; load();
     } catch (err) { msg(err.message, false); } finally { btn.disabled = false; }
   });

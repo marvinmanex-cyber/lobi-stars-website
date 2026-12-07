@@ -67,7 +67,7 @@ export async function kitchenReport(db, { start, end, scope = null }) {
   const orders = (await db.prepare(`SELECT * FROM food_orders WHERE COALESCE(paid_iso, created_iso) >= ? AND COALESCE(paid_iso, created_iso) < ?${vs} LIMIT 5000`).bind(...b).all()).results;
   const ids = new Set(orders.map(o => o.id));
   const events = (await db.prepare(`SELECT order_id, kind, to_status, by_id, by_name, by_role, at FROM order_events WHERE at >= ? AND at < ? ORDER BY id LIMIT 20000`).bind(start, new Date(Date.parse(end) + 12 * 3600e3).toISOString()).all()).results.filter(e => ids.has(e.order_id));
-  const rated = (await db.prepare(`SELECT r.food, r.speed, r.service, r.comment, o.ref, e.home_team || ' vs ' || e.away_team AS match, o.venue_id FROM food_ratings r JOIN food_orders o ON o.id = r.order_id LEFT JOIN events e ON e.id = o.event_id WHERE r.created_at >= ? AND r.created_at < ? ORDER BY r.created_at DESC LIMIT 5000`).bind(start, new Date(Date.parse(end) + 24 * 3600e3).toISOString()).all()).results.filter(r => !scope || scope.includes(r.venue_id || 'venue-main'));
+  const rated = (await db.prepare(`SELECT r.food, r.speed, r.service, r.comment, o.ref, e.home_team || ' VS ' || e.away_team AS match, o.venue_id FROM food_ratings r JOIN food_orders o ON o.id = r.order_id LEFT JOIN events e ON e.id = o.event_id WHERE r.created_at >= ? AND r.created_at < ? ORDER BY r.created_at DESC LIMIT 5000`).bind(start, new Date(Date.parse(end) + 24 * 3600e3).toISOString()).all()).results.filter(r => !scope || scope.includes(r.venue_id || 'venue-main'));
   return { match: matchFigures(orders), staff: staffFigures(events), ratings: ratingFigures(rated) };
 }
 

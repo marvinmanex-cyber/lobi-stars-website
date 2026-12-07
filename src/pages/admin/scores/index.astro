@@ -1,8 +1,8 @@
 ---
 // Admin › Matchday › Other Games: every conference match of the round as a big
 // card (made for a phone on matchday): crests, kick-off, status, the confirmed
-// score, every report received with an agreement light (🟢 agreed, 🟡 one
-// source, 🔴 conflict), quick entry (+/− goals, status buttons, minute),
+// score, every report received with an agreement light (agreed, one
+// source, conflict), quick entry (+/− goals, status buttons, minute),
 // "Mark as official result" (note) and "Set verified result" (reason).
 import Layout from '../../../layouts/Layout.astro';
 import AdminNav from '../../../components/admin/AdminNav.astro';
@@ -14,7 +14,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       <div><div class="stag">Matchday</div><h1 class="stitle">Other <span class="r">games</span></h1></div>
       <label class="og-round">Round <select id="round"></select></label>
     </header>
-    <p class="og-lede">Enter scores as they come in. A result counts in the table only when <b>two independent sources agree</b>, or when you mark an <b>official</b> or <b>verified</b> result. 🟢 confirmed · 🟡 one source so far · 🔴 sources disagree.</p>
+    <p class="og-lede">Enter scores as they come in. A result counts in the table only when <b>two independent sources agree</b>, or when you mark an <b>official</b> or <b>verified</b> result. confirmed · one source so far · sources disagree.</p>
     <p class="og-msg" id="msg" role="status" aria-live="polite" hidden></p>
     <div id="cards" class="og-cards"><p class="muted">Loading…</p></div>
     <details class="og-snaps" id="snaps"><summary>Saved tables (one per completed round)</summary><div id="snapList"><p class="muted">Loading…</p></div></details>
@@ -84,7 +84,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const wat = (iso, o) => iso ? new Date(iso).toLocaleString('en-GB', Object.assign({ weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }, o || {})) : '';
   const ST = { SCHEDULED: 'Not started', LIVE: 'Live', HALF_TIME: 'Half-time', FULL_TIME: 'Full time', POSTPONED: 'Postponed', ABANDONED: 'Abandoned', AWARDED: 'Awarded', CANCELLED: 'Cancelled' };
-  const LIGHT = { agreed: '🟢 Agreed', single: '🟡 One source', conflict: '🔴 Sources disagree', none: 'No reports yet' };
+  const LIGHT = { agreed: 'Agreed', single: 'One source', conflict: 'Sources disagree', none: 'No reports yet' };
   const QUICK = [['LIVE', 'Kick-off'], ['HALF_TIME', 'Half-time'], ['FULL_TIME', 'Full-time'], ['POSTPONED', 'Postponed'], ['ABANDONED', 'Abandoned']];
   let data = null, msgT;
   const params = new URLSearchParams(location.search), focusId = Number(params.get('fixture')) || null;

@@ -39,7 +39,7 @@ import { CURRENT_SEASON } from '../../lib/site';
       <h2 class="hub-h2">Club records</h2>
       <div class="hub-recs">
         <div class="hub-rec"><b>${rec.biggestWin ? esc(rec.biggestWin.score) : '—'}</b><span>Biggest win${rec.biggestWin ? ` · v ${esc(rec.biggestWin.opponent)}, ${esc(day(rec.biggestWin.date))}` : ''}</span></div>
-        <div class="hub-rec"><b>${rec.mostGoalsInAMatch ? rec.mostGoalsInAMatch.goals : '—'}</b><span>Most goals in a match${rec.mostGoalsInAMatch ? ` · ${name(rec.mostGoalsInAMatch)} v ${esc(rec.mostGoalsInAMatch.opponent)}` : ''}</span></div>
+        <div class="hub-rec"><b>${rec.mostGoalsInAMatch ? rec.mostGoalsInAMatch.goals : '—'}</b><span>Most goals in a match${rec.mostGoalsInAMatch ? ` · ${name(rec.mostGoalsInAMatch)} VS ${esc(rec.mostGoalsInAMatch.opponent)}` : ''}</span></div>
         <div class="hub-rec"><b>${rec.longestWinRun}</b><span>Wins in a row</span></div>
         <div class="hub-rec"><b>${rec.longestUnbeatenRun}</b><span>Matches unbeaten</span></div>
       </div>

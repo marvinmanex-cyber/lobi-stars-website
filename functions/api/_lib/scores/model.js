@@ -213,7 +213,7 @@ export async function addReport(env, r) {
       const t = Date.parse(receivedAt);
       const f = await db.prepare(`SELECT id FROM league_fixtures WHERE home_team_id = ? AND away_team_id = ? AND kickoff_at BETWEEN ? AND ? ORDER BY kickoff_at LIMIT 1`)
         .bind(home.id, away.id, new Date(t - 2 * 864e5).toISOString(), new Date(t + 2 * 864e5).toISOString()).first();
-      if (f) fixtureId = f.id; else { needsReview = 1; reason = `No ${home.short_name || home.name} v ${away.short_name || away.name} fixture around this date`; }
+      if (f) fixtureId = f.id; else { needsReview = 1; reason = `No ${home.short_name || home.name} VS ${away.short_name || away.name} fixture around this date`; }
     }
   }
   if (r.needsReview) needsReview = 1;

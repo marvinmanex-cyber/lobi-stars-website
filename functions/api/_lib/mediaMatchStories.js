@@ -31,7 +31,7 @@ export async function matchStoryStatus(env, now = Date.now()) {
   const out = [];
   for (const m of matches) {
     const ko = Date.parse(m.event_date); if (!Number.isFinite(ko)) continue;
-    const day = lagosDay(ko), name = `${m.home_team} vs ${m.away_team}`;
+    const day = lagosDay(ko), name = `${m.home_team} VS ${m.away_team}`;
     // Stories linked to this match day (match date set, or published in the days around it).
     const opponent = String(/lobi stars/i.test(m.home_team) ? m.away_team : m.home_team).replace(/\s*F\.?C\.?$/i, '').split(' ')[0];
     const named = n => new RegExp(`\\b${opponent.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(text(n));

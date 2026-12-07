@@ -1,6 +1,6 @@
 ---
 // Matchday › Fan Match Alerts: phone notifications for fans who turned on
-// "🔔 Match alerts" (radio show / commentary on air, kick-off, goals,
+// "Match alerts" (radio show / commentary on air, kick-off, goals,
 // half-time, full time). Switch automatic alerts on or off, send an alert by
 // hand (e.g. "Pre-match show starts in 10 minutes") and see what was sent.
 import Layout from '../../layouts/Layout.astro';
@@ -11,7 +11,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <AdminNav current="fan-alerts" />
     <header class="fa-head">
       <div><div class="stag">Matchday</div><h1 class="stitle">Fan Match <span class="r">Alerts</span></h1></div>
-      <p class="fa-lede">Fans who turn on <b>🔔 Match alerts</b> (homepage, fixtures, match and commentary pages) get a notification on their phone. Most alerts go out by themselves; you can also send one now.</p>
+      <p class="fa-lede">Fans who turn on <b>Match alerts</b> (homepage, fixtures, match and commentary pages) get a notification on their phone. Most alerts go out by themselves; you can also send one now.</p>
     </header>
     <p class="fa-msg" id="msg" role="status" aria-live="polite" hidden></p>
     <p class="fa-warn" id="warn" hidden></p>
@@ -23,13 +23,13 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         <h2 id="sendH">Send an alert now</h2>
         <p class="fa-sub">Pick a ready-made alert or write your own.</p>
         <div class="fa-presets" id="presets">
-          <button type="button" data-preset="pre">🎙️ Pre-match show starting</button>
-          <button type="button" data-preset="comm">🎙️ Commentary starting</button>
-          <button type="button" data-preset="lineup">📋 Team line-up is out</button>
-          <button type="button" data-preset="tickets">🎟️ Tickets on sale</button>
+          <button type="button" data-preset="pre">Pre-match show starting</button>
+          <button type="button" data-preset="comm">Commentary starting</button>
+          <button type="button" data-preset="lineup">Team line-up is out</button>
+          <button type="button" data-preset="tickets">Tickets on sale</button>
         </div>
         <form id="send" class="fa-form">
-          <label>Title<input name="title" maxlength="100" required placeholder="🎙️ Pre-match show starts in 10 minutes" /></label>
+          <label>Title<input name="title" maxlength="100" required placeholder="Pre-match show starts in 10 minutes" /></label>
           <label>Message<textarea name="body" maxlength="200" rows="2" placeholder="Build-up and team news on Lobi Stars FC Live."></textarea></label>
           <div class="fa-2">
             <label>Opens<select name="url">
@@ -116,10 +116,10 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   const wat = iso => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
   const DESC = { radio_live: 'When Lobi Stars FC Live goes on air', kickoff: 'When Start Match is pressed', halftime: 'When the status is set to half-time', second_half: 'When the second half starts', fulltime: 'When the match is ended', goal: 'Every goal (from the score)' };
   const PRESETS = {
-    pre: { title: '🎙️ The pre-match show starts now', body: 'Build-up, team news and analysis on Lobi Stars FC Live. Tap to listen.', url: '/commentary/', category: 'radio' },
-    comm: { title: '🎙️ Live commentary is starting', body: 'Listen to every kick on Lobi Stars FC Live.', url: '/commentary/', category: 'radio' },
-    lineup: { title: '📋 The Lobi Stars line-up is out', body: 'See who starts today. Tap for the team.', url: '/fixtures/', category: 'match' },
-    tickets: { title: '🎟️ Tickets are on sale', body: 'Get yours for the next home match before they go.', url: '/tickets/', category: 'match' },
+    pre: { title: 'The pre-match show starts now', body: 'Build-up, team news and analysis on Lobi Stars FC Live. Tap to listen.', url: '/commentary/', category: 'radio' },
+    comm: { title: 'Live commentary is starting', body: 'Listen to every kick on Lobi Stars FC Live.', url: '/commentary/', category: 'radio' },
+    lineup: { title: 'The Lobi Stars line-up is out', body: 'See who starts today. Tap for the team.', url: '/fixtures/', category: 'match' },
+    tickets: { title: 'Tickets are on sale', body: 'Get yours for the next home match before they go.', url: '/tickets/', category: 'match' },
   };
   let data = null;
   let msgT;
@@ -137,16 +137,16 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     try {
       data = await api();
       const c = data.counts;
-      $('stats').innerHTML = [['#E31E24', c.total, 'Fan devices signed up'], ['#8B5CF6', c.radio, '🎙️ Radio & commentary'], ['#16A34A', c.match, '⚽ Kick-off & results'], ['#F59E0B', c.goals, '🥅 Goals']]
+      $('stats').innerHTML = [['#E31E24', c.total, 'Fan devices signed up'], ['#8B5CF6', c.radio, 'Radio & commentary'], ['#16A34A', c.match, 'Kick-off & results'], ['#F59E0B', c.goals, 'Goals']]
         .map(([col, n, l]) => `<div class="fa-stat" style="--c:${col}"><b>${Number(n || 0).toLocaleString('en-NG')}</b><span>${l}</span></div>`).join('');
       $('warn').hidden = data.pushReady;
-      $('warn').innerHTML = '⚠️ <b>Alerts cannot be sent yet:</b> the push keys (VAPID) still need to be added on the server. Fans can already see the sign-up box once they are added.';
+      $('warn').innerHTML = '<b>Alerts cannot be sent yet:</b> the push keys (VAPID) still need to be added on the server. Fans can already see the sign-up box once they are added.';
       const sel = $('send').elements.category;
       if (!sel.options.length) for (const [k, l] of Object.entries(data.categories)) sel.add(new Option(l, k));
       drawCount();
       $('auto').innerHTML = Object.entries(data.kinds).map(([k, v]) => `<label class="fa-sw"><span><b>${esc(v.label)}</b><small>${esc(DESC[k] || '')}</small></span><input type="checkbox" role="switch" name="${esc(k)}" ${data.settings[k] ? 'checked' : ''} aria-label="${esc(v.label)}"></label>`).join('');
       $('log').innerHTML = data.jobs.length ? `<div class="scroll"><table><thead><tr><th>When</th><th>Alert</th><th>Sent by</th><th>Delivered</th><th><span class="sr-only">Status</span></th></tr></thead><tbody>${data.jobs.map(j => `<tr><td class="nw">${esc(wat(j.created_at))}</td><td><b>${esc(j.title)}</b>${j.body ? `<br><span class="muted">${esc(j.body)}</span>` : ''}</td><td>${esc(j.created_by || '')}</td><td class="nw">${j.sent}${j.failed ? ` <span class="muted">(${j.failed} failed)</span>` : ''}</td><td>${j.done_at ? '<span class="pill done">Done</span>' : '<span class="pill go">Sending…</span>'}</td></tr>`).join('')}</tbody></table></div>`
-        : '<div class="empty-state"><b>🔔</b>No alerts sent yet.</div>';
+        : '<div class="empty-state">No alerts sent yet.</div>';
       if (data.jobs.some(j => !j.done_at)) setTimeout(load, 4000);
     } catch (e) { msg(e.message, false); }
   }

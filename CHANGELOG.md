@@ -8,6 +8,22 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: No emojis on the website, and matches read "VS"
+
+- **No emojis anywhere** (owner's rule): every emoji was taken off the public pages, the admin, the Media Centre, the
+  Statistics Center, the scanners and the alerts/notifications the website sends. Where an emoji was the only
+  sign of something it is now a word or a plain mark (goal ●, cards ▮ in yellow/red, scan result ✓ / ✕ / !,
+  admin "Alerts" and "Dark"/"Light" buttons).
+- Emojis typed into stories, headlines, summaries or captions are removed automatically when saved and when
+  the site is built. A build check (tests/no-emoji.test.mjs) stops new emojis being added to the code.
+- **"VS" between team names**: "Lobi Stars FC v ABS FC" / "vs" now reads "Lobi Stars FC VS ABS FC" everywhere
+  (match pages, tickets, programme, calendar entries, share text, alerts, admin lists, old news stories, page titles).
+  Text staff type with "v" or "vs" is changed to "VS" by itself.
+- The commentary page on aesonsports.com (Listen) has the same changes: no pin/headphones/football emojis, "VS".
+- Staff: nothing to do. Please don't add emojis to posts; write the words instead.
+
+---
+
 ## 2026-12-07: 10-part quality round (speed, accessibility, buttons, trust, SEO)
 
 - **Hero buttons follow the fixtures** (Nigerian time): before a home match with tickets on sale, *Buy Tickets*

@@ -40,7 +40,7 @@ async function matchPage({ request, env, params }) {
   const date = new Date(event.event_date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Lagos' });
   const canonical = `${url.origin}/matches/${matchSlug(event)}/`;
   // The title approved in the SEO Scanner wins; otherwise defaults that fit Google's limits.
-  const { title, description } = pageMeta(`/matches/${matchSlug(event)}/`, { title: titleDefault, description: `${event.competition}: ${event.home_team} vs ${event.away_team}, ${date} at ${event.venue}. Line-ups, live updates, report and stats.` });
+  const { title, description } = pageMeta(`/matches/${matchSlug(event)}/`, { title: titleDefault, description: `${event.competition}: ${event.home_team} VS ${event.away_team}, ${date} at ${event.venue}. Line-ups, live updates, report and stats.` });
   const set = v => ({ element(el) { el.setAttribute('content', v); } });
 
   // Embed the match (same shape as /api/matches/<slug>) so the page renders at once, and
@@ -68,7 +68,7 @@ async function matchPage({ request, env, params }) {
   const eventStatus = /postpon/i.test(status) ? 'EventPostponed' : /cancel|abandon/i.test(status) ? 'EventCancelled' : 'EventScheduled';
   const team = name => ({ '@type': 'SportsTeam', name });
   const ld = [{
-    '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${event.home_team} vs ${event.away_team}`,
+    '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${event.home_team} VS ${event.away_team}`,
     description, sport: 'Soccer', url: canonical, image: imageUrl,
     startDate: new Date(event.event_date).toISOString(), eventStatus: `https://schema.org/${eventStatus}`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -77,15 +77,15 @@ async function matchPage({ request, env, params }) {
     organizer: { '@type': 'SportsOrganization', name: event.competition || 'Nigerian football', url: url.origin },
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [['Home', `${url.origin}/`], ['Fixtures & Results', `${url.origin}/fixtures/`], [`${event.home_team} vs ${event.away_team}`, canonical]]
+    itemListElement: [['Home', `${url.origin}/`], ['Fixtures & Results', `${url.origin}/fixtures/`], [`${event.home_team} VS ${event.away_team}`, canonical]]
       .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
   }];
   const ldHtml = ld.map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('');
-  const imgAlt = `${event.home_team} vs ${event.away_team} | Lobi Stars FC`;
+  const imgAlt = `${event.home_team} VS ${event.away_team} | Lobi Stars FC`;
   // Match facts below the match (server HTML; see matchFacts.js).
   let facts = '';
   try { facts = await matchFactsHtml(env, event, { ticket: ticketInfo, slug: matchSlug(event) }); } catch (err) { console.error('[match facts]', err); }
-  const line = `${event.home_team} vs ${event.away_team}, ${date}, ${event.venue}`;
+  const line = `${event.home_team} VS ${event.away_team}, ${date}, ${event.venue}`;
 
   const rewritten = new HTMLRewriter()
     .on('title', { element(el) { el.setInnerContent(title); } })
@@ -103,7 +103,7 @@ async function matchPage({ request, env, params }) {
     .on('head', { element(el) { el.append(ldHtml + embed, { html: true }); } })
     // The page's main heading in the HTML itself (search engines read it without running scripts). The page script
     // redraws this area with the same heading, so there is always exactly one <h1>.
-    .on('#mcStatus', { element(el) { el.before(`<h1 class="sr-only">${escHtml(`${event.home_team} vs ${event.away_team}`)}</h1>`, { html: true }); el.setInnerContent(line); } })
+    .on('#mcStatus', { element(el) { el.before(`<h1 class="sr-only">${escHtml(`${event.home_team} VS ${event.away_team}`)}</h1>`, { html: true }); el.setInnerContent(line); } })
     .on('[data-match-share]', { element(el) { el.removeAttribute('hidden'); } })
     .on('#mc', { element(el) { if (facts) el.after(facts, { html: true }); } })
     .transform(new Response(shell.body, { status: 200, headers }));

@@ -104,7 +104,7 @@ export async function onRequestPut({ request, env, params, waitUntil }) {
   // Score verification: Live Match Control is one source for this match.
   waitUntil(fromLiveMatchControl(env, params.id, { status: v.status, home: v.home_score, away: v.away_score, admin }));
   // The Activity Log: status and score changes.
-  const label = `${m.event.home_team} v ${m.event.away_team}`;
+  const label = `${m.event.home_team} VS ${m.event.away_team}`;
   if (v.status !== (old.status || 'scheduled') || v.home_score !== (old.home_score ?? null) || v.away_score !== (old.away_score ?? null)) {
     await logAdminAction(env.DB, admin, 'match_update', `${label}: ${old.status || 'scheduled'} ${old.home_score ?? '-'}-${old.away_score ?? '-'} -> ${v.status} ${v.home_score ?? '-'}-${v.away_score ?? '-'}`);
   }
@@ -154,7 +154,7 @@ export async function onRequestPost({ request, env, params, waitUntil }) {
        ON CONFLICT(event_id) DO UPDATE SET status = 'live', kickoff_at = excluded.kickoff_at, ended_at = NULL, second_half_at = NULL,
          auto_closed = 0, updated_at = excluded.updated_at`
     ).bind(params.id, now).run();
-    await logAdminAction(env.DB, admin, 'match_kickoff', `${m.event.home_team} v ${m.event.away_team}`);
+    await logAdminAction(env.DB, admin, 'match_kickoff', `${m.event.home_team} VS ${m.event.away_team}`);
     waitUntil(fromLiveMatchControl(env, params.id, { status: 'live', home: 0, away: 0, admin }));
     // "Kick-off! Vote for Man of the Match" reminder for fans who opted in.
     waitUntil(notifyFans(env, m.event, 'kickoff'));

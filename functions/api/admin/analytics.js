@@ -91,7 +91,7 @@ export async function onRequestGet({ request, env }) {
       [`/matches/${slug}/live`, `/matches/${slug}/live/`]);
     const ev = await all(`SELECT name, COUNT(*) AS n FROM track_events WHERE label = ? AND name IN ('watch_play', 'commentary_click') GROUP BY name`, [slug]);
     matchday.push({
-      id: g.id, slug, match: `${g.home_team} vs ${g.away_team}`, date: g.event_date,
+      id: g.id, slug, match: `${g.home_team} VS ${g.away_team}`, date: g.event_date,
       votes: hasVotes ? (await one(`SELECT COUNT(*) AS n FROM motm_votes WHERE event_id = ?`, [g.id])).n || 0 : 0,
       predictions: hasPredictions ? (await one(`SELECT COUNT(*) AS n FROM predictions WHERE event_id = ?`, [g.id])).n || 0 : 0,
       liveViewers: live.viewers || 0, liveViews: live.views || 0,

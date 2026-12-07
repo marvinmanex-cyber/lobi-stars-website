@@ -190,7 +190,7 @@ export async function saveRatings(db, user, matchId, rows, { request = null } = 
     stmts.push(db.prepare(`UPDATE sx_lineups SET coach_rating = ?, rating_note = ? WHERE id = ? AND match_id = ?`).bind(rating, oneLine(r.note, 300) || null, String(r.id || ''), m.id));
   }
   if (stmts.length) await db.batch(stmts);
-  await sxLog(db, statsActor(user), 'ratings', { itemType: 'match', itemId: m.id, itemTitle: `${m.home_team} v ${m.away_team}`, details: `${stmts.length} players rated`, request });
+  await sxLog(db, statsActor(user), 'ratings', { itemType: 'match', itemId: m.id, itemTitle: `${m.home_team} VS ${m.away_team}`, details: `${stmts.length} players rated`, request });
   return { ok: true };
 }
 
@@ -272,5 +272,5 @@ export async function themeReport(db, themeId) {
       if (r.set_piece_outcome === 'shot' || r.set_piece_outcome === 'goal') row.setPieceSuccess++;
     }
   }
-  return { months: Object.values(months), items: results.map(r => ({ id: r.tag_id, date: r.match_date, match: `${r.home_team} v ${r.away_team}`, matchId: r.match_id, eventId: r.event_id, event: r.event_type ? `${r.event_type.replace(/_/g, ' ')} ${r.minute}'${r.player_name ? ` · ${r.player_name}` : ''}` : 'whole match', note: r.note || '' })) };
+  return { months: Object.values(months), items: results.map(r => ({ id: r.tag_id, date: r.match_date, match: `${r.home_team} VS ${r.away_team}`, matchId: r.match_id, eventId: r.event_id, event: r.event_type ? `${r.event_type.replace(/_/g, ' ')} ${r.minute}'${r.player_name ? ` · ${r.player_name}` : ''}` : 'whole match', note: r.note || '' })) };
 }

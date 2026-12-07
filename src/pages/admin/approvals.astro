@@ -83,7 +83,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       $('pending').innerHTML = data.pending.length ? data.pending.map(a => `<div class="req" data-id="${esc(a.id)}"><h3>${esc(KIND[a.kind] || a.kind)}: ${esc(a.summary)}</h3>` +
         `<p>Asked by <strong>${esc(a.requested_by_name)}</strong> on ${esc(when(a.requested_at))}</p>` +
         `<div class="row"><button type="button" class="yes" data-act="yes">Approve</button><button type="button" class="no" data-act="no">Reject…</button></div></div>`).join('')
-        : '<p class="muted">Nothing waiting. 🎉</p>';
+        : '<p class="muted">Nothing waiting.</p>';
       $('hookNote').textContent = data.deployHook ? '(the site updates within about 2 minutes)' : '(the next time anyone saves in the Content CMS)';
       $('statements').innerHTML = data.statements.length ? data.statements.map(s => `<div class="req" data-slug="${esc(s.slug)}" data-hash="${esc(s.hash)}" data-title="${esc(s.title)}"><h3>${esc(s.title)}</h3>` +
         `<p>${esc(s.summary)}${s.author ? ` · by ${esc(s.author)}` : ''}${s.official ? '' : ' · (every article needs approval)'}</p><div class="row"><button type="button" class="yes" data-act="statement">Approve for publishing</button></div></div>`).join('')

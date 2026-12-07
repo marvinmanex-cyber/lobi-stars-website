@@ -61,7 +61,7 @@ async function nextMatch(env) {
   try {
     const e = await env.DB.prepare(`SELECT home_team, away_team, competition, event_date, venue FROM events WHERE active = 1 AND event_date > ? ORDER BY event_date LIMIT 1`).bind(new Date().toISOString()).first();
     if (!e) return null;
-    return { match: `${e.home_team} vs ${e.away_team}`, competition: e.competition || '', kickoffLagos: new Date(Date.parse(e.event_date) + 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' (Nigeria time, WAT)', venue: e.venue || '' };
+    return { match: `${e.home_team} VS ${e.away_team}`, competition: e.competition || '', kickoffLagos: new Date(Date.parse(e.event_date) + 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' (Nigeria time, WAT)', venue: e.venue || '' };
   } catch { return null; }
 }
 

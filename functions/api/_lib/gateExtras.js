@@ -51,7 +51,7 @@ export async function offlinePack(env) {
   const season = (await db.prepare(`SELECT p.id, p.tier, p.holder_name, (SELECT 1 FROM season_pass_scans s WHERE s.pass_id = p.id AND s.event_id = ?) AS used
     FROM season_passes p JOIN season_orders o ON o.id = p.order_id WHERE p.status = 'valid' AND o.payment_status = 'paid'`).bind(match.id).all().catch(() => ({ results: [] }))).results;
   return {
-    match: { id: match.id, name: `${match.home_team} vs ${match.away_team}`, date: match.event_date }, at: nowIso(), stands, gates, passes,
+    match: { id: match.id, name: `${match.home_team} VS ${match.away_team}`, date: match.event_date }, at: nowIso(), stands, gates, passes,
     // Banned ticket numbers (DO NOT ADMIT offline too) and the stand sizes.
     banned: await bannedTicketsFor(db, match.id).catch(() => []), capacity: await capacitySettings(db),
     // [ticket number, stand, child (1/0), first name, already in (1/0)]

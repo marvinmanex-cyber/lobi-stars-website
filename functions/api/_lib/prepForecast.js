@@ -42,7 +42,7 @@ export async function prepForecast(db, scope = null, now = Date.now()) {
   const items = forecastFrom(days);
 
   // The next (or current) home match and what's already ordered for it.
-  const next = await db.prepare(`SELECT id, home_team || ' v ' || away_team AS title, event_date FROM events WHERE active = 1 AND home_team LIKE '%Lobi Stars%' AND event_date >= ? ORDER BY event_date LIMIT 1`).bind(new Date(now - 4 * 3600e3).toISOString()).first().catch(() => null);
+  const next = await db.prepare(`SELECT id, home_team || ' VS ' || away_team AS title, event_date FROM events WHERE active = 1 AND home_team LIKE '%Lobi Stars%' AND event_date >= ? ORDER BY event_date LIMIT 1`).bind(new Date(now - 4 * 3600e3).toISOString()).first().catch(() => null);
   let preordered = new Map(), slots = [];
   if (next) {
     const { results } = await db.prepare(`SELECT items_json, venue_id, order_status FROM food_orders WHERE event_id = ? AND payment_status = 'paid'`).bind(next.id).all();

@@ -108,18 +108,18 @@ export function fixProgress(issue, fix, pageScannedAt = null, now = Date.now()) 
     const what = fix.status === 'draft' ? `A suggestion was given on ${fmt(at)} (nothing is changed on the site). Do what it says, then press Check again.`
       : SPEED_TYPES.includes(issue.type) ? `A VS Code instruction was given on ${fmt(at)}. Once the change is live, the speed is measured again in the weekly speed test, or press Check again.`
       : `A VS Code instruction was given on ${fmt(at)}. It clears when the code change is live and the page is checked again (press Check again after the deploy).`;
-    if (inLock) return { state: fix.status, lock: true, until, text: `${what} ${opens}`, button: `${fix.status === 'draft' ? '📝 Suggestion given' : '🧑‍💻 Instruction given'}: opens again ${fmt(until)}` };
+    if (inLock) return { state: fix.status, lock: true, until, text: `${what} ${opens}`, button: `${fix.status === 'draft' ? 'Suggestion given' : 'Instruction given'}: opens again ${fmt(until)}` };
     return { state: fix.status, lock: false, text: `${what} The issue is still there after 24 hours, so AI Fix is open again.` };
   }
   if (fix.status !== 'applied') return null;
   if (GOOGLE_TYPES.includes(issue.type)) {
     const days = Math.floor((now - t) / 864e5), left = GOOGLE_WAIT_DAYS - days;
-    if (left > 0) return { state: 'waiting_google', lock: true, until: new Date(t + GOOGLE_WAIT_DAYS * 864e5).toISOString(), button: '⏳ Fix applied: waiting for Google', text: `Fix applied on ${fmt(at)}. This is measured from Google's figures over several weeks, so it can't clear on the next scan: Google usually reacts within 2 to 4 weeks. No need to fix it again; it is checked automatically (${left} day${left === 1 ? '' : 's'} left).` };
+    if (left > 0) return { state: 'waiting_google', lock: true, until: new Date(t + GOOGLE_WAIT_DAYS * 864e5).toISOString(), button: 'Fix applied: waiting for Google', text: `Fix applied on ${fmt(at)}. This is measured from Google's figures over several weeks, so it can't clear on the next scan: Google usually reacts within 2 to 4 weeks. No need to fix it again; it is checked automatically (${left} day${left === 1 ? '' : 's'} left).` };
     return { state: 'still_open', lock: false, text: `Fix applied on ${fmt(at)}, but after ${GOOGLE_WAIT_DAYS} days Google's figures haven't improved enough. Try a different fix or "Fix it myself".` };
   }
   if (checked) return { state: 'still_open', lock: false, text: `Fix applied on ${fmt(at)}, but the page still shows the problem (checked ${fmt(pageScannedAt)}). AI Fix is open again: undo the fix in the Fixes history and try again, or use "Fix it myself".` };
-  if (now - t < CHECK_WINDOW_MIN * 60e3) return { state: 'checking', lock: true, until, button: '⏳ Fix applied: checking…', text: `Fix applied at ${fmt(at)}. The website is rebuilding; the page is checked again about 4 minutes after. This card updates by itself.` };
-  if (inLock) return { state: 'applied', lock: true, until, button: `✅ Fix applied: opens again ${fmt(until)}`, text: `Fix applied at ${fmt(at)}. Waiting for the page to be checked again (press Check again to check now). ${opens}` };
+  if (now - t < CHECK_WINDOW_MIN * 60e3) return { state: 'checking', lock: true, until, button: 'Fix applied: checking…', text: `Fix applied at ${fmt(at)}. The website is rebuilding; the page is checked again about 4 minutes after. This card updates by itself.` };
+  if (inLock) return { state: 'applied', lock: true, until, button: `Fix applied: opens again ${fmt(until)}`, text: `Fix applied at ${fmt(at)}. Waiting for the page to be checked again (press Check again to check now). ${opens}` };
   return { state: 'still_open', lock: false, text: `Fix applied on ${fmt(at)} and the issue is still listed after 24 hours, so AI Fix is open again. Press Check again first if the page has changed since.` };
 }
 

@@ -11,7 +11,7 @@ export const goLink = (base, taskId) => `${base}/admin/match-checklist/go/?task=
 export const checklistLink = (base, checklistId, taskId) => `${base}/admin/match-checklist/?id=${encodeURIComponent(checklistId)}${taskId ? `#task-${taskId}` : ''}`;
 const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'match';
 export const pdfFilename = c => `checklist-${slug(c.match.home)}-vs-${slug(c.match.away)}-${lagosDay(Date.parse(c.match.kickoff || c.kickoffAt))}.pdf`;
-export const headline = c => `${c.match.home} vs ${c.match.away}`;
+export const headline = c => `${c.match.home} VS ${c.match.away}`;
 export const detailsLine = c => [c.match.competition, c.match.matchday ? `Matchday ${c.match.matchday}` : '', c.match.venue, `${fmtLagos(c.match.kickoff || c.kickoffAt)} (Lagos time)`].filter(Boolean).join(' · ');
 /** A short address for the print view: no scheme, no tracking, at most 70 characters. */
 export function shortUrl(u) {

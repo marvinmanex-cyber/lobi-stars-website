@@ -52,7 +52,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     $('msg').textContent = c.new + ' new, ' + c.changed + ' changed, ' + c.unchanged + ' unchanged, ' + c.error + ' with errors.' + (d.applied !== undefined ? ' Applied ' + d.applied + '.' : '');
     $('preview').replaceChildren(LA.table(['Line', 'Result', 'No.', 'MD', 'Date', 'Time', 'Match', 'Details'], d.rows.map(function (r) {
       return el('tr', { class: 'im-' + r.status }, el('td', { text: String(r.line) }), el('td', {}, el('b', { text: r.status })), el('td', { text: r.matchNo || '' }), el('td', { text: r.matchday || '' }),
-        el('td', { text: r.date || '' }), el('td', { text: r.time || '' }), el('td', { text: r.home ? r.home + ' vs ' + r.away : (r.raw || '') }),
+        el('td', { text: r.date || '' }), el('td', { text: r.time || '' }), el('td', { text: r.home ? r.home + ' VS ' + r.away : (r.raw || '') }),
         el('td', {}, r.error ? el('span', { text: r.error }) : null, r.diff ? el('ul', { style: 'margin:0;padding-left:16px' }, r.diff.map(function (x) { return el('li', { text: x.field + ': ' + x.from + ' → ' + x.to }); })) : null));
     })));
     $('apply').hidden = d.applied !== undefined || !(c.new || c.changed);

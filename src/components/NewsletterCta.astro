@@ -7,7 +7,6 @@ const { variant = 'band' } = Astro.props;
 ---
 <section class:list={['nlc', `nlc-${variant}`]} aria-labelledby={`nlc-${variant}`}>
   <div class="nlc-inner">
-    <div class="nlc-icon" aria-hidden="true">✉️</div>
     <div class="nlc-text">
       <p class="nlc-kicker">Free email newsletter</p>
       <h2 id={`nlc-${variant}`}>{variant === 'card' ? 'Get stories like this every week' : 'The Lobi Stars Weekly Newsletter'}</h2>

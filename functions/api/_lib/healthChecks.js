@@ -10,15 +10,15 @@ import { isFake } from './paystackClient.js';
 //     fix: [steps], who, fixId (a safe one-click fix, healthFixes.js), details, checkedAt }
 
 export const CATEGORIES = [
-  { key: 'pages', label: 'Pages and content', icon: '📄' },
-  { key: 'fans', label: 'Fan journeys', icon: '🙋' },
-  { key: 'payments', label: 'Payments', icon: '💳' },
-  { key: 'email', label: 'Email', icon: '✉️' },
-  { key: 'matchday', label: 'Matchday and broadcast', icon: '🏟️' },
-  { key: 'tasks', label: 'Background tasks and data', icon: '⚙️' },
-  { key: 'security', label: 'Security', icon: '🔐' },
-  { key: 'outside', label: 'Outside services', icon: '🔗' },
-  { key: 'speed', label: 'Speed (mobile)', icon: '⚡' },
+  { key: 'pages', label: 'Pages and content', icon: '' },
+  { key: 'fans', label: 'Fan journeys', icon: '' },
+  { key: 'payments', label: 'Payments', icon: '' },
+  { key: 'email', label: 'Email', icon: '' },
+  { key: 'matchday', label: 'Matchday and broadcast', icon: '' },
+  { key: 'tasks', label: 'Background tasks and data', icon: '' },
+  { key: 'security', label: 'Security', icon: '' },
+  { key: 'outside', label: 'Outside services', icon: '' },
+  { key: 'speed', label: 'Speed (mobile)', icon: '' },
 ];
 
 const DEV = 'Developer';
@@ -460,7 +460,7 @@ export async function stepContent(ctx) {
     const stale = events.filter(e => Date.parse(e.event_date) < now - 6 * 3600e3 && !['full-time', 'postponed', 'cancelled', 'abandoned'].includes(e.status || ''));
     const upcoming = events.filter(e => Date.parse(e.event_date) > now);
     const problems = [];
-    if (stale.length) problems.push(`${plural(stale.length, 'past match', 'past matches')} still shown as upcoming: ${list(stale.map(e => `${e.home_team} v ${e.away_team} (${lagosDay(Date.parse(e.event_date))})`), 4)}`);
+    if (stale.length) problems.push(`${plural(stale.length, 'past match', 'past matches')} still shown as upcoming: ${list(stale.map(e => `${e.home_team} VS ${e.away_team} (${lagosDay(Date.parse(e.event_date))})`), 4)}`);
     if (!upcoming.length) problems.push('no upcoming fixtures are listed (fine in the off-season)');
     out.push(result('fixtures_upcoming', problems.length ? 'WARNING' : 'PASS', { problem: problems.length ? `${problems.join('; ')}.` : `${plural(upcoming.length, 'upcoming fixture')} listed; none out of date.`, details: { stale: stale.map(e => e.id), upcoming: upcoming.length } }));
   }
@@ -468,7 +468,7 @@ export async function stepContent(ctx) {
     WHERE f.is_published = 1 AND f.status = 'scheduled' AND f.kickoff_at IS NOT NULL AND f.kickoff_at < ? ORDER BY f.kickoff_at DESC LIMIT 30`, ago(72));
   if (unplayed === null) out.push(result('league_results', 'SKIPPED', { problem: 'The league section is not set up.' }));
   else out.push(result('league_results', unplayed.length ? 'WARNING' : 'PASS', {
-    problem: unplayed.length ? `${plural(unplayed.length, 'match', 'matches')} played over 3 days ago with no result: ${list(unplayed.map(f => `${f.home} v ${f.away} (${String(f.kickoff_at).slice(0, 10)})`), 4)}. The league table is out of date.` : 'Every played league match has a result.',
+    problem: unplayed.length ? `${plural(unplayed.length, 'match', 'matches')} played over 3 days ago with no result: ${list(unplayed.map(f => `${f.home} VS ${f.away} (${String(f.kickoff_at).slice(0, 10)})`), 4)}. The league table is out of date.` : 'Every played league match has a result.',
     details: { fixtures: unplayed.map(f => f.id) },
   }));
   // Shop and partners: from the list built with the site.
@@ -666,13 +666,13 @@ export async function stepMatchday(ctx) {
     let squad = []; try { squad = JSON.parse(nh.squad_json || '[]'); } catch {}
     if (!squad.length) miss.push('no matchday squad for Man of the Match voting');
     if (nh.public_sale_at && Date.parse(nh.public_sale_at) > now) miss.push('ticket sales are not open yet');
-    out.push(result('next_home_match', miss.length ? 'WARNING' : 'PASS', { problem: miss.length ? `${nh.home_team} v ${nh.away_team} (${new Date(Date.parse(nh.event_date) + 3600e3).toISOString().slice(0, 16).replace('T', ' ')}): ${miss.join('; ')}.` : `${nh.home_team} v ${nh.away_team} is ready (commentary, squad, tickets).`, details: { eventId: nh.id } }));
+    out.push(result('next_home_match', miss.length ? 'WARNING' : 'PASS', { problem: miss.length ? `${nh.home_team} VS ${nh.away_team} (${new Date(Date.parse(nh.event_date) + 3600e3).toISOString().slice(0, 16).replace('T', ' ')}): ${miss.join('; ')}.` : `${nh.home_team} v ${nh.away_team} is ready (commentary, squad, tickets).`, details: { eventId: nh.id } }));
   }
   const lastHome = await safeFirst(db, `SELECT e.id, e.home_team, e.away_team, m.home_score, m.away_score, m.ended_at, r.event_id AS done FROM events e JOIN match_centre m ON m.event_id = e.id LEFT JOIN prediction_results r ON r.event_id = e.id WHERE e.is_home = 1 AND m.status = 'full-time' ORDER BY e.event_date DESC LIMIT 1`);
   const anyPredictions = lastHome ? await safeFirst(db, `SELECT COUNT(*) AS n FROM predictions WHERE event_id = ?`, lastHome.id) : null;
   if (!lastHome) out.push(result('predict_result', 'PASS', { problem: 'No finished home match yet.' }));
-  else if (lastHome.done || !anyPredictions?.n) out.push(result('predict_result', 'PASS', { problem: lastHome.done ? `Result calculated for ${lastHome.home_team} v ${lastHome.away_team}.` : 'No predictions were made for the last home match.' }));
-  else out.push(result('predict_result', 'WARNING', { problem: `${lastHome.home_team} v ${lastHome.away_team} finished but the Predict & Win result has not been calculated.`, fixId: 'settle_predictions', details: { eventId: lastHome.id } }));
+  else if (lastHome.done || !anyPredictions?.n) out.push(result('predict_result', 'PASS', { problem: lastHome.done ? `Result calculated for ${lastHome.home_team} VS ${lastHome.away_team}.` : 'No predictions were made for the last home match.' }));
+  else out.push(result('predict_result', 'WARNING', { problem: `${lastHome.home_team} VS ${lastHome.away_team} finished but the Predict & Win result has not been calculated.`, fixId: 'settle_predictions', details: { eventId: lastHome.id } }));
   const unpaid = await safeAll(db, `SELECT event_id, calculated_at FROM prediction_results WHERE winner_member_id IS NOT NULL AND prize_paid = 0 AND calculated_at < ?`, ago(24 * 7));
   out.push(result('predict_prizes', unpaid?.length ? 'WARNING' : 'PASS', { problem: unpaid?.length ? `${plural(unpaid.length, 'prize')} not marked paid after 7 days.` : 'No prize waiting more than 7 days.', details: { events: (unpaid || []).map(u => u.event_id) } }));
   const today = (next || []).find(e => lagosDay(Date.parse(e.event_date)) === lagosDay(now));

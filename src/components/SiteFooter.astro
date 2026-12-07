@@ -54,9 +54,9 @@ const year = new Date().getFullYear();
         </a>
         <p>{FOOTER_TAGLINE}</p>
         <address class="sf-contact">
-          {contact.address && <span><span aria-hidden="true">📍</span> {contact.address}</span>}
-          {contact.email && <span><span aria-hidden="true">✉️</span> <a href={`mailto:${contact.email}`}>{contact.email}</a></span>}
-          {contact.phone && <span><span aria-hidden="true">📞</span> <a href={telHref}>{contact.phone}</a>{contact.whatsapp && <> · <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}</span>}
+          {contact.address && <span>{contact.address}</span>}
+          {contact.email && <span><a href={`mailto:${contact.email}`}>{contact.email}</a></span>}
+          {contact.phone && <span><a href={telHref}>{contact.phone}</a>{contact.whatsapp && <> · <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}</span>}
         </address>
         {SOCIAL_SHOWN.length > 0 && <p class="sf-follow" id="sf-follow">Follow us on social media</p>}
         {SOCIAL_SHOWN.length > 0 && (
@@ -75,7 +75,7 @@ const year = new Date().getFullYear();
       </div>
 
       <!-- The newsletter sign-up form is on the homepage ("Stay connected") and /newsletter; here a short link (7 Dec 2026). -->
-      <p class="sf-news-link"><span aria-hidden="true">✉️</span> Free weekly email newsletter: <a href="/newsletter/">sign up</a></p>
+      <p class="sf-news-link">Free weekly email newsletter: <a href="/newsletter/">sign up</a></p>
     </div>
 
     <div class="sf-cols">

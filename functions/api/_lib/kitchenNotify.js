@@ -1,7 +1,7 @@
 // Kitchen order alerts. When an order becomes PAID the kitchen is told by:
 //   1. push notifications to the Kitchen Screen devices (/admin/kitchen/),
 //      with the ticket inside the (encrypted) push, and
-//   2. the Telegram kitchen group, with an "✅ Accept" button.
+//   2. the Telegram kitchen group, with an "Accept" button.
 // Both are free. The kitchen must accept the order (Kitchen Screen, live
 // order board or the Telegram button); until then it is alerted again every
 // few minutes (Admin › Commerce › Kitchen Alerts), up to a maximum.
@@ -85,30 +85,30 @@ export function buildKitchenTicket(order, attempt = 'initial') {
   const items = itemsOf(order);
   const where = whereText(order);
   const mins = order.paid_iso ? Math.max(0, Math.round((Date.now() - Date.parse(order.paid_iso)) / 60000)) : 0;
-  const title = attempt === 'repeat' ? `⚠️ STILL WAITING: ${order.ref} (paid ${mins} min ago)`
-    : attempt === 'cancel' ? `❌ ORDER ${order.ref} CANCELLED, do not cook`
-    : attempt === 'test' ? '🔔 Test kitchen alert'
-    : attempt === 'whatsapp' ? `💬 NEW WHATSAPP ORDER ${order.ref}: confirm it`
-    : attempt === 'cook' ? `🍳 START COOKING ${order.ref}`
-    : attempt === 'ready' ? `🛎️ READY ${order.ref}: take it out`
-    : attempt === 'out' ? `🛵 ON THE WAY ${order.ref}`
-    : attempt === 'delivered' ? `✅ DELIVERED ${order.ref}`
-    : attempt === 'rejected' ? `⛔ REJECTED ${order.ref}`
-    : attempt === 'failed' ? `⚠️ DELIVERY FAILED ${order.ref}: decide what next`
-    : attempt === 'flag' ? `⚠️ MISSING INGREDIENT ${order.ref}`
-    : attempt === 'esc_new' ? `⚠️ NOT CONFIRMED YET: ${order.ref}`
-    : attempt === 'esc_preparing' ? `⚠️ STILL COOKING: ${order.ref}`
-    : attempt === 'esc_ready' ? `⚠️ NOBODY HAS TAKEN ${order.ref}`
-    : attempt === 'esc_out' ? `⚠️ STILL NOT DELIVERED: ${order.ref}`
-    : attempt === 'release' ? `🍳 START COOKING ${order.ref}: due soon`
-    : `🍽️ NEW PAID ORDER ${order.ref}`;
+  const title = attempt === 'repeat' ? `STILL WAITING: ${order.ref} (paid ${mins} min ago)`
+    : attempt === 'cancel' ? `ORDER ${order.ref} CANCELLED, do not cook`
+    : attempt === 'test' ? 'Test kitchen alert'
+    : attempt === 'whatsapp' ? `NEW WHATSAPP ORDER ${order.ref}: confirm it`
+    : attempt === 'cook' ? `START COOKING ${order.ref}`
+    : attempt === 'ready' ? `READY ${order.ref}: take it out`
+    : attempt === 'out' ? `ON THE WAY ${order.ref}`
+    : attempt === 'delivered' ? `DELIVERED ${order.ref}`
+    : attempt === 'rejected' ? `REJECTED ${order.ref}`
+    : attempt === 'failed' ? `DELIVERY FAILED ${order.ref}: decide what next`
+    : attempt === 'flag' ? `MISSING INGREDIENT ${order.ref}`
+    : attempt === 'esc_new' ? `NOT CONFIRMED YET: ${order.ref}`
+    : attempt === 'esc_preparing' ? `STILL COOKING: ${order.ref}`
+    : attempt === 'esc_ready' ? `NOBODY HAS TAKEN ${order.ref}`
+    : attempt === 'esc_out' ? `STILL NOT DELIVERED: ${order.ref}`
+    : attempt === 'release' ? `START COOKING ${order.ref}: due soon`
+    : `NEW PAID ORDER ${order.ref}`;
   const body = attempt === 'test' ? 'Kitchen alerts are working on this device.' : `${items.map(i => `${i.qty}× ${i.name}`).join(', ')} | ${where}${attempt === 'whatsapp' ? ' | Not paid yet: do not cook' : ''}`;
   const longText = [
     ...items.map(i => `${i.qty}× ${i.name}`),
-    order.notes ? `📝 Note: ${order.notes}` : '',
-    `👤 ${firstName(order)}`, `📍 ${where}`,
-    order.paid_iso ? `🕒 Paid ${lagosTime(order.paid_iso)}` : '',
-    attempt === 'whatsapp' ? '⏳ Not paid yet: do not cook' : '',
+    order.notes ? `Note: ${order.notes}` : '',
+    `${firstName(order)}`, `${where}`,
+    order.paid_iso ? `Paid ${lagosTime(order.paid_iso)}` : '',
+    attempt === 'whatsapp' ? 'Not paid yet: do not cook' : '',
   ].filter(Boolean).join('\n');
   return { title, body, longText };
 }
@@ -130,7 +130,7 @@ async function telegram(env, method, body) {
 }
 export async function sendTelegram(env, html, ref, withAcceptButton) {
   const body = { chat_id: env.TELEGRAM_KITCHEN_CHAT_ID, text: html, parse_mode: 'HTML', disable_web_page_preview: true };
-  if (withAcceptButton && ref) body.reply_markup = { inline_keyboard: [[{ text: '✅ Accept', callback_data: `ack:${ref}` }]] };
+  if (withAcceptButton && ref) body.reply_markup = { inline_keyboard: [[{ text: 'Accept', callback_data: `ack:${ref}` }]] };
   const res = await telegram(env, 'sendMessage', body);
   return res?.message_id ? String(res.message_id) : null;
 }
@@ -224,7 +224,7 @@ export async function notifyKitchen(env, orderId, attempt = 'initial') {
       burst = (await db.prepare(`SELECT COUNT(*) AS n FROM food_orders WHERE order_status IN ('PAID', 'AWAITING_WHATSAPP') AND COALESCE(paid_iso, created_iso) >= ?`).bind(new Date(Date.now() - 60e3).toISOString()).first())?.n || 0;
     }
     const grouped = burst >= 3;
-    const payload = { kind: 'kitchen', attempt, title: grouped ? `🔔 ${burst} new orders` : t.title, body: grouped ? 'Tap to see them' : attempt === 'repeat' || attempt === 'initial' ? `${t.body}${order.notes ? ` | 📝 ${order.notes}` : ''}` : t.body, ref: grouped ? 'burst' : order.ref, url: `/admin/kitchen/?order=${encodeURIComponent(order.ref)}`, mkUrl: grouped ? '/matchday-kitchen/?open=live' : `/matchday-kitchen/?open=${encodeURIComponent(`orders/${order.ref}`)}` };
+    const payload = { kind: 'kitchen', attempt, title: grouped ? `${burst} new orders` : t.title, body: grouped ? 'Tap to see them' : attempt === 'repeat' || attempt === 'initial' ? `${t.body}${order.notes ? ` | ${order.notes}` : ''}` : t.body, ref: grouped ? 'burst' : order.ref, url: `/admin/kitchen/?order=${encodeURIComponent(order.ref)}`, mkUrl: grouped ? '/matchday-kitchen/?open=live' : `/matchday-kitchen/?open=${encodeURIComponent(`orders/${order.ref}`)}` };
     const button = attempt === 'initial' || attempt === 'repeat';
     const toGroup = !['out', 'delivered'].includes(attempt);
     // Both channels at once; each is logged as soon as it finishes, and one failing never stops the other.
@@ -313,7 +313,7 @@ export async function testAlerts(env, venueId) {
     let ok = false, error = null;
     try {
       const keys = JSON.parse(d.keys_json || '{}');
-      const status = pushReady(env) ? await sendEncryptedPush(env, { endpoint: d.endpoint, keys }, { kind: 'kitchen', attempt: 'test', loud: true, title: '🔔 Pre-match test alert', body: 'Alerts are working on this device.', ref: 'TEST', url: '/matchday-kitchen/' }, { ttl: 300, urgency: 'high', topic: 'test' }) : 0;
+      const status = pushReady(env) ? await sendEncryptedPush(env, { endpoint: d.endpoint, keys }, { kind: 'kitchen', attempt: 'test', loud: true, title: 'Pre-match test alert', body: 'Alerts are working on this device.', ref: 'TEST', url: '/matchday-kitchen/' }, { ttl: 300, urgency: 'high', topic: 'test' }) : 0;
       ok = status >= 200 && status < 300;
       if (!ok) error = pushReady(env) ? `Status ${status}` : 'Push not set up';
     } catch (err) { error = err.message; }
@@ -386,12 +386,12 @@ export function kitchenOnPaid(env, orderId, waitUntil) {
   return job;
 }
 
-/** Kitchen status line for the admin ("Alerted 19:42", "Accepted by … at …", "⚠️ Not accepted, 4 min"). */
+/** Kitchen status line for the admin ("Alerted 19:42", "Accepted by … at …", "Not accepted, 4 min"). */
 export function kitchenStatus(o) {
   if (o.kitchen_ack_at) return { state: 'accepted', text: `Accepted by ${o.kitchen_ack_by || 'kitchen'} at ${lagosTime(o.kitchen_ack_at)}` };
   if (o.order_status === 'PAID' && o.kitchen_alerted_at) {
     const m = Math.max(0, Math.round((Date.now() - Date.parse(o.kitchen_alerted_at)) / 60000));
-    return { state: m >= 2 ? 'late' : 'alerted', text: m >= 2 ? `⚠️ Not accepted, ${m} min${o.repeat_count ? ` (${o.repeat_count} repeat${o.repeat_count === 1 ? '' : 's'})` : ''}` : `Alerted ${lagosTime(o.kitchen_alerted_at)}` };
+    return { state: m >= 2 ? 'late' : 'alerted', text: m >= 2 ? `Not accepted, ${m} min${o.repeat_count ? ` (${o.repeat_count} repeat${o.repeat_count === 1 ? '' : 's'})` : ''}` : `Alerted ${lagosTime(o.kitchen_alerted_at)}` };
   }
   if (o.kitchen_alerted_at) return { state: 'alerted', text: `Alerted ${lagosTime(o.kitchen_alerted_at)}` };
   return null;

@@ -60,7 +60,7 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
       <!-- Shown only while season tickets are on sale (Admin › Commerce › Season Tickets). -->
       <a class="tk-seasonbar" id="seasonBanner" href="/season-tickets/" hidden><span><b>Season tickets</b><span id="seasonBannerText">One ticket for every home match.</span></span><span class="tk-seasonbtn">Buy a season ticket &rarr;</span></a>
 
-      <div class="tk-paused" id="tkPaused" role="status" hidden><span class="tk-paused-ico" aria-hidden="true">⏳</span><div><b id="tkPausedTitle">Online tickets open soon</b><p id="tkPausedMsg"></p><a href="https://whatsapp.com/channel/0029VaeAqYI8qIzwLEdy3E1o" target="_blank" rel="noopener">Follow our WhatsApp channel</a></div></div>
+      <div class="tk-paused" id="tkPaused" role="status" hidden><div><b id="tkPausedTitle">Online tickets open soon</b><p id="tkPausedMsg"></p><a href="https://whatsapp.com/channel/0029VaeAqYI8qIzwLEdy3E1o" target="_blank" rel="noopener">Follow our WhatsApp channel</a></div></div>
 
       <div class="tk-grid">
         <div class="tk-main">
@@ -115,7 +115,7 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
             <p class="tk-paysub" id="paySub">Card, bank transfer or USSD</p>
             <p class="tk-freenote" id="freeNote" hidden>Free tickets: nothing to pay. Your tickets download to your phone, and a copy is sent to your email.</p>
             <p class="tk-small" id="payFine"><span id="payBy">Handled securely by Paystack.</span> One QR code per ticket; each admits one person, once, on the day of its match. By buying you agree to our <a href="/terms/">Terms</a>.</p>
-            <p class="tk-trust"><span><span aria-hidden="true">🔒</span> <b>Secure payment</b> by Paystack</span><a href="/refunds/">Refunds &amp; returns</a></p>
+            <p class="tk-trust"><span><b>Secure payment</b> by Paystack</span><a href="/refunds/">Refunds &amp; returns</a></p>
           </form>
         </aside>
       </div>
@@ -575,7 +575,7 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
     var firstUpcoming = matches.filter(function (m) { return Date.parse(m.kickoff) > now; }).sort(function (a, b) { return Date.parse(a.kickoff) - Date.parse(b.kickoff); })[0];
     matches.forEach(function (m, idx) {
       var can = m.state === 'on_sale';
-      var title = 'Lobi Stars vs ' + short(m.awayTeam);
+      var title = 'Lobi Stars VS ' + short(m.awayTeam);
       var cb = el('input', { type: 'checkbox', 'aria-label': 'Select ' + title + (m.matchday ? ', Matchday ' + m.matchday : ''), disabled: !can });
       // The existing stand and quantity selects stay the source of truth (hidden).
       var tier = el('select', { 'aria-label': 'Stand', class: 'tk-hidden-sel', tabindex: '-1', 'aria-hidden': 'true' });
@@ -729,10 +729,10 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
     var parts = [], several = d.matches.length > 1;
     d.matches.forEach(function (m) {
       if (m.discountKobo > 0) {
-        parts.push(el('div', { class: 'tk-dl' }, el('span', { text: 'Discount: ' + m.label + (several ? ' · ' + titleOf(m.eventId).replace('Lobi Stars vs ', 'v ') : '') }), el('b', { text: '−' + naira(m.discountKobo) })));
+        parts.push(el('div', { class: 'tk-dl' }, el('span', { text: 'Discount: ' + m.label + (several ? ' · ' + titleOf(m.eventId).replace(/^Lobi Stars vs?\.? /i, 'VS ') : '') }), el('b', { text: '−' + naira(m.discountKobo) })));
         if (m.reason) parts.push(el('p', { class: 'tk-dwhy', text: m.reason }));
       }
-      if (m.nudge) parts.push(el('p', { class: 'tk-dnudge', text: (several ? titleOf(m.eventId).replace('Lobi Stars vs ', 'v ') + ': ' : '') + m.nudge.text }));
+      if (m.nudge) parts.push(el('p', { class: 'tk-dnudge', text: (several ? titleOf(m.eventId).replace(/^Lobi Stars vs?\.? /i, 'VS ') + ': ' : '') + m.nudge.text }));
     });
     if (d.discountKobo > 0) {
       parts.unshift(el('div', { class: 'tk-dl' }, el('span', { text: 'Subtotal' }), el('b', { text: naira(d.subtotalKobo) })));
@@ -758,7 +758,7 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
       var t = r.m.tiers.find(function (x) { return x.tier === r.tier.value; }), famOn = r.fam && r.fam.on;
       var q = famOn ? r.fam.adults + r.fam.children : Number(r.qty.value) || 1, sub = t.priceKobo * q;
       total += sub; tickets += q;
-      var title = 'Lobi Stars vs ' + short(r.m.awayTeam);
+      var title = 'Lobi Stars VS ' + short(r.m.awayTeam);
       var what = famOn ? 'Family bundle: ' + r.fam.adults + ' adult' + (r.fam.adults === 1 ? '' : 's') + ' + ' + r.fam.children + ' child' + (r.fam.children === 1 ? '' : 'ren') + ' · ' + t.label : t.label + ' × ' + q;
       lines.append(el('li', { class: 'tk-line' },
         el('span', {}, el('b', { text: title }), el('small', { text: what })),

@@ -49,7 +49,7 @@ export async function matchFacts(env, matchId) {
   const tl = parse(c?.timeline_json);
   const site = String(env.SITE_URL || 'https://lobistarsfc.com').replace(/\/+$/, '');
   return {
-    match: `${e.home_team} vs ${e.away_team}`, competition: e.competition || '', venue: e.venue || '',
+    match: `${e.home_team} VS ${e.away_team}`, competition: e.competition || '', venue: e.venue || '',
     kickoffNigeriaTime: `${lagosDay(Date.parse(e.event_date))} ${new Date(Date.parse(e.event_date) + 3600e3).toISOString().slice(11, 16)} WAT`,
     status: c?.status || 'scheduled',
     score: c && c.home_score !== null && c.home_score !== undefined ? `${e.home_team} ${c.home_score}-${c.away_score} ${e.away_team}` : null,

@@ -124,7 +124,7 @@ export function ticketEmailHtml({ order, event, tickets }) {
   <div style="max-width:520px;margin:0 auto;font-family:Arial,sans-serif;color:#111;">
     <h2 style="color:#0d1a33;">Your Lobi Stars Match Tickets</h2>
     <p>Hi ${escHtml(order.buyer_name)},</p>
-    <p>Your booking for <strong>${escHtml(event.home_team)} vs ${escHtml(event.away_team)}</strong> (${escHtml(event.competition)}) is confirmed. Order reference: <strong>${order.id}</strong>.</p>
+    <p>Your booking for <strong>${escHtml(event.home_team)} VS ${escHtml(event.away_team)}</strong> (${escHtml(event.competition)}) is confirmed. Order reference: <strong>${order.id}</strong>.</p>
     <p>Present each QR code below at the gate &mdash; one scan per ticket. Screenshots work fine, or download the ticket image from your confirmation page on the website.</p>
     ${ticketBlocks}
     <div style="margin:18px 0;padding:16px;border-radius:12px;background:#0E7A26;color:#fff;text-align:center;">

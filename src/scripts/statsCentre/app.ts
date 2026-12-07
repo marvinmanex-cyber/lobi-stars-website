@@ -774,7 +774,7 @@ async function reviewView(id: string) {
   const players = d.derived.players;
   view().innerHTML = matchHead(m, 'review') + `
     <section class="sx-card"><h3>Checklist</h3>
-      <ul class="sx-check">${d.check.errors.map((x: string) => `<li class="e">✖ ${esc(x)}</li>`).join('')}${d.check.warnings.map((x: string) => `<li class="w">⚠ ${esc(x)}</li>`).join('')}${d.check.ok ? '<li class="ok">✔ Score matches the goal events, line-ups and substitutions are valid, nothing after full time.</li>' : ''}</ul>
+      <ul class="sx-check">${d.check.errors.map((x: string) => `<li class="e">✖ ${esc(x)}</li>`).join('')}${d.check.warnings.map((x: string) => `<li class="w">${esc(x)}</li>`).join('')}${d.check.ok ? '<li class="ok">✔ Score matches the goal events, line-ups and substitutions are valid, nothing after full time.</li>' : ''}</ul>
       <div class="sx-row sx-noprint" style="margin-top:12px">
         ${locked ? `<p class="sx-small" style="margin:0">Published ${esc(when(m.publishedAt))} · verified by ${esc(m.verifiedBy || '')}.</p>${S.user.canPublish ? '<button class="sx-btn" id="reopen">Reopen for corrections</button>' : ''}`
           : S.user.canPublish ? `<button class="sx-btn sx-btn--ok" id="publish" ${d.check.ok ? '' : 'disabled'}>Verify and Publish</button>` : '<p class="sx-small" style="margin:0">A senior statistician or a Super Admin publishes this match.</p>'}
@@ -960,7 +960,7 @@ async function statGraphic(d: any) {
   x.font = font(700, 170); x.fillText(`${m.homeScore}–${m.awayScore}`, W / 2, 500);
   const goals = d.events.filter((e: any) => e.type === 'goal');
   x.font = font(600, 30); x.fillStyle = '#DDE6F5';
-  for (const [side, cx] of [['home', W / 4], ['away', (3 * W) / 4]] as [string, number][]) goals.filter((e: any) => e.side === side).slice(0, 5).forEach((e: any, i: number) => x.fillText(`⚽ ${e.name || 'OG'} ${minuteText(e)}`, cx, 560 + i * 38));
+  for (const [side, cx] of [['home', W / 4], ['away', (3 * W) / 4]] as [string, number][]) goals.filter((e: any) => e.side === side).slice(0, 5).forEach((e: any, i: number) => x.fillText(`${e.name || 'OG'} ${minuteText(e)}`, cx, 560 + i * 38));
   const rows: [string, number, number][] = [['SHOTS', T.home.shots, T.away.shots], ['ON TARGET', T.home.shotsOnTarget, T.away.shotsOnTarget], ['CORNERS', T.home.corners, T.away.corners], ['FOULS', T.home.fouls, T.away.fouls]];
   rows.forEach(([l, h, a], i) => { const y = 790 + i * 62; x.fillStyle = '#fff'; x.font = font(700, 40); x.textAlign = 'right'; x.fillText(String(h), W / 2 - 170, y); x.textAlign = 'left'; x.fillText(String(a), W / 2 + 170, y); x.textAlign = 'center'; x.fillStyle = '#AFC3E6'; x.font = font(700, 30); x.fillText(l, W / 2, y); });
   x.fillStyle = '#fff'; x.font = font(700, 28); x.fillText('LOBISTARSFC.COM · LOBI STARS STATISTICS CENTER', W / 2, W - 50);

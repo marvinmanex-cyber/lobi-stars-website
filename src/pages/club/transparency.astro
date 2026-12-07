@@ -21,7 +21,7 @@ const fmt = (d?: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? new Date(`${d.s
         <ul class="tr-list">
           {clubDocuments.filter(d => d.type === type).map(d => (
             <li class="tr-doc">
-              <span class="tr-ico" aria-hidden="true">📄</span>
+              
               <div class="tr-body">
                 <h3><a href={d.file} target="_blank" rel="noopener">{d.title}</a></h3>
                 <p class="tr-meta">{fmt(d.date)}{d.size && <> &middot; PDF, {d.size}</>}</p>

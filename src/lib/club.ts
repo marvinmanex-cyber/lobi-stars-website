@@ -23,12 +23,12 @@ export function glanceCounters(): Counter[] {
   const out: Counter[] = [];
   const years = (type: string) => verifiedHonours.filter(h => (h.type || 'other') === type).flatMap(h => h.years);
   const league = years('league');
-  if (league.length) out.push({ key: 'league', icon: '🏆', value: String(league.length), label: league.length === 1 ? 'League title' : 'League titles', years: league });
+  if (league.length) out.push({ key: 'league', icon: '', value: String(league.length), label: league.length === 1 ? 'League title' : 'League titles', years: league });
   const cups = years('cup');
-  if (cups.length) out.push({ key: 'cup', icon: '🥇', value: String(cups.length), label: cups.length === 1 ? 'Cup win' : 'Cup wins', years: cups });
+  if (cups.length) out.push({ key: 'cup', icon: '', value: String(cups.length), label: cups.length === 1 ? 'Cup win' : 'Cup wins', years: cups });
   const caf = honours.caf;
-  if (caf?.verified && caf.years?.length) out.push({ key: 'caf', icon: '🌍', value: String(caf.years.length), label: caf.label || 'CAF appearances', years: caf.years });
-  if (honours.founded?.verified && /^\d{4}$/.test(String(honours.founded.year))) out.push({ key: 'founded', icon: '⭐', value: String(honours.founded.year), label: 'Founded', years: [] });
+  if (caf?.verified && caf.years?.length) out.push({ key: 'caf', icon: '', value: String(caf.years.length), label: caf.label || 'CAF appearances', years: caf.years });
+  if (honours.founded?.verified && /^\d{4}$/.test(String(honours.founded.year))) out.push({ key: 'founded', icon: '', value: String(honours.founded.year), label: 'Founded', years: [] });
   return out;
 }
 

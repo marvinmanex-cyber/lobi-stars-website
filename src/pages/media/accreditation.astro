@@ -165,7 +165,7 @@ import '../../styles/mediaHub.css';
   let hubMatches: any[] = [], hubClose = 6, tick = 0;
   function showMatch(m: any, label = 'Next home match') {
     if (!m) { $('nmAway').textContent = 'No home match scheduled'; $('nmHome').textContent = 'Lobi Stars FC'; $('nmHomeCrest').innerHTML = crest('Lobi Stars FC'); $('nmWhen').textContent = ''; $('nmStatus').className = 'ah-status'; $('nmStatus').innerHTML = '<b>Check back soon</b>New home matches appear here when they are added.'; return; }
-    const [home, away] = String(m.label).split(' v ');
+    const [home, away] = String(m.label).split(/ vs?\.? /i);
     $('nmHome').textContent = home; $('nmAway').textContent = away || '';
     $('nmHomeCrest').innerHTML = crest(home); $('nmAwayCrest').innerHTML = crest(away || '');
     $('nmWhen').textContent = `${m.day} · Kick-off ${m.kickOff}`;
@@ -189,7 +189,7 @@ import '../../styles/mediaHub.css';
     const others = hubMatches.filter((m: any) => m !== first);
     if (others.length) {
       $('moreMatches').hidden = false;
-      $('moreList').innerHTML = others.map((m: any) => { const away = String(m.label).split(' v ')[1] || ''; return `<button type="button" class="ah-chip" data-m="${m.id}">${LOGOS[away] ? `<img src="${LOGOS[away]}" alt="" />` : ''}${m.label.replace(/</g, '&lt;')} <small>${m.day}${m.open ? '' : ' · closed'}</small></button>`; }).join('');
+      $('moreList').innerHTML = others.map((m: any) => { const away = String(m.label).split(/ vs?\.? /i)[1] || ''; return `<button type="button" class="ah-chip" data-m="${m.id}">${LOGOS[away] ? `<img src="${LOGOS[away]}" alt="" />` : ''}${m.label.replace(/</g, '&lt;')} <small>${m.day}${m.open ? '' : ' · closed'}</small></button>`; }).join('');
     }
   }
   $('moreList').addEventListener('click', (e: Event) => {

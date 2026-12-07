@@ -10,12 +10,12 @@
 // Lobi Stars has no academy or women's team: nothing here mentions them.
 
 export const CATEGORIES = [
-  { key: 'rankings', label: 'Rankings & visibility', icon: '📈' },
-  { key: 'indexing', label: 'Indexing', icon: '🗂️' },
-  { key: 'technical', label: 'Technical', icon: '🛠️' },
-  { key: 'speed', label: 'Speed', icon: '⚡' },
-  { key: 'content', label: 'Content', icon: '📝' },
-  { key: 'offsite', label: 'Off-site & local', icon: '📍' },
+  { key: 'rankings', label: 'Rankings & visibility', icon: '' },
+  { key: 'indexing', label: 'Indexing', icon: '' },
+  { key: 'technical', label: 'Technical', icon: '' },
+  { key: 'speed', label: 'Speed', icon: '' },
+  { key: 'content', label: 'Content', icon: '' },
+  { key: 'offsite', label: 'Off-site & local', icon: '' },
 ];
 export const SEVERITIES = ['critical', 'high', 'medium', 'low'];
 export const SEVERITY_LABEL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };

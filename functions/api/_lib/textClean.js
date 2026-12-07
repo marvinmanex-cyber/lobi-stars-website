@@ -5,13 +5,13 @@
 // when it is shown (src/content.config.ts; story text in integrations/postbuild.mjs)
 // and by scripts/clean-news-text.mjs for stories saved before.
 
-// Mathematical alphanumerics (U+1D400–1D7FF) and full-width letters/digits (not ™, ℹ️ etc.).
+// Mathematical alphanumerics (U+1D400–1D7FF) and full-width letters/digits (not ™ and other symbols).
 const FANCY = /[\u{1D400}-\u{1D7FF}\u{FF10}-\u{FF19}\u{FF21}-\u{FF3A}\u{FF41}-\u{FF5A}]+/gu;
 
 /** Titles, summaries, captions: NFKC, no stray trailing "*", single spaces, trimmed. */
 export function cleanText(str) {
   if (str == null) return str;
-  return String(str)
+  return vsText(String(str).replace(EMOJI, ' '))
     .normalize('NFKC')
     .replace(/[ \t]*\*+\s*$/g, '')   // "IT'S MATCHDAY!*" -> "IT'S MATCHDAY!"
     .replace(/[ \t ]{2,}/g, ' ')
@@ -24,7 +24,7 @@ export function cleanText(str) {
  */
 export function cleanBody(str) {
   if (str == null) return str;
-  return String(str).replace(FANCY, m => m.normalize('NFKC'));
+  return String(str).replace(FANCY, m => m.normalize('NFKC')).replace(EMOJI_GAP, '').replace(/ (?:v|vs|Vs)\.? (?=[A-Z])/g, ' VS ');
 }
 
 const KEEP_UPPER = new Set(['FC', 'NNL', 'NPFL', 'NFF', 'CAF', 'FIFA', 'MOTM', 'VS', 'TV', 'ICYMI', 'U17', 'U20', 'U23', 'AFCON', 'WAFU', 'II', 'III', 'BSUTH', 'BSU', 'MD']);
@@ -46,9 +46,13 @@ export function displayTitle(str) {
   });
 }
 
-// Headlines never carry emojis (Dec 2026 content guideline): "🔥 LOBI STARS WIN ⚽" -> "LOBI STARS WIN".
+// No emojis anywhere on the website (Dec 2026 rule): titles, summaries, captions and story text.
 // Removes pictographs, flags, keycaps, skin tones and the joiners between them, then tidies spaces.
-const EMOJI = /(?:(?![©®™])\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F3FB}-\u{1F3FF}‍️⃣])/gu;
+const EMOJI = /(?:(?![©®™])\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}\u{20E3}])/gu;
+const EMOJI_GAP = new RegExp(`${EMOJI.source}+ ?`, 'gu');
+// Matches are always written "Lobi Stars FC VS ABS FC" (Dec 2026 house style), never "v" or "vs".
+export const vsText = s => s.replace(/(?<=\S) (?:v|vs|Vs|VS|V\.)\.? (?=[A-Z0-9])/g, ' VS ');
+
 export function headlineText(str) {
   if (str == null) return str;
   return cleanText(String(str).replace(EMOJI, ' '));

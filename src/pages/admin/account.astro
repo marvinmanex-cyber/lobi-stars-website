@@ -31,7 +31,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       <p class="muted">Protects fans' personal data even if someone learns your password: after your password you also type a 6-digit code from an app on your phone (Google Authenticator, Microsoft Authenticator or Authy, free).</p>
       <p class="ac-state" id="tsState"></p>
       <div id="tsOff" hidden>
-        <button type="button" class="btn-p" id="tsStart">🔐 Turn on two-step login</button>
+        <button type="button" class="btn-p" id="tsStart">Turn on two-step login</button>
         <div class="ac-setup" id="tsSetup" hidden>
           <ol>
             <li>Install an authenticator app on your phone and tap <b>+</b> / <b>Add account</b>.</li>
@@ -151,7 +151,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       if (!d.twoStep && (must === 'twostep' || d.restrict === 'twostep')) { $('must').textContent = 'The club requires two-step login for every admin account. Please turn it on below to carry on (it takes 2 minutes).'; $('must').hidden = false; }
       else if (!d.twoStep && d.twoStepDue) { $('must').textContent = `The club requires two-step login. Please turn it on by ${new Date(d.twoStepDue).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}; after that you'll only be able to open this page until it's on.`; $('must').hidden = false; }
       else $('must').hidden = true;
-      $('tsState').textContent = d.twoStep ? '🔐 Two-step login is ON for your account.' : '⚠️ Two-step login is OFF.';
+      $('tsState').textContent = d.twoStep ? 'Two-step login is ON for your account.' : 'Two-step login is OFF.';
       $('tsOff').hidden = d.twoStep; $('tsOn').hidden = !d.twoStep; $('tsSetup').hidden = true;
       $('tsDisableBox').hidden = !!d.twoStepRequired;
       $('codesLeft').textContent = d.twoStep ? `You have ${d.backupCodesLeft} unused backup code${d.backupCodesLeft === 1 ? '' : 's'}.${d.backupCodesLeft <= 3 ? ' Make new ones soon.' : ''}` : '';

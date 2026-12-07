@@ -65,7 +65,7 @@ async function telegram(env, { caption, programme, url, cardKey }) {
     if (!d.ok) throw clean(`Telegram: ${d.description || `error ${r.status}`}`, token);
     return d.result;
   };
-  const keyboard = JSON.stringify({ inline_keyboard: [[{ text: '📖 Get the programme', url }]] });
+  const keyboard = JSON.stringify({ inline_keyboard: [[{ text: 'Get the programme', url }]] });
   const html = escapeHtml(caption);
   const long = [...caption].length > 1024;
   const photoCaption = long ? `<b>${escapeHtml(programme.title)}</b>\nMatch Day Programme` : html;

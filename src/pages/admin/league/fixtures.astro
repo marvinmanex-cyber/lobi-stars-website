@@ -117,7 +117,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     $('pendingBox').hidden = !pend.length;
     $('pending').replaceChildren(el('ul', { style: 'list-style:none;margin:0;padding:0;display:grid;gap:8px' }, pend.map(function (f) {
       return el('li', { class: 'la-row', style: 'justify-content:space-between' },
-        el('span', {}, el('b', { text: f.home.name + ' vs ' + f.away.name }), ' ', el('span', { class: 'la-muted', text: '(Matchday ' + f.matchday + ', was ' + LA.date(f.originalKickoff || f.kickoff) + (f.postponedReason ? ': ' + f.postponedReason : '') + ')' })),
+        el('span', {}, el('b', { text: f.home.name + ' VS ' + f.away.name }), ' ', el('span', { class: 'la-muted', text: '(Matchday ' + f.matchday + ', was ' + LA.date(f.originalKickoff || f.kickoff) + (f.postponedReason ? ': ' + f.postponedReason : '') + ')' })),
         el('button', { type: 'button', class: 'btn-p btn-sm', text: 'Reschedule', onclick: function () { reschedule(f); } }));
     })));
 
@@ -151,17 +151,17 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
       if (!done && f.status !== 'postponed' && (date.value !== LA.lagosDate(f.kickoff) || time.value !== LA.lagosTime(f.kickoff))) { body.date = date.value; body.time = time.value; }
       if (status.value !== f.status) body.status = status.value;
       var go = function () { patch(f, body); };
-      if (body.status === 'cancelled' || body.status === 'abandoned') LA.confirm('Mark as ' + LA.STATUS[body.status] + '?', f.home.name + ' vs ' + f.away.name + ' will show as ' + LA.STATUS[body.status].toLowerCase() + ' on the website and will not count in the table.', 'Yes, save').then(function (y) { if (y) go(); });
+      if (body.status === 'cancelled' || body.status === 'abandoned') LA.confirm('Mark as ' + LA.STATUS[body.status] + '?', f.home.name + ' VS ' + f.away.name + ' will show as ' + LA.STATUS[body.status].toLowerCase() + ' on the website and will not count in the table.', 'Yes, save').then(function (y) { if (y) go(); });
       else go();
     });
     var acts = [save];
     if (!done && f.status !== 'postponed' && f.status !== 'cancelled') acts.push(el('button', { type: 'button', class: 'btn-o btn-sm', text: 'Postpone', onclick: function () { postpone(f); } }));
     if (!done) acts.push(el('button', { type: 'button', class: 'btn-o btn-sm', text: 'Reschedule', onclick: function () { reschedule(f); } }));
     if (f.status === 'scheduled' && f.homeGoals === null) acts.push(el('button', { type: 'button', class: 'btn-o btn-sm', text: 'Swap home/away', onclick: function () { swap(f); } }));
-    if (f.status === 'scheduled' && !done) acts.push(el('button', { type: 'button', class: 'btn-o btn-sm', text: 'Cancel match', onclick: function () { LA.confirm('Cancel this match?', f.home.name + ' vs ' + f.away.name + ' will show as cancelled.', 'Cancel the match').then(function (y) { if (y) patch(f, { status: 'cancelled' }); }); } }));
+    if (f.status === 'scheduled' && !done) acts.push(el('button', { type: 'button', class: 'btn-o btn-sm', text: 'Cancel match', onclick: function () { LA.confirm('Cancel this match?', f.home.name + ' VS ' + f.away.name + ' will show as cancelled.', 'Cancel the match').then(function (y) { if (y) patch(f, { status: 'cancelled' }); }); } }));
     acts.push(el('a', { class: 'btn-o btn-sm', href: '/admin/league/live/?id=' + f.id, text: 'Live mode' }));
     if (f.home.isLobi && f.kickoff) {
-      var opp = f.away.name, p = new URLSearchParams({ new: '1', title: 'Lobi Stars vs ' + f.away.shortName, opponent: opp, competition: f.competition + (f.matchday ? ', Matchday ' + f.matchday : ''), venue: f.venue || '', kickoff: f.kickoff });
+      var opp = f.away.name, p = new URLSearchParams({ new: '1', title: 'Lobi Stars VS ' + f.away.shortName, opponent: opp, competition: f.competition + (f.matchday ? ', Matchday ' + f.matchday : ''), venue: f.venue || '', kickoff: f.kickoff });
       acts.push(el('a', { class: 'btn-o btn-sm', href: '/admin/programmes/?' + p.toString(), text: 'Create programme' }));
     }
     var teams = el('div', { class: 'fx-teams' }, el('span', {}, LA.crest(f.home), f.home.name), el('span', { class: 'la-muted', text: 'vs' }), el('span', {}, LA.crest(f.away), f.away.name));
@@ -178,7 +178,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
   }
   function patch(f, body) { LA.api('/api/admin/league/fixtures/' + f.id, { method: 'PATCH', body: body }).then(function (r) { done(r); }); }
   function postpone(f) {
-    LA.prompt('Postpone ' + f.home.name + ' vs ' + f.away.name, 'Reason (shown on the website)', { ok: 'Postpone' }).then(function (reason) {
+    LA.prompt('Postpone ' + f.home.name + ' VS ' + f.away.name, 'Reason (shown on the website)', { ok: 'Postpone' }).then(function (reason) {
       if (reason === null) return;
       LA.api('/api/admin/league/fixtures/' + f.id + '/postpone', { method: 'POST', body: { reason: reason } }).then(function (r) { done(r, 'Postponed'); });
     });
@@ -187,7 +187,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     var date = el('input', { type: 'date', value: LA.lagosDate(f.kickoff || f.originalKickoff), required: true });
     var time = el('input', { type: 'time', value: LA.lagosTime(f.kickoff || f.originalKickoff) || '16:00', required: true });
     var venue = el('select', {}); venue.add(new Option('Keep the venue', '')); state.data.venues.forEach(function (v) { venue.add(new Option(v.name, v.id)); });
-    LA.confirm('Reschedule ' + f.home.name + ' vs ' + f.away.name, [el('label', { class: 'la-f' }, 'New date', date), el('label', { class: 'la-f' }, 'Kick-off', time), el('label', { class: 'la-f' }, 'Venue', venue)], 'Reschedule').then(function (y) {
+    LA.confirm('Reschedule ' + f.home.name + ' VS ' + f.away.name, [el('label', { class: 'la-f' }, 'New date', date), el('label', { class: 'la-f' }, 'Kick-off', time), el('label', { class: 'la-f' }, 'Venue', venue)], 'Reschedule').then(function (y) {
       if (!y) return;
       LA.api('/api/admin/league/fixtures/' + f.id + '/reschedule', { method: 'POST', body: { date: date.value, time: time.value, venueId: venue.value || null } }).then(function (r) { done(r, 'Rescheduled'); });
     });

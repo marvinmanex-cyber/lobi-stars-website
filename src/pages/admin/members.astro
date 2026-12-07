@@ -79,7 +79,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         (m.signedUpAsMember && m.season !== season ? '<span class="tag">Signed up on Membership page</span>' : '') + (m.verified ? '' : '<span class="tag">Email not confirmed</span>') +
         `</td><td class="note">${esc(m.note)}</td><td>` +
         (m.season === season ? '<button data-act="remove">Remove membership</button>' : `<button class="go" data-act="confirm">Confirm ${esc(season)}</button>`) + '</td></tr>').join('') +
-      '</tbody></table>' : (q ? '<div class="empty-state"><b>🔎</b><p>No fan accounts match that search. Try their email or phone number.</p></div>' : '<div class="empty-state"><b>🎟️</b><p>No confirmed members yet this season. Search a fan above to confirm their membership.</p></div>');
+      '</tbody></table>' : (q ? '<div class="empty-state"><p>No fan accounts match that search. Try their email or phone number.</p></div>' : '<div class="empty-state"><p>No confirmed members yet this season. Search a fan above to confirm their membership.</p></div>');
   }
 
   $('list').addEventListener('click', async e => {

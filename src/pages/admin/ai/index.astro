@@ -33,7 +33,7 @@ import AiTabs from '../../../components/admin/AiTabs.astro';
 
     <section class="aif-card" id="codeBox" aria-labelledby="codeH" hidden>
       <h2 id="codeH">Code proposals</h2>
-      <p class="aif-warn">⚠️ AI proposals, <b>not live</b>. They are saved on a separate GitHub branch for a developer to review and merge. Nothing here changes the website.</p>
+      <p class="aif-warn">AI proposals, <b>not live</b>. They are saved on a separate GitHub branch for a developer to review and merge. Nothing here changes the website.</p>
       <div id="codeList"></div>
     </section>
 
@@ -139,7 +139,7 @@ import AiTabs from '../../../components/admin/AiTabs.astro';
   }
   function proposalHtml(it) {
     const p = it.proposal, f = it.fix; if (!p) return '';
-    const banner = (f.factual ? '<p class="aif-warn">⚠️ Check the facts before using this: Claude only had the facts given, but can still make mistakes. Names, numbers and quotes must be right.</p>' : '')
+    const banner = (f.factual ? '<p class="aif-warn">Check the facts before using this: Claude only had the facts given, but can still make mistakes. Names, numbers and quotes must be right.</p>' : '')
       + (p.mock ? '<p class="aif-warn">Mock answer (CLAUDE_MOCK is on): no AI was used.</p>' : '') + (p.edited ? '<p class="muted">✎ Edited by staff.</p>' : '') + (p.note ? `<p class="muted">Tried again with the note: ${esc(p.note)}</p>` : '');
     const copy = k => `<b class="k">${esc(FIELD[k] || k)}</b><pre>${esc(p[k])}</pre><button type="button" class="btn-o sm" data-copy="${esc(k)}">Copy</button>`;
     let body;
@@ -180,7 +180,7 @@ import AiTabs from '../../../components/admin/AiTabs.astro';
       if (st === 'failed' && it.applied && f.undo && sup) actions += '<div class="aif-row"><button type="button" class="btn-o sm" data-act="undo">Undo the change</button></div>';
     }
     if (it.category === 'manual_only' && it.steps.length) actions += `<details><summary>How to fix (${it.steps.length} steps)</summary><ol>${it.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>${it.link ? `<div class="aif-row"><a class="btn-o sm" href="${esc(it.link.href)}"${it.link.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(it.link.label)}</a></div>` : ''}`;
-    if (it.code && sup) actions += `<details><summary>Propose a code change (for a developer)</summary><p class="aif-warn">⚠️ AI proposal, not live: saved on a separate GitHub branch for a developer to review.</p>${it.id === 'ux:mobile' ? '<div class="aif-row"><input data-page placeholder="Which page? e.g. /tickets/" maxlength="100" /></div>' : ''}<div class="aif-row"><input data-cnote maxlength="400" placeholder="Anything to tell Claude (optional)" /></div><div class="aif-row"><button type="button" class="btn-o sm" data-act="code_estimate">Check cost</button><button type="button" class="btn-p sm" data-act="code_propose">Propose change</button><span class="muted" data-code-out></span></div></details>`;
+    if (it.code && sup) actions += `<details><summary>Propose a code change (for a developer)</summary><p class="aif-warn">AI proposal, not live: saved on a separate GitHub branch for a developer to review.</p>${it.id === 'ux:mobile' ? '<div class="aif-row"><input data-page placeholder="Which page? e.g. /tickets/" maxlength="100" /></div>' : ''}<div class="aif-row"><input data-cnote maxlength="400" placeholder="Anything to tell Claude (optional)" /></div><div class="aif-row"><button type="button" class="btn-o sm" data-act="code_estimate">Check cost</button><button type="button" class="btn-p sm" data-act="code_propose">Propose change</button><span class="muted" data-code-out></span></div></details>`;
     if (sup) {
       if (st === 'dismissed') actions += '<div class="aif-row"><button type="button" class="btn-o sm" data-act="reopen">Show again</button></div>';
       else if (it.category !== 'manual_only' && !['awaiting_approval', 'applied', 'verified', 'preparing'].includes(st)) actions += '<div class="aif-row"><button type="button" class="btn-o sm" data-act="dismiss">Not now</button></div>';
@@ -194,14 +194,14 @@ import AiTabs from '../../../components/admin/AiTabs.astro';
     const waiting = data.items.filter(i => i.category === 'auto_fix' && i.fix && ['open', 'failed', 'undone'].includes(i.status)).length;
     const preparing = data.items.filter(i => i.status === 'preparing').length;
     const allLabel = !ai.ready ? 'Claude not connected' : ai.blocked ? 'Monthly AI budget reached' : waiting ? `Fix all: ${waiting} automatic fix${waiting === 1 ? '' : 'es'}…` : 'No automatic fixes to prepare right now';
-    $('status').innerHTML = `<span class="chip ${ai.ready ? 'ok' : 'bad'}">${ai.mock ? 'Mock mode (no AI)' : ai.ready ? 'Claude connected' : 'Claude not connected'}</span><span class="chip ${ai.github ? 'ok' : 'bad'}">${ai.github ? 'GitHub connected' : 'GitHub not connected (A29)'}</span><span class="chip ${ai.blocked ? 'bad' : ''}">This month: ${usd(ai.spent)} of $${ai.budget}</span>${ai.batchesRunning ? `<span class="chip">⏳ ${ai.batchesRunning} batch(es) with Claude</span>` : ''}${sup ? `<a class="btn-o sm" href="/admin/ai/settings/">AI Settings</a><button type="button" class="btn-p sm" id="allBtn" ${ai.ready && !ai.blocked && waiting ? '' : 'disabled'}>${allLabel}</button>` : ''}`;
-    const note = batchNote || (preparing ? `⏳ ${preparing} fix${preparing === 1 ? ' is' : 'es are'} with Claude in a batch. Results arrive within 24 hours (usually much sooner); you'll get an email when they are ready.`
+    $('status').innerHTML = `<span class="chip ${ai.ready ? 'ok' : 'bad'}">${ai.mock ? 'Mock mode (no AI)' : ai.ready ? 'Claude connected' : 'Claude not connected'}</span><span class="chip ${ai.github ? 'ok' : 'bad'}">${ai.github ? 'GitHub connected' : 'GitHub not connected (A29)'}</span><span class="chip ${ai.blocked ? 'bad' : ''}">This month: ${usd(ai.spent)} of $${ai.budget}</span>${ai.batchesRunning ? `<span class="chip">${ai.batchesRunning} batch(es) with Claude</span>` : ''}${sup ? `<a class="btn-o sm" href="/admin/ai/settings/">AI Settings</a><button type="button" class="btn-p sm" id="allBtn" ${ai.ready && !ai.blocked && waiting ? '' : 'disabled'}>${allLabel}</button>` : ''}`;
+    const note = batchNote || (preparing ? `${preparing} fix${preparing === 1 ? ' is' : 'es are'} with Claude in a batch. Results arrive within 24 hours (usually much sooner); you'll get an email when they are ready.`
       : !waiting && data.items.some(i => i.category === 'input_needed' && !['applied', 'verified', 'dismissed'].includes(i.status)) ? 'The recommendations below need a few words from you first: type them in the box and press "Write the draft with Claude".' : '');
     $('allNote').textContent = note; $('allNote').hidden = !note;
     // Bulk review (Super Admins).
     const ready = data.items.filter(i => i.status === 'awaiting_approval' && i.fix && !(i.fix.needsGithub && !i.fix.githubReady));
     $('reviewBox').hidden = !sup || ready.length < 2;
-    $('reviewList').innerHTML = ready.map(i => `<label class="aif-rv"><input type="checkbox" data-sel="${esc(i.id)}" /><span><b>${esc(i.title)}</b><br><span class="muted">${esc(i.fix.label)}${i.fix.factual ? ' · ⚠️ check the facts' : ''}</span> · <a href="#fix-${esc(i.id.replace(/[^\w-]/g, '_'))}">see it</a></span></label>`).join('');
+    $('reviewList').innerHTML = ready.map(i => `<label class="aif-rv"><input type="checkbox" data-sel="${esc(i.id)}" /><span><b>${esc(i.title)}</b><br><span class="muted">${esc(i.fix.label)}${i.fix.factual ? ' · check the facts' : ''}</span> · <a href="#fix-${esc(i.id.replace(/[^\w-]/g, '_'))}">see it</a></span></label>`).join('');
     const sec = (cat, title, sub) => { const list = data.items.filter(i => i.category === cat && i.status !== 'dismissed'); return list.length ? `<section class="aif-sec"><h2>${title} (${list.length})</h2><p class="aif-sub">${sub}</p>${list.map(itemHtml).join('')}</section>` : ''; };
     const dismissed = data.items.filter(i => i.status === 'dismissed');
     $('list').innerHTML = (data.items.length ? '' : '<section class="aif-card"><p>No recommendations right now. They appear here when Analytics finds something.</p></section>')
@@ -240,7 +240,7 @@ import AiTabs from '../../../components/admin/AiTabs.astro';
     e.preventDefault();
     const types = [...document.querySelectorAll('[data-group]:checked')].map(x => x.dataset.group);
     $('allDlg').close();
-    batchNote = '⏳ Sending the fixes to Claude…'; $('allNote').textContent = batchNote; $('allNote').hidden = false;
+    batchNote = 'Sending the fixes to Claude…'; $('allNote').textContent = batchNote; $('allNote').hidden = false;
     try {
       const d = await api('/api/admin/ai', { action: 'prepare_all', types });
       batchNote = d.sent ? `✓ Received: ${d.sent} fix${d.sent === 1 ? '' : 'es'} sent to Claude (about ${usd(d.cost)}, half price). Results arrive within 24 hours; you'll get an email, then check and apply them here.`

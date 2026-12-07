@@ -142,7 +142,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     try {
       const d = await api('/api/admin/commentary');
       $('nowState').textContent = d.settings.enabled ? (STATE[d.state] || d.state) : 'Switched off';
-      $('nowMatch').textContent = d.fixture ? `${d.fixture.home_team} vs ${d.fixture.away_team}` : '–';
+      $('nowMatch').textContent = d.fixture ? `${d.fixture.home_team} VS ${d.fixture.away_team}` : '–';
       $('nowListeners').textContent = d.listeners;
       $('nowPeak').textContent = d.peak;
       $('delivery').textContent = DELIVERY[d.delivery] + (d.relayConfigured || d.delivery === 'partner-page' ? '' : ' (The relay needs PARTNER_ORIGIN_STREAM_URL on the server.)');

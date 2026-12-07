@@ -12,7 +12,7 @@ export async function onRequestGet({ request, env }) {
   const list = await listFor(env.DB, null);
   const ids = [...new Set(list.map(x => x.eventId))];
   const names = {};
-  for (const id of ids.slice(0, 40)) { const e = await env.DB.prepare(`SELECT home_team, away_team, event_date FROM events WHERE id = ?`).bind(id).first(); if (e) names[id] = { label: `${e.home_team} v ${e.away_team}`, date: e.event_date }; }
+  for (const id of ids.slice(0, 40)) { const e = await env.DB.prepare(`SELECT home_team, away_team, event_date FROM events WHERE id = ?`).bind(id).first(); if (e) names[id] = { label: `${e.home_team} VS ${e.away_team}`, date: e.event_date }; }
   return json({ accreditations: list.map(x => ({ ...x, phone: undefined, match: names[x.eventId] || null })) });
 }
 export async function onRequestPost({ request, env }) {

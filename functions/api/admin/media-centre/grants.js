@@ -22,7 +22,7 @@ export async function onRequestPost({ request, env }) {
   const e = await db.prepare(`SELECT id, home_team, away_team FROM events WHERE id = ?`).bind(String(b.eventId || '')).first();
   const u = await db.prepare(`SELECT id, full_name, login_id FROM mc_users WHERE id = ?`).bind(String(b.userId || '')).first();
   if (!e || !u) return json({ error: 'Choose the match and the person.' }, 400);
-  const label = `${u.full_name} (${u.login_id}) · ${e.home_team} v ${e.away_team}`;
+  const label = `${u.full_name} (${u.login_id}) · ${e.home_team} VS ${e.away_team}`;
   if (b.action === 'grant') await db.prepare(`INSERT OR IGNORE INTO mc_live_grants (event_id, user_id, granted_by, granted_at) VALUES (?, ?, ?, ?)`).bind(e.id, u.id, admin.email || admin.name, new Date().toISOString()).run();
   else if (b.action === 'revoke') await db.prepare(`DELETE FROM mc_live_grants WHERE event_id = ? AND user_id = ?`).bind(e.id, u.id).run();
   else return json({ error: 'Unknown action.' }, 400);

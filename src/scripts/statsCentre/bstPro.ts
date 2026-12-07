@@ -82,7 +82,7 @@ export async function halfTimeView(c: Ctx, id: string) {
   const fo = h1('lobi', 'foul'), cards = h1('lobi', 'cards');
   if (fo || cards) pts.push(`Discipline: ${fo} foul${fo === 1 ? '' : 's'}, ${cards} card${cards === 1 ? '' : 's'}.`);
   const key = d.events.filter((e: any) => !e.deleted && e.period === '1H' && ['goal', 'yellow_card', 'red_card', 'substitution', 'injury'].includes(e.type)).sort((a: any, b: any) => a.minute - b.minute);
-  const LAB: Record<string, string> = { goal: '⚽ Goal', yellow_card: '🟨 Yellow', red_card: '🟥 Red', substitution: '🔁 Sub', injury: '✚ Injury' };
+  const LAB: Record<string, string> = { goal: 'Goal', yellow_card: 'Yellow', red_card: 'Red', substitution: 'Sub', injury: 'Injury' };
   // Momentum (1st half only)
   const a1 = blocks.map(b => Number(d.grid.lobi.offence_attack['1H'][b] || 0)), f1 = blocks.map(b => Number(d.grid.opponent?.offence_attack?.['1H']?.[b] || 0));
   const mx = Math.max(1, ...a1, ...f1), Wd = 600, Hd = 80, st = Wd / Math.max(1, blocks.length - 1);

@@ -175,7 +175,7 @@ collections:
         file: "src/data/promo.json"
         fields:
           - {label: "Show the promo bar", name: "enabled", widget: "boolean", default: false}
-          - {label: "Text (keep it short)", name: "text", widget: "string", hint: "e.g. Tickets on sale: Lobi Stars vs Kada Warriors"}
+          - {label: "Text (keep it short)", name: "text", widget: "string", hint: "e.g. Tickets on sale: Lobi Stars VS Kada Warriors"}
           - {label: "Link text (optional)", name: "linkText", widget: "string", required: false, hint: "e.g. Buy now"}
           - {label: "Link address (optional)", name: "url", widget: "string", required: false, hint: "e.g. /tickets/ or a full https:// address"}
           - {label: "Show from (optional, Nigerian time)", name: "start", widget: "datetime", required: false, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm"}

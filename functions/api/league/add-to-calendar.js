@@ -25,7 +25,7 @@ export async function onRequestGet({ request, env }) {
     const comp = f.competition?.name || f.competition?.short_name || '';
     const q = new URLSearchParams({
       action: 'TEMPLATE',
-      text: `${f.home.name} vs ${f.away.name}`,
+      text: `${f.home.name} VS ${f.away.name}`,
       dates: `${stamp(start)}/${stamp(start + 2 * 3600e3)}`,
       details: `${comp}${f.matchday ? `, Matchday ${f.matchday}` : ''}. Kick-off times are Nigerian time. Tickets and fixtures: ${url.origin}/fixtures/`,
       location: f.venue?.name || '',

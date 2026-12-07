@@ -64,7 +64,7 @@ export async function fulfillOrder(env, order, waitUntil, { email = true } = {})
   const sendConfirmation = () =>
     sendEmail(env, {
       to: order.buyer_email,
-      subject: `Your Lobi Stars tickets -- ${eventRow.home_team} vs ${eventRow.away_team}`,
+      subject: `Your Lobi Stars tickets -- ${eventRow.home_team} VS ${eventRow.away_team}`,
       html: ticketEmailHtml({ order, event: eventRow, tickets }),
     }).catch(err => console.error('Ticket email failed:', err));
 

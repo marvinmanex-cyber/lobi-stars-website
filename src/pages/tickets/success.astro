@@ -220,7 +220,7 @@ import TicketsView from '../../components/tickets/TicketsView.astro';
     const tierPriceKobo = data.order.totalKobo / data.order.quantity;
 
     document.getElementById('summary').textContent =
-      `${ev.home_team} vs ${ev.away_team} — ${tierLabel} × ${data.order.quantity} — Order ${data.order.id}`;
+      `${ev.home_team} VS ${ev.away_team} — ${tierLabel} × ${data.order.quantity} — Order ${data.order.id}`;
 
     const list = document.getElementById('ticket-list');
     data.tickets.forEach((ticketId, i) => {

@@ -24,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
           style="width:100%;padding:14px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:var(--d3);color:var(--white);font-size:18px;font-family:monospace;"/>
       </div>
 
-      <button id="camera-toggle" class="btn-o" style="width:100%;margin-bottom:16px;">📷 Use Camera Instead</button>
+      <button id="camera-toggle" class="btn-o" style="width:100%;margin-bottom:16px;">Use Camera Instead</button>
       <div id="camera-box" style="display:none;margin-bottom:16px;"></div>
 
       <div id="result" style="display:none;padding:28px;border-radius:10px;text-align:center;">
@@ -99,7 +99,7 @@ import Layout from '../layouts/Layout.astro';
     }
     ticketInput.value = '';
     result.style.display = 'block';
-    resultIcon.textContent = '⏳';
+    resultIcon.textContent = '…';
     resultTitle.textContent = 'Checking...';
     resultDetail.textContent = '';
     result.style.background = 'rgba(255,255,255,.05)';
@@ -124,23 +124,23 @@ import Layout from '../layouts/Layout.astro';
         scanCount++;
         scanCountEl.textContent = `${scanCount} ticket${scanCount === 1 ? '' : 's'} scanned this session`;
         result.style.background = 'rgba(76,175,80,.15)';
-        resultIcon.textContent = '✅';
+        resultIcon.textContent = '✓';
         // ADULT or CHILD (family bundle): staff may ask for proof of a child's age.
         const child = data.ticketType === 'child';
         resultTitle.textContent = child ? 'VALID: ADMIT CHILD' : 'VALID: ADMIT ADULT';
         // Plain text only: the buyer's name is typed by the buyer.
-        resultDetail.replaceChildren(child ? 'CHILD ticket: check age if unsure.' : 'ADULT ticket', document.createElement('br'), `${data.ticket.buyer_name} · ${({ VIP: 'VIP Sitting', Premium: 'Grand Stand', Regular: 'Popular Stand' })[data.ticket.tier] || data.ticket.tier}`, document.createElement('br'), `${data.ticket.home_team} vs ${data.ticket.away_team}`);
+        resultDetail.replaceChildren(child ? 'CHILD ticket: check age if unsure.' : 'ADULT ticket', document.createElement('br'), `${data.ticket.buyer_name} · ${({ VIP: 'VIP Sitting', Premium: 'Grand Stand', Regular: 'Popular Stand' })[data.ticket.tier] || data.ticket.tier}`, document.createElement('br'), `${data.ticket.home_team} VS ${data.ticket.away_team}`);
       } else {
         // Amber for a ticket to another match, red for everything else.
         const wrong = data.code === 'wrong_match';
         result.style.background = wrong ? 'rgba(245,158,11,.22)' : 'rgba(212,32,43,.15)';
-        resultIcon.textContent = wrong ? '⚠️' : '⛔';
+        resultIcon.textContent = wrong ? '!' : '✕';
         resultTitle.textContent = wrong ? 'WRONG MATCH' : data.code === 'used' ? 'ALREADY USED' : 'DO NOT ADMIT';
         resultDetail.textContent = data.reason || 'Invalid ticket';
       }
     } catch (err) {
       result.style.background = 'rgba(212,32,43,.15)';
-      resultIcon.textContent = '⚠️';
+      resultIcon.textContent = '!';
       resultTitle.textContent = 'Connection Error';
       resultDetail.textContent = 'Check your network and try again.';
     }
@@ -164,7 +164,7 @@ import Layout from '../layouts/Layout.astro';
   const loadJsQR = () => window.jsQR ? Promise.resolve() : new Promise((ok, fail) => { const sc = document.createElement('script'); sc.src = '/vendor/jsqr-1.4.0.min.js'; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); });
   function stopCam() {
     clearTimeout(loop); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
-    cameraBox.style.display = 'none'; cameraBox.innerHTML = ''; cameraToggle.textContent = '📷 Use Camera Instead';
+    cameraBox.style.display = 'none'; cameraBox.innerHTML = ''; cameraToggle.textContent = 'Use Camera Instead';
   }
   async function readFrame(v) {
     const w = v.videoWidth, h = v.videoHeight; if (!w || v.readyState < 2) return null;
@@ -182,7 +182,7 @@ import Layout from '../layouts/Layout.astro';
       stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' } } });
       cameraBox.style.display = 'block';
       cameraBox.innerHTML = '<video playsinline muted autoplay style="width:100%;aspect-ratio:1/1;object-fit:cover;background:#000;border-radius:10px;display:block"></video>';
-      cameraToggle.textContent = '⌨️ Use Keyboard/Scanner Instead';
+      cameraToggle.textContent = 'Use Keyboard/Scanner Instead';
       const v = cameraBox.querySelector('video'); v.muted = true; v.srcObject = stream; await v.play().catch(() => {});
       if (window.BarcodeDetector) { try { if ((await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; } }
       if (!detector) await loadJsQR();

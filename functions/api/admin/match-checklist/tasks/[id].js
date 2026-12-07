@@ -19,7 +19,7 @@ export async function onRequestGet({ request, env, params }) {
   return json({
     task: { id: t.id, title: t.title, status: t.status, statusLabel: STATUS_LABEL[t.status], phase: t.phase, due_at: t.due_at },
     checklist: { id: t.checklist_id, status: t.checklist_status },
-    headline: match.away ? `${match.home} vs ${match.away}` : match.home,
+    headline: match.away ? `${match.home} VS ${match.away}` : match.home,
     link,
     me: { isSuper: superAdmin, readOnly: readOnlyRole(admin), name: admin.name },
   });

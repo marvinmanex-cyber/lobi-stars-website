@@ -70,10 +70,10 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     rows = rows.concat(d.log);
     const cls = r => /export|backup/.test(r.action) ? 'export' : /delete|remove|disabled/.test(r.action) ? 'delete' : r.category === 'security' ? 'security' : '';
     $('log').innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th><th>From</th></tr></thead><tbody>` +
-      rows.map(r => `<tr${r.emergency ? ' class="emerg"' : ''}><td>${esc(when(r.ts))}</td><td>${r.emergency ? '<span class="emtag">🚨 Emergency account</span><br>' : ''}${esc(r.staff_name)}</td>` +
+      rows.map(r => `<tr${r.emergency ? ' class="emerg"' : ''}><td>${esc(when(r.ts))}</td><td>${r.emergency ? '<span class="emtag">Emergency account</span><br>' : ''}${esc(r.staff_name)}</td>` +
         `<td><span class="act ${cls(r)}">${esc(r.action.replace(/[_.]/g, ' '))}</span><br><small>${esc(d.categories[r.category] || '')}</small></td><td>${esc(r.detail)}</td>` +
         `<td>${r.device ? esc(r.device) : '<small>—</small>'}${r.location ? `<br><small>${esc(r.location)}</small>` : ''}${d.showIp && r.ip ? `<br><small>${esc(r.ip)}</small>` : ''}</td></tr>`).join('') +
-      '</tbody></table>' : '<div class="empty-state"><b>📜</b><p>Nothing found.</p></div>';
+      '</tbody></table>' : '<div class="empty-state"><p>Nothing found.</p></div>';
     $('older').hidden = !d.more;
     offset = d.offset + d.log.length;
   }

@@ -14,10 +14,10 @@ type Item = { id: string; label: string; href: string; perm: string; ext?: boole
 type Cat = { id: string; icon: string; label: string; color: string; items: Item[] };
 const CMS = '/admin/#/collections';
 const CATEGORIES: Cat[] = [
-  { id: 'overview', icon: '🏠', label: 'Overview', color: '#E31E24', items: [
+  { id: 'overview', icon: '', label: 'Overview', color: '#E31E24', items: [
     { id: 'dashboard', label: 'Dashboard', href: '/admin/dashboard/', perm: '' },
   ] },
-  { id: 'matchday', icon: '⚽', label: 'Matchday', color: '#10B981', items: [
+  { id: 'matchday', icon: '', label: 'Matchday', color: '#10B981', items: [
     { id: 'matches', label: 'Match Tickets & Settings', href: '/admin/matches/', perm: 'matchday.fixtures.edit|commerce.tickets.manage|broadcast.commentary.manage|matchday.live_control', hint: 'Ticket prices, commentary and sale settings per match (dates and results: League)' },
     { id: 'match-centre', label: 'Live Match Control', href: '/admin/match-centre/', perm: 'matchday.live_control|matchday.squad.edit|matchday.stats.edit|matchday.live_updates|broadcast.watch_live.edit|matchday.fixtures.edit|matchday.motm.manage', hint: 'Kick-off, score, squad, Man of the Match, stats, streams, content checklist' },
     { id: 'motm-sponsor', label: 'Man of the Match Sponsor', href: '/admin/man-of-the-match/', perm: 'squad.approve', hint: 'Super Admins: the sponsor on the Man of the Match page and announcement cards' },
@@ -38,7 +38,7 @@ const CATEGORIES: Cat[] = [
     { id: 'commentary', label: 'Live Commentary', href: '/admin/commentary/', perm: 'broadcast.commentary.manage|settings.commentary' },
     { id: 'fan-alerts', label: 'Fan Match Alerts', href: '/admin/fan-alerts/', perm: 'matchday.live_updates', hint: 'Phone notifications for fans: radio show, kick-off, goals, full time' },
   ] },
-  { id: 'league', icon: '🏆', label: 'League', color: '#F59E0B', items: [
+  { id: 'league', icon: '', label: 'League', color: '#F59E0B', items: [
     { id: 'league', label: 'League Dashboard', href: '/admin/league/', perm: 'matchday.fixtures.edit|matchday.live_control', hint: 'Next match, results due, data warnings, table summary' },
     { id: 'league-fixtures', label: 'Fixtures', href: '/admin/league/fixtures/', perm: 'matchday.fixtures.edit|matchday.live_control', hint: 'Dates, times, venues, postpone and reschedule' },
     { id: 'league-results', label: 'Results', href: '/admin/league/results/', perm: 'matchday.fixtures.edit|matchday.live_control', hint: 'Enter scores matchday by matchday; Live mode for the pitch side' },
@@ -49,7 +49,7 @@ const CATEGORIES: Cat[] = [
     { id: 'score-unmatched', label: 'Unmatched Team Names', href: '/admin/scores/unmatched/', perm: 'matchday.scores', hint: 'Team names in score reports that match no team: link them once' },
     { id: 'league-audit', label: 'League History', href: '/admin/league/audit/', perm: 'matchday.fixtures.edit|matchday.live_control', hint: 'Every change, who and when; undo a mistake' },
   ] },
-  { id: 'content', icon: '📰', label: 'Content', color: '#0EA5E9', items: [
+  { id: 'content', icon: '', label: 'Content', color: '#0EA5E9', items: [
     { id: 'news', label: 'News & Articles', href: '/admin/news/', perm: 'content.news.edit|content.news.publish|content.team_news.edit', hint: 'Including Team News' },
     { id: 'awards', label: 'Fan Awards', href: '/admin/awards/', perm: 'content.club_pages.edit', hint: 'Goal / Player of the Month, Player of the Season' },
     { id: 'cms-players', label: 'Squad & Players', href: `${CMS}/players`, perm: 'content.club_pages.edit|matchday.squad.edit', ext: true },
@@ -58,24 +58,24 @@ const CATEGORIES: Cat[] = [
     { id: 'cms-club', label: 'Club Pages', href: `${CMS}/settings/entries/history`, perm: 'content.club_pages.edit', ext: true, hint: 'History, Honours, Stadium, Fan Clubs' },
     { id: 'cms', label: 'Content CMS (everything)', href: '/admin/', perm: 'commerce.hospitality.manage|commerce.personalisation.manage|commerce.shop.manage|content.club_pages.edit|content.gallery.edit|content.news.edit|content.news.publish|content.team_news.edit|content.videos.edit|fans.members.manage|matchday.predict.manage|matchday.squad.edit|media.upload|partners.manage|settings.promo_bar|settings.site|settings.social_links', ext: true },
   ] },
-  { id: 'media-centre', icon: '🎙️', label: 'Media Centre', color: '#4C76B2', items: [
+  { id: 'media-centre', icon: '', label: 'Media Centre', color: '#4C76B2', items: [
     { id: 'media-approvals', label: 'Approval Queue', href: '/admin/media-centre/approvals/', perm: 'media.centre.manage', badge: 'mediaApprovals', hint: 'Super Admins: approve, edit, return or reject what the media staff send from the Media Centre' },
     { id: 'media-users', label: 'Users & settings', href: '/admin/media-centre/', perm: 'media.centre.manage', hint: 'Create Media Centre users, reset passwords, Login IDs, news categories, deadlines' },
     { id: 'media-activity', label: 'Activity log', href: '/admin/media-centre/activity/', perm: 'media.centre.manage', hint: 'Everything done in the Media Centre (cannot be changed or deleted); CSV download' },
     { id: 'media-open', label: 'Open the Media Centre', href: '/media-centre/', perm: 'media.centre.manage', ext: true, hint: 'The separate page the media staff sign in to' },
   ] },
-  { id: 'stats-centre', icon: '📊', label: 'Statistics Center', color: '#1C3F7A', items: [
+  { id: 'stats-centre', icon: '', label: 'Statistics Center', color: '#1C3F7A', items: [
     { id: 'stats-users', label: 'Statisticians & activity', href: '/admin/stats-centre/', perm: 'stats.centre.manage', hint: 'Create statistician accounts, reset passwords, who may publish, and everything done in the Statistics Center' },
     { id: 'stats-open', label: 'Open the Statistics Center', href: '/staff/statistics-center/', perm: 'stats.centre.manage', ext: true, hint: 'The separate page where match statistics are recorded (sign in with your Super Admin email)' },
   ] },
-  { id: 'rewards', icon: '⭐', label: 'Rewards', color: '#C9A227', items: [
+  { id: 'rewards', icon: '', label: 'Rewards', color: '#C9A227', items: [
     { id: 'rewards', label: 'Lobi Stars Rewards', href: '/admin/rewards/', perm: 'rewards.settings|rewards.catalogue|rewards.members.view|rewards.points.adjust|rewards.fulfilment', hint: 'Star Points: settings, members, adjust points, launch switch' },
     { id: 'rewards-catalogue', label: 'Rewards Catalogue', href: '/admin/rewards/catalogue/', perm: 'rewards.catalogue', hint: 'What fans can redeem: points, stock, limits' },
     { id: 'rewards-terms', label: 'Rewards Terms', href: '/admin/rewards/terms/', perm: 'rewards.settings', hint: 'Change the Lobi Stars Rewards Terms at any time' },
     { id: 'rewards-fulfilment', label: 'Fulfilment & Vouchers', href: '/admin/rewards/fulfilment/', perm: 'rewards.fulfilment', hint: 'Experiences and items to arrange; check a voucher code' },
     { id: 'rewards-analytics', label: 'Rewards Reports', href: '/admin/rewards/analytics/', perm: 'analytics.view_all|rewards.settings', hint: 'Charts, checks for suspicious accounts, Excel download' },
   ] },
-  { id: 'fans', icon: '👥', label: 'Fans & Inbox', color: '#8B5CF6', items: [
+  { id: 'fans', icon: '', label: 'Fans & Inbox', color: '#8B5CF6', items: [
     { id: 'inbox', label: 'Inbox', href: '/admin/inbox/', perm: 'fans.inbox.read', hint: 'Read and reply to contact, sponsorship and hospitality messages' },
     { id: 'newsletter', label: 'Newsletter', href: '/admin/newsletter/', perm: 'fans.newsletter.manage', hint: 'Write and send the weekly newsletter' },
     { id: 'fans', label: 'Fan Database', href: '/admin/fans/', perm: 'fans.database.view|fans.accounts.view' },
@@ -85,7 +85,7 @@ const CATEGORIES: Cat[] = [
     { id: 'fans-duplicates', label: 'Possible Duplicates', href: '/admin/fans/duplicates/', perm: 'fans.accounts.edit' },
     { id: 'members', label: 'Members', href: '/admin/members/', perm: 'fans.members.manage|fans.accounts.view' },
   ] },
-  { id: 'commerce', icon: '🛒', label: 'Commerce', color: '#F97316', items: [
+  { id: 'commerce', icon: '', label: 'Commerce', color: '#F97316', items: [
     { id: 'tickets', label: 'Match Tickets', href: '/admin/tickets/', perm: 'commerce.tickets.manage', hint: 'Prices, capacity, sale times and on/off per home match; orders, refunds, sales' },
     { id: 'ticket-sales', label: 'Ticket Sales (live)', href: '/admin/tickets/sales/', perm: 'commerce.tickets.manage', hint: 'Live dashboard: money raised, tickets by stand, every home match, where buyers came from' },
     { id: 'ticket-discounts', label: 'Ticket Discounts', href: '/admin/tickets/discounts/', perm: 'commerce.tickets.manage', hint: 'Group, early-bird and family bundle discounts: on/off, percents, dates, limits, report' },
@@ -99,7 +99,7 @@ const CATEGORIES: Cat[] = [
     { id: 'cms-hospitality', label: 'Hospitality Packages', href: `${CMS}/settings/entries/hospitality`, perm: 'commerce.hospitality.manage', ext: true },
     { id: 'cms-membership', label: 'Membership Settings', href: `${CMS}/settings/entries/membership`, perm: 'fans.members.manage', ext: true },
   ] },
-  { id: 'partners', icon: '🤝', label: 'Partners', color: '#14B8A6', items: [
+  { id: 'partners', icon: '', label: 'Partners', color: '#14B8A6', items: [
     { id: 'partners', label: 'Partners & Open Categories', href: '/admin/partners/', perm: 'partners.manage|partners.reports' },
     { id: 'inbox-sponsorship', label: 'Sponsorship Enquiries', href: '/admin/inbox/?source=sponsorship', perm: 'partners.enquiries' },
     { id: 'newsletter-sponsors', label: 'Newsletter Sponsor Adverts', href: '/admin/newsletter/?tab=sponsors', perm: 'partners.manage', hint: 'Sponsor logos, links and adverts in the newsletter' },
@@ -107,13 +107,13 @@ const CATEGORIES: Cat[] = [
     { id: 'analytics-partners', label: 'Partner Reports', href: '/admin/analytics/#sec-partners', perm: 'analytics.partners|analytics.view_all' },
     { id: 'cms-partners', label: 'Partner Profiles', href: `${CMS}/partners`, perm: 'partners.manage|media.upload', ext: true },
   ] },
-  { id: 'analytics', icon: '📊', label: 'Analytics', color: '#EC4899', items: [
+  { id: 'analytics', icon: '', label: 'Analytics', color: '#EC4899', items: [
     { id: 'analytics', label: 'Traffic & Engagement', href: '/admin/analytics/', perm: 'analytics.view_all' },
     { id: 'contact-sources', label: 'Contact Sources', href: '/admin/contact-sources/', perm: 'analytics.view_all' },
     { id: 'analytics-matchday', label: 'Matchday Analytics', href: '/admin/analytics/#sec-matchday', perm: 'analytics.view_all' },
     { id: 'analytics-commentary', label: 'Commentary / Broadcast Report', href: '/admin/analytics/#sec-commentary', perm: 'analytics.broadcast|analytics.view_all' },
   ] },
-  { id: 'settings', icon: '⚙️', label: 'Settings', color: '#64748B', items: [
+  { id: 'settings', icon: '', label: 'Settings', color: '#64748B', items: [
     { id: 'cms-site', label: 'Site Settings & Social Links', href: `${CMS}/settings/entries/site`, perm: 'settings.site|settings.social_links', ext: true },
     { id: 'cms-promo', label: 'Promo Bar', href: `${CMS}/settings/entries/promo`, perm: 'settings.promo_bar', ext: true },
     { id: 'commentary-settings', label: 'Commentary & Stream Settings', href: '/admin/commentary/', perm: 'settings.commentary|broadcast.commentary.manage' },
@@ -125,9 +125,9 @@ const CATEGORIES: Cat[] = [
     { id: 'export-log', label: 'Export Log', href: '/admin/fans/#exportLog', perm: 'logs.view|fans.export' },
     { id: 'activity', label: 'Activity Log', href: '/admin/activity/', perm: 'logs.view' },
     { id: 'squad-portal', label: 'Squad & Staff Data Portal', href: '/admin/squad-portal/', perm: 'squad.portal.manage', hint: 'The private portal link (copy and send), its login, on/off, sessions and season (Super Admins only)' },
-    { id: 'health', label: '🩺 Website Health', href: '/admin/health/', perm: 'website.health', hint: 'Finds problems anywhere on the website and explains how to fix them (Super Admins only)' },
-    { id: 'seo', label: '🔎 SEO Scanner', href: '/admin/seo/', perm: 'seo.scanner', hint: 'How the website does on Google, what to improve, and fixes (Super Admins only)' },
-    { id: 'ai-fix', label: '🤖 AI Fix', href: '/admin/ai/', perm: 'ai.fix|ai.prepare', hint: 'Claude prepares fixes for the Analytics recommendations; a Super Admin applies them. Fix history and results' },
+    { id: 'health', label: 'Website Health', href: '/admin/health/', perm: 'website.health', hint: 'Finds problems anywhere on the website and explains how to fix them (Super Admins only)' },
+    { id: 'seo', label: 'SEO Scanner', href: '/admin/seo/', perm: 'seo.scanner', hint: 'How the website does on Google, what to improve, and fixes (Super Admins only)' },
+    { id: 'ai-fix', label: 'AI Fix', href: '/admin/ai/', perm: 'ai.fix|ai.prepare', hint: 'Claude prepares fixes for the Analytics recommendations; a Super Admin applies them. Fix history and results' },
     { id: 'ai-settings', label: 'AI Settings', href: '/admin/ai/settings/', perm: 'ai.fix', hint: 'Monthly AI budget, spend, models and Test connection (Super Admins only)' },
     { id: 'backup', label: 'Data Backup', href: '/admin/backup/', perm: 'staff.manage', hint: 'Download a copy of all website data (Super Admin)' },
   ] },
@@ -153,7 +153,7 @@ const showBack = here !== '/admin/dashboard/';
     <nav class="ash-nav">
       {CATEGORIES.map(c => (
         <section class="ash-cat" data-cat={c.id} style={`--cat:${c.color}`} hidden>
-          <h2 class="ash-cat-h"><span class="ash-ico" aria-hidden="true">{c.icon}</span><span class="ash-cat-t">{c.label}</span></h2>
+          <h2 class="ash-cat-h"><span class="ash-ico" aria-hidden="true">{c.label.charAt(0)}</span><span class="ash-cat-t">{c.label}</span></h2>
           <ul>
             {/* Each menu item opens in its own browser tab (the same tab again on the next click), so this page stays open. */}
             {c.items.map(i => (
@@ -182,11 +182,11 @@ const showBack = here !== '/admin/dashboard/';
       <div class="ash-results" id="ashResults" hidden></div>
     </form>
     <div class="ash-bell-wrap">
-      <button type="button" class="ash-bell" id="ashBell" aria-label="Notifications" aria-expanded="false">🔔<span class="ash-badge" id="ashBadge" hidden></span></button>
+      <button type="button" class="ash-bell" id="ashBell" aria-label="Notifications" aria-expanded="false">Alerts<span class="ash-badge" id="ashBadge" hidden></span></button>
       <div class="ash-notes" id="ashNotes" hidden><p class="ash-empty">No new notifications.</p></div>
     </div>
     <a class="ash-user" href="/admin/account/" title="My account: password and two-step login"><span class="ash-name" id="ashName"></span><span class="ash-role" id="ashRole"></span></a>
-    <button type="button" class="ash-theme" id="ashTheme" aria-label="Switch to dark mode" title="Dark / light mode">🌙</button>
+    <button type="button" class="ash-theme" id="ashTheme" aria-label="Switch to dark mode" title="Dark / light mode">Dark</button>
     <button type="button" class="ash-out" id="anOut">Log out</button>
   </header>
 </div>
@@ -240,7 +240,7 @@ const showBack = here !== '/admin/dashboard/';
   body.admin-dark .muted { color: var(--a-muted); }
   body.admin-dark .btn-o { color: var(--a-ink); border-color: var(--a-line); }
   body.admin-dark input, body.admin-dark select, body.admin-dark textarea { background: var(--a-soft); color: var(--a-ink); border-color: var(--a-line); }
-  .ash-theme { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--d4); background: #fff; cursor: pointer; font-size: 17px; flex-shrink: 0; }
+  .ash-theme { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--d4); background: #fff; cursor: pointer; font: 700 13px/1 'Barlow', sans-serif; flex-shrink: 0; }
 
   /* ── Tables: zebra rows, sticky headers, hover ── */
   body.admin-body .admin-main table { border-collapse: separate; border-spacing: 0; }
@@ -288,7 +288,7 @@ const showBack = here !== '/admin/dashboard/';
   .ash-nav { flex: 1; overflow-y: auto; padding: 8px 0 16px; scrollbar-width: thin; }
   .ash-cat { padding: 6px 10px; }
   .ash-cat-h { display: flex; align-items: center; gap: 10px; margin: 8px 6px 4px; font: 700 12px/1 'Barlow Condensed', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,.6); white-space: nowrap; }
-  .ash-ico { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--cat) 22%, transparent); font-size: 15px; flex-shrink: 0; }
+  .ash-ico { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--cat) 22%, transparent); font: 800 14px/1 'Barlow', sans-serif; flex-shrink: 0; }
   .ash-cat ul { list-style: none; margin: 0; padding: 0; }
   .ash-cat a { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; margin: 1px 0; border-radius: 9px; color: rgba(255,255,255,.82); text-decoration: none; font: 600 14px/1.25 'Barlow', sans-serif; white-space: nowrap; }
   .ash-cat a:hover { background: rgba(255,255,255,.07); color: #fff; }
@@ -324,7 +324,7 @@ const showBack = here !== '/admin/dashboard/';
   .ash-rtype { display: inline-block; font: 700 10px/1 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; margin-right: 6px; color: #fff; vertical-align: 1px; }
   .ash-empty { margin: 0; padding: 12px; color: var(--lt); font-size: 14px; }
   .ash-bell-wrap { position: relative; }
-  .ash-bell { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--d4); background: #fff; cursor: pointer; font-size: 17px; }
+  .ash-bell { position: relative; min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--d4); background: #fff; cursor: pointer; font: 700 13px/1 'Barlow', sans-serif; }
   .ash-nbadge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--red); color: #fff; font: 700 11px/20px 'Barlow', sans-serif; text-align: center; }
   .ash-badge { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font: 700 11px/19px 'Barlow', sans-serif; }
   .ash-user { display: flex; flex-direction: column; line-height: 1.2; text-align: right; min-width: 0; }
@@ -477,14 +477,14 @@ const showBack = here !== '/admin/dashboard/';
     if (d.admin.twoStepDue && !location.pathname.startsWith('/admin/account')) {
       const n = document.createElement('a');
       n.className = 'ash-denied ash-due'; n.href = '/admin/account/'; n.setAttribute('role', 'alert');
-      n.textContent = `🔐 The club requires two-step login. Please turn it on by ${new Date(d.admin.twoStepDue).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} (My account, 2 minutes) →`;
+      n.textContent = `The club requires two-step login. Please turn it on by ${new Date(d.admin.twoStepDue).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} (My account, 2 minutes) →`;
       document.querySelector('.ash')?.parentElement?.insertBefore(n, document.querySelector('.ash')!.nextSibling);
     }
     // AI Fix: this month's AI budget is used up (Super Admins only).
     if (d.admin.aiBudgetReached) {
       const n = document.createElement('a');
       n.className = 'ash-denied ash-due'; n.href = '/admin/ai/settings/'; n.setAttribute('role', 'status');
-      n.textContent = '🤖 Monthly AI budget reached: AI Fix is paused until next month. Raise the limit in AI Settings →';
+      n.textContent = 'Monthly AI budget reached: AI Fix is paused until next month. Raise the limit in AI Settings →';
       document.querySelector('.ash')?.parentElement?.insertBefore(n, document.querySelector('.ash')!.nextSibling);
     }
   }).catch(() => {});
@@ -534,7 +534,7 @@ const showBack = here !== '/admin/dashboard/';
     $('ashBadge').hidden = !total; $('ashBadge').textContent = String(total);
     $('ashNotes').innerHTML = total
       ? serverNotes.map((n: any) => `<a href="${esc(n.href)}">${esc(n.icon || '•')} ${esc(n.title)}<small>${esc(n.sub || '')}</small></a>`).join('')
-      : '<p class="ash-empty">No new notifications. All clear 🎉</p>';
+      : '<p class="ash-empty">No new notifications. All clear</p>';
   }
   async function notes() {
     try {
@@ -575,8 +575,8 @@ const showBack = here !== '/admin/dashboard/';
     clearInterval(scoreBeep);
     if (!d) return;
     const t = new Date(d.since).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
-    scoreBox.innerHTML = '<b></b><p></p><div class="ash-score-acts"><a>Enter the final score</a><button type="button">Dismiss</button></div>';
-    scoreBox.querySelector('b')!.textContent = `⚠ Final score not entered: ${d.label}`;
+    scoreBox.innerHTML = '<p></p><div class="ash-score-acts"><a>Enter the final score</a><button type="button">Dismiss</button></div>';
+    scoreBox.querySelector('b')!.textContent = `Final score not entered: ${d.label}`;
     scoreBox.querySelector('p')!.textContent = `It was due by ${t}. Fans can't see the Predict & Win result until it's in. Press End Match and enter the score.${audio && audio.state === 'running' ? '' : ' Tap anywhere on the page to hear the alarm.'}`;
     (scoreBox.querySelector('a') as HTMLAnchorElement).href = `/admin/match-centre/?id=${encodeURIComponent(d.id)}`;
     scoreBox.querySelector('button')!.addEventListener('click', async () => {
@@ -619,7 +619,7 @@ const showBack = here !== '/admin/dashboard/';
   function setTheme(dark: boolean, save = true) {
     document.body.classList.toggle('admin-dark', dark);
     const b = $('ashTheme');
-    b.textContent = dark ? '☀️' : '🌙';
+    b.textContent = dark ? 'Light' : 'Dark';
     b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     if (save) try {
       localStorage.setItem('ls_admin_theme_last', dark ? 'dark' : 'light');

@@ -64,7 +64,7 @@ function jsonLd(f) {
   const iso = f.kickoff_at || f.original_kickoff_at;
   const l = toLagos(iso);
   const d = {
-    '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${f.home?.name} vs ${f.away?.name}`, sport: 'Soccer',
+    '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${f.home?.name} VS ${f.away?.name}`, sport: 'Soccer',
     startDate: `${l.date}T${l.time}:00+01:00`, eventStatus: `https://schema.org/${status}`, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: f.venue?.name || 'To be confirmed', address: postalAddress(f.venue?.name) },
     homeTeam: { '@type': 'SportsTeam', name: f.home?.name }, awayTeam: { '@type': 'SportsTeam', name: f.away?.name },
@@ -108,9 +108,9 @@ function matchCard(f, { now = Date.now(), previews = {}, featured = false } = {}
   const preview = iso ? previews[toLagos(iso).date] : null;
   if (upcoming && lobi && preview) acts.push(`<a class="lg-btn" href="/news/${esc(preview)}/">Match preview</a>`);
   if (upcoming && f.kickoff_at && !f.extra) acts.push(`<a class="lg-btn" href="/api/league/add-to-calendar?fixture=${encodeURIComponent(f.id)}" target="_blank" rel="noopener">Add to calendar</a>`);
-  if (mu) acts.push(shareAction(mu, `${f.home?.name} vs ${f.away?.name}`));
+  if (mu) acts.push(shareAction(mu, `${f.home?.name} VS ${f.away?.name}`));
   const winner = done ? (f.home_goals > f.away_goals ? f.home?.name : f.home_goals < f.away_goals ? f.away?.name : '') : '';
-  const label = done ? `${f.home?.name} ${f.home_goals}, ${f.away?.name} ${f.away_goals}${winner ? `. ${winner} won` : '. A draw'}` : `${f.home?.name} vs ${f.away?.name}`;
+  const label = done ? `${f.home?.name} ${f.home_goals}, ${f.away?.name} ${f.away_goals}${winner ? `. ${winner} won` : '. A draw'}` : `${f.home?.name} VS ${f.away?.name}`;
   return fixtureCardHtml({
     home: side(f.home), away: side(f.away), kickoff: f.kickoff_at, venue: f.venue?.name, status: f.status,
     homeGoals: f.home_goals, awayGoals: f.away_goals, matchday: f.matchday, competition: f.competition?.name || f.competition?.short_name,
@@ -244,7 +244,7 @@ ${select('upto', 'Table after', [['', 'Latest'], ...played.map(d => [d, `Matchda
   const board = (t.scoreboard || []).length ? `<section class="lg-board" aria-label="Matchday ${esc(t.scoreboard[0].matchday)} scores"><h2>Matchday ${esc(t.scoreboard[0].matchday)}</h2><ul>${t.scoreboard.map(m => {
     const score = m.homeGoals != null ? `${esc(m.homeGoals)}–${esc(m.awayGoals)}` : m.status === 'scheduled' ? esc(toLagos(m.kickoff)?.time || '') : '–';
     const tag = SB[m.status] ? `<span class="lg-board-st ${['live', 'half_time'].includes(m.status) ? 'live' : ''}">${SB[m.status]}</span>` : `<span class="lg-board-st">${esc(formatShortDate(m.kickoff || ''))}</span>`;
-    return `<li class="${m.home.isLobi || m.away.isLobi ? 'is-lobi' : ''}"><span class="h">${esc(m.home.shortName)}</span><b>${score}</b><span class="a">${esc(m.away.shortName)}</span>${tag}${m.unconfirmed ? '<span class="lg-board-st" title="Only one source so far">unconfirmed</span>' : ''}${(m.goals || []).length ? `<span class="lg-board-ev">${['home', 'away'].map(sd => `<span class="${sd === 'home' ? 'h' : 'a'}">${m.goals.filter(g => g.side === sd && g.player).map(g => `${esc(g.player)}${g.minute ? ` ${esc(g.minute)}'` : ''}${g.kind === 'pen' ? ' (pen)' : g.kind === 'og' ? ' (og)' : ''}`).join(', ')}</span>`).join('<i aria-hidden="true">⚽</i>')}</span>` : ''}</li>`;
+    return `<li class="${m.home.isLobi || m.away.isLobi ? 'is-lobi' : ''}"><span class="h">${esc(m.home.shortName)}</span><b>${score}</b><span class="a">${esc(m.away.shortName)}</span>${tag}${m.unconfirmed ? '<span class="lg-board-st" title="Only one source so far">unconfirmed</span>' : ''}${(m.goals || []).length ? `<span class="lg-board-ev">${['home', 'away'].map(sd => `<span class="${sd === 'home' ? 'h' : 'a'}">${m.goals.filter(g => g.side === sd && g.player).map(g => `${esc(g.player)}${g.minute ? ` ${esc(g.minute)}'` : ''}${g.kind === 'pen' ? ' (pen)' : g.kind === 'og' ? ' (og)' : ''}`).join(', ')}</span>`).join('<i aria-hidden="true"></i>')}</span>` : ''}</li>`;
   }).join('')}</ul></section>` : '';
   const zones = comp.zones || [];
   const zoneOf = pos => zones.find(z => pos >= z.from && pos <= z.to);

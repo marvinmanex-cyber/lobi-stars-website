@@ -88,7 +88,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         <td>${esc(who(i.submittedBy))}<br /><small class="muted">${esc(when(i.submittedAt))}</small></td>
         <td class="${i.waitingHours >= 48 ? 'old' : ''}">${esc(waited(i.waitingHours))}</td>
         <td><button class="btn-o" type="button" data-open="${esc(i.key)}">Open</button></td></tr>`).join('')
-        : '<tr><td colspan="6" class="muted">Nothing is waiting. 🎉</td></tr>';
+        : '<tr><td colspan="6" class="muted">Nothing is waiting.</td></tr>';
       updateBulk();
       const want = new URLSearchParams(location.search).get('id');
       if (want && $('detail').hidden) { const it = ITEMS.find(i => i.profileId === want); if (it) open(it); }

@@ -6,7 +6,7 @@ const day = (iso: string) => new Date(Date.parse(iso) + 3600e3).toISOString().sl
 const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 const time = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
 
-register({ path: 'calendar', label: 'Content Calendar', icon: '📅', async render(main, parts) {
+register({ path: 'calendar', label: 'Content Calendar', icon: '', async render(main, parts) {
   const start = /^\d{4}-\d{2}-\d{2}$/.test(parts[0] || '') ? parts[0] : new Date(Date.now() + 3600e3 - ((new Date(Date.now() + 3600e3).getUTCDay() + 6) % 7) * 86400e3).toISOString().slice(0, 10);
   const end = new Date(Date.parse(`${start}T00:00:00Z`) + 27 * 86400e3).toISOString().slice(0, 10);
   const d = await api(`calendar?from=${start}&to=${end}`);

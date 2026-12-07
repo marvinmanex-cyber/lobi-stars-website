@@ -63,7 +63,7 @@
     document.body.classList.toggle('has-lbar', show);
     if (!e) return;
     const f = e.info?.fixture;
-    bar.querySelector('[data-lbar-match]')!.textContent = f && mod ? `Lobi Stars vs ${mod.opponentOf(f)}` : 'Match commentary';
+    bar.querySelector('[data-lbar-match]')!.textContent = f && mod ? `Lobi Stars VS ${mod.opponentOf(f)}` : 'Match commentary';
     bar.querySelector('[data-lbar-status]')!.textContent = STATUS[e.status] || '';
     bar.classList.toggle('is-live', e.status === 'live');
     const playing = !!e.wantPlay;

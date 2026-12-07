@@ -19,7 +19,7 @@ const total = honours.reduce((n, h) => n + h.years.length, 0);
       <ul class="hn-grid">
         {honours.map(h => (
           <li class="hn-card">
-            <span class="hn-icon" aria-hidden="true">🏆</span>
+            
             <span class="hn-count">{h.years.length}<span class="sr-only"> times</span></span>
             <h2>{h.competition}</h2>
             <p class="hn-years">{h.years.join(' · ')}</p>

@@ -34,7 +34,7 @@ export async function onRequestGet({ request, env, params }) {
   const date = new Date(event.event_date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Lagos' });
   const canonical = `${url.origin}/matches/${matchSlug(event)}/live/`;
   // The title approved in the SEO Scanner wins; otherwise defaults that fit Google's limits.
-  const { title, description } = pageMeta(`/matches/${matchSlug(event)}/live/`, { title: titleDefault, description: `Matchday Live for ${event.home_team} vs ${event.away_team}, ${date}: watch live, listen to commentary, vote for Man of the Match and play Predict & Win.` });
+  const { title, description } = pageMeta(`/matches/${matchSlug(event)}/live/`, { title: titleDefault, description: `Matchday Live for ${event.home_team} VS ${event.away_team}, ${date}: watch live, listen to commentary, vote for Man of the Match and play Predict & Win.` });
   const set = v => ({ element(el) { el.setAttribute('content', v); } });
 
   // Embed the match (same shape as /api/matches/<slug>) so the page renders at once, and
@@ -45,8 +45,8 @@ export async function onRequestGet({ request, env, params }) {
     const data = { match: toPublic(m.event, m.centre), serverTime: new Date().toISOString() };
     embed = jsonScript('ssr-match', data);
   } catch { /* the page fetches it instead */ }
-  const line = `${event.home_team} vs ${event.away_team} · ${date} · ${event.venue}`;
-  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', `${url.origin}/`], ['Fixtures & Results', `${url.origin}/fixtures/`], [`${event.home_team} vs ${event.away_team}`, `${url.origin}/matches/${matchSlug(event)}/`], ['Matchday Live', canonical]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
+  const line = `${event.home_team} VS ${event.away_team} · ${date} · ${event.venue}`;
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', `${url.origin}/`], ['Fixtures & Results', `${url.origin}/fixtures/`], [`${event.home_team} VS ${event.away_team}`, `${url.origin}/matches/${matchSlug(event)}/`], ['Matchday Live', canonical]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
   const ldHtml = `<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>`;
 
   return new HTMLRewriter()
@@ -62,6 +62,6 @@ export async function onRequestGet({ request, env, params }) {
     .on('head', { element(el) { el.append(ldHtml + embed, { html: true }); } })
     // The page's main heading in the HTML itself (search engines read it without running scripts). The page script
     // redraws this area with the same heading, so there is always exactly one <h1>.
-    .on('#mlStatus', { element(el) { el.before(`<h1 class="sr-only">${escHtml(`Matchday Live: ${event.home_team} vs ${event.away_team}`)}</h1>`, { html: true }); el.setInnerContent(`Matchday Live: ${line}`); } })
+    .on('#mlStatus', { element(el) { el.before(`<h1 class="sr-only">${escHtml(`Matchday Live: ${event.home_team} VS ${event.away_team}`)}</h1>`, { html: true }); el.setInnerContent(`Matchday Live: ${line}`); } })
     .transform(new Response(shell.body, { status: 200, headers }));
 }

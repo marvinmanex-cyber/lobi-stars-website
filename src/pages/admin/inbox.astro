@@ -13,8 +13,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <div class="ib-head">
       <div><div class="stag">Fans &amp; Inbox</div><h1 class="stitle">In<span class="r">box</span></h1></div>
       <div class="ib-tools">
-        <button type="button" class="btn-o sm" id="tplBtn">📝 Templates</button>
-        <button type="button" class="btn-o sm" id="setBtn">⚙️ Email settings</button>
+        <button type="button" class="btn-o sm" id="tplBtn">Templates</button>
+        <button type="button" class="btn-o sm" id="setBtn">Email settings</button>
       </div>
     </div>
     <p class="ib-banner" id="setup" hidden></p>
@@ -32,7 +32,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       </section>
 
       <section class="ib-conv" id="conv" aria-label="Conversation">
-        <div class="empty-state ib-pick" id="pick"><b>✉️</b>Choose a conversation on the left to read it and reply.</div>
+        <div class="empty-state ib-pick" id="pick">Choose a conversation on the left to read it and reply.</div>
         <div id="convIn" hidden>
           <div class="ib-ch">
             <button type="button" class="ib-back" id="back" aria-label="Back to the list">← Back</button>
@@ -46,8 +46,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
             <label>Status <select id="cStatus"><option value="new">New</option><option value="open">Open</option><option value="replied">Replied</option><option value="closed">Closed</option></select></label>
             <label>Assigned to <select id="cAssign"><option value="">Nobody</option></select></label>
             <button type="button" class="btn-o sm" id="cUnread">Mark unread</button>
-            <button type="button" class="btn-o sm" id="cSpam">🚫 Mark as spam</button>
-            <button type="button" class="btn-o sm" id="cDelete">🗑 Delete</button>
+            <button type="button" class="btn-o sm" id="cSpam">Mark as spam</button>
+            <button type="button" class="btn-o sm" id="cDelete">Delete</button>
             <button type="button" class="btn-o sm ib-danger" id="cForever" hidden>Delete forever</button>
           </div>
           <div class="ib-scroll" id="scroll">
@@ -58,13 +58,13 @@ import AdminNav from '../../components/admin/AdminNav.astro';
           <div class="ib-compose" id="compose">
             <div class="ib-ctabs" role="tablist">
               <button type="button" role="tab" aria-selected="true" data-mode="reply">↩ Reply by email</button>
-              <button type="button" role="tab" aria-selected="false" data-mode="note">🔒 Private note</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="note">Private note</button>
             </div>
             <div data-pane="reply">
               <div class="ib-tb" role="toolbar" aria-label="Formatting">
                 <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
                 <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
-                <button type="button" data-cmd="link" title="Add a link">🔗 Link</button>
+                <button type="button" data-cmd="link" title="Add a link">Link</button>
                 <button type="button" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
                 <button type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
                 <select id="tplPick" aria-label="Insert a template"><option value="">Insert template…</option></select>
@@ -72,9 +72,9 @@ import AdminNav from '../../components/admin/AdminNav.astro';
               <div class="ib-editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your reply" data-ph="Write your reply… {first_name} becomes the fan's first name."></div>
               <div class="ib-files" id="files"></div>
               <div class="ib-send">
-                <label class="btn-o sm ib-attach">📎 Attach <input type="file" id="attach" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" hidden /></label>
+                <label class="btn-o sm ib-attach">Attach <input type="file" id="attach" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" hidden /></label>
                 <span class="muted ib-hint">PDF or images, 5MB each. Your original message is quoted below your reply.</span>
-                <button type="button" class="btn-o" id="previewBtn">👁 Preview</button>
+                <button type="button" class="btn-o" id="previewBtn">Preview</button>
                 <button type="button" class="btn-p" id="sendBtn">Send reply</button>
               </div>
             </div>
@@ -337,7 +337,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   function drawList() {
     const ul = $('threads');
     if (!state.threads.length) {
-      const empty = state.q ? 'No messages match your search.' : state.tab === 'spam' ? 'No spam. Messages marked as spam are kept here for 30 days.' : state.tab === 'unread' ? 'No unread messages. 🎉' : 'No messages here.';
+      const empty = state.q ? 'No messages match your search.' : state.tab === 'spam' ? 'No spam. Messages marked as spam are kept here for 30 days.' : state.tab === 'unread' ? 'No unread messages.' : 'No messages here.';
       ul.innerHTML = `<li class="ib-loading">${empty}</li>`; return;
     }
     ul.innerHTML = state.threads.map(t => {
@@ -347,14 +347,14 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         <span class="ib-from">${esc(t.name || t.email)}</span><span class="ib-time">${esc(when(t.last_message_at))}</span>
         <span class="ib-subj">${esc(t.subject || '(no subject)')}</span>
         <span class="ib-prev">${esc(t.preview || '')}</span>
-        <span class="ib-tags">${srcBadge(t.source)}<span class="badge ${esc(t.status)}">${STATUS[t.status] || esc(t.status)}</span>${a && a.cls ? `<span class="ib-age ${a.cls}">${esc(a.txt)}</span>` : ''}${t.assigned_name ? `<span class="ib-asg">👤 ${esc(t.assigned_name)}</span>` : ''}</span>
+        <span class="ib-tags">${srcBadge(t.source)}<span class="badge ${esc(t.status)}">${STATUS[t.status] || esc(t.status)}</span>${a && a.cls ? `<span class="ib-age ${a.cls}">${esc(a.txt)}</span>` : ''}${t.assigned_name ? `<span class="ib-asg">${esc(t.assigned_name)}</span>` : ''}</span>
       </li>`;
     }).join('');
   }
   function setupBanner() {
     const d = state.list; const el = $('setup');
-    if (!d.emailReady) { el.innerHTML = '⚠️ <b>Replies are not emailed yet.</b> The email service (Resend) still needs to be set up, so replies you write are saved in the conversation but the fan does not receive them. See the staff guide, "Answering messages in the Inbox".'; el.hidden = false; }
-    else if (!d.inboundReady) { el.innerHTML = 'ℹ️ Replies are emailed to fans. Fans\' email replies won\'t come back into the Inbox until the reply address is set up (see the staff guide).'; el.hidden = false; }
+    if (!d.emailReady) { el.innerHTML = '<b>Replies are not emailed yet.</b> The email service (Resend) still needs to be set up, so replies you write are saved in the conversation but the fan does not receive them. See the staff guide, "Answering messages in the Inbox".'; el.hidden = false; }
+    else if (!d.inboundReady) { el.innerHTML = 'Replies are emailed to fans. Fans\' email replies won\'t come back into the Inbox until the reply address is set up (see the staff guide).'; el.hidden = false; }
     else el.hidden = true;
   }
 
@@ -388,15 +388,15 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     // Someone no longer on the staff list still shows as assigned.
     if (t.assigned_to && !staff.some(x => x.id === t.assigned_to)) $('cAssign').add(new Option((t.assigned_name || 'Former staff') + ' (no longer active)', t.assigned_to));
     $('cAssign').value = t.assigned_to || '';
-    $('cSpam').textContent = t.spam_at ? '✅ Not spam' : '🚫 Mark as spam';
+    $('cSpam').textContent = t.spam_at ? 'Not spam' : 'Mark as spam';
     // Deleted (Deleted tab): Restore, or Delete forever for Super Admins; nothing else can change.
     const deleted = !!t.deleted_at;
-    $('cDelete').textContent = deleted ? '↩ Restore' : '🗑 Delete';
+    $('cDelete').textContent = deleted ? '↩ Restore' : 'Delete';
     $('cForever').hidden = !(deleted && window.__lsAdmin && window.__lsAdmin.roleId === 'super_admin');
     $('cSpam').hidden = deleted; $('cUnread').hidden = deleted;
     $('cStatus').disabled = deleted; $('cAssign').disabled = deleted;
     $('cDeleted').hidden = !deleted;
-    $('cDeleted').textContent = deleted ? `🗑 Deleted by ${t.deleted_by || 'staff'} on ${full(t.deleted_at)}. It is removed for good 30 days after that unless you press Restore.` : '';
+    $('cDeleted').textContent = deleted ? `Deleted by ${t.deleted_by || 'staff'} on ${full(t.deleted_at)}. It is removed for good 30 days after that unless you press Restore.` : '';
     const det = Object.entries(t.details || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
     const c = contact;
     $('whoBody').innerHTML = `<dl>
@@ -408,9 +408,9 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       ${c && canOpenProfile ? `<dt>Fan profile</dt><dd><a href="/admin/fans/?open=${encodeURIComponent(c.id)}">Open in the Fan Database →</a></dd>` : ''}
     </dl>`;
     $('msgs').innerHTML = messages.map(m => {
-      const who = m.direction === 'note' ? '🔒 Private note · ' + esc(m.author_name) : esc(m.author_name || (m.direction === 'in' ? t.name || t.email : 'Staff'));
-      const delivery = m.direction !== 'out' ? '' : m.delivery === 'sent' ? '<span>✓ Emailed</span>' : m.delivery === 'dev' ? '<span>✓ Emailed (test mode)</span>' : '<span class="ib-warn">⚠ Not emailed (email service not set up)</span>';
-      const att = (m.attachments || []).length ? `<div class="ib-att">📎 ${m.attachments.map(x => esc(x.name) + ' (' + Math.max(1, Math.round(x.size / 1024)) + ' KB)').join(', ')}</div>` : '';
+      const who = m.direction === 'note' ? 'Private note · ' + esc(m.author_name) : esc(m.author_name || (m.direction === 'in' ? t.name || t.email : 'Staff'));
+      const delivery = m.direction !== 'out' ? '' : m.delivery === 'sent' ? '<span>✓ Emailed</span>' : m.delivery === 'dev' ? '<span>✓ Emailed (test mode)</span>' : '<span class="ib-warn">Not emailed (email service not set up)</span>';
+      const att = (m.attachments || []).length ? `<div class="ib-att">${m.attachments.map(x => esc(x.name) + ' (' + Math.max(1, Math.round(x.size / 1024)) + ' KB)').join(', ')}</div>` : '';
       return `<li class="ib-m ${esc(m.direction)}"><div class="ib-mh"><b>${who}</b><span>${esc(full(m.created_at))}</span>${m.direction === 'out' ? '<span>to fan</span>' : ''}${delivery}</div><div class="ib-mb">${m.body_html}</div>${att}</li>`;
     }).join('');
     $('tplPick').innerHTML = '<option value="">Insert template…</option>' + templates.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
@@ -442,7 +442,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     return html.replace(/\{first_name\}/g, esc(firstName())).replace(/\{staff_name\}/g, esc(/admin code/i.test(me) ? 'The Lobi Stars FC team' : me.split(' ')[0])).replace(/\{ref\}/g, esc(state.data ? state.data.thread.ref : ''));
   }
   function drawFiles() {
-    $('files').innerHTML = state.files.map((f, i) => `<span class="ib-file">📎 ${esc(f.name)} (${Math.max(1, Math.round(f.size / 1024))} KB)<button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">&times;</button></span>`).join('');
+    $('files').innerHTML = state.files.map((f, i) => `<span class="ib-file">${esc(f.name)} (${Math.max(1, Math.round(f.size / 1024))} KB)<button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">&times;</button></span>`).join('');
   }
   const readB64 = f => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = bad; r.readAsDataURL(f); });
   async function send() {
@@ -486,8 +486,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     const d = state.list; if (!d) return;
     const f = $('setForm');
     f.elements.alertsEmail.checked = d.settings.alertsEmail; f.elements.dailySummary.checked = d.settings.dailySummary; f.elements.extraEmails.value = d.settings.extraEmails || '';
-    $('setStatus').innerHTML = `<p>${d.emailReady ? '✅ Email service connected: replies, alerts and the daily summary are emailed.' : '⚠️ Email service (Resend) not set up yet: nothing is emailed until it is. Replies are still saved in the Inbox.'}</p>
-      <p>${d.inboundReady ? '✅ Fans\' email replies come back into the Inbox.' : '⚠️ Fans\' email replies do not come back into the Inbox yet (reply address not set up).'}</p>`;
+    $('setStatus').innerHTML = `<p>${d.emailReady ? 'Email service connected: replies, alerts and the daily summary are emailed.' : 'Email service (Resend) not set up yet: nothing is emailed until it is. Replies are still saved in the Inbox.'}</p>
+      <p>${d.inboundReady ? 'Fans\' email replies come back into the Inbox.' : 'Fans\' email replies do not come back into the Inbox yet (reply address not set up).'}</p>`;
     $('setDlg').showModal();
   }
 

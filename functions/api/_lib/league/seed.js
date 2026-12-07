@@ -113,7 +113,7 @@ export function checkSeason({ teams, fixtures, lobiCode = 'LOB' }) {
   for (const h of codes) for (const a of codes) {
     if (h === a) continue;
     const n = fixtures.filter(f => f.home === h && f.away === a).length;
-    if (n !== 1) problems.push(`${h} v ${a} occurs ${n} times.`);
+    if (n !== 1) problems.push(`${h} VS ${a} occurs ${n} times.`);
   }
   for (const c of codes) {
     const home = fixtures.filter(f => f.home === c).length, away = fixtures.filter(f => f.away === c).length;
@@ -121,7 +121,7 @@ export function checkSeason({ teams, fixtures, lobiCode = 'LOB' }) {
   }
   for (const f of fixtures.filter(x => x.matchday >= 8)) {
     const rev = fixtures.find(x => x.home === f.away && x.away === f.home);
-    if (!rev || rev.matchday !== 15 - f.matchday) problems.push(`Reverse of ${f.home} v ${f.away} (Matchday ${f.matchday}) should be on Matchday ${15 - f.matchday}.`);
+    if (!rev || rev.matchday !== 15 - f.matchday) problems.push(`Reverse of ${f.home} VS ${f.away} (Matchday ${f.matchday}) should be on Matchday ${15 - f.matchday}.`);
   }
   const lobi = fixtures.filter(f => f.home === lobiCode || f.away === lobiCode);
   if (lobi.length !== 14) problems.push(`Lobi Stars has ${lobi.length} fixtures, not 14.`);

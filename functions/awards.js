@@ -47,7 +47,7 @@ export async function onRequestGet({ request, env }) {
     const name = n => (a.type !== 'gotm' && n.player ? n.player.name : n.label);
     const winners = r.winners.map(id => byId.get(id)).filter(Boolean);
     const win = winners.length
-      ? `<div class="aw-winner"><span class="aw-trophy" aria-hidden="true">🏆</span><div><p class="aw-k">${winners.length > 1 ? 'Joint winners' : 'Winner'}</p>`
+      ? `<div class="aw-winner"><span class="aw-trophy" aria-hidden="true"></span><div><p class="aw-k">${winners.length > 1 ? 'Joint winners' : 'Winner'}</p>`
         + winners.map(n => `<p class="aw-wname">${n.player ? `<a href="/squad/${esc(n.player.slug)}/">${esc(name(n))}</a>` : esc(name(n))}${a.type === 'gotm' && n.player ? ` <span>(${esc(n.player.name)})</span>` : ''}</p>`).join('')
         + `</div></div>`
       : `<p class="aw-time">No votes were cast, so there is no winner.</p>`;

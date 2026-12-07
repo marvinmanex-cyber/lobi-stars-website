@@ -13,9 +13,9 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <h1 class="stitle">Contact <span class="r">Sources</span></h1>
 
     <div class="cs-dl" id="downloads" hidden>
-      <a class="cs-btn red" href="#" data-x="xlsx">⬇ Download All Contacts (Excel)</a>
-      <a class="cs-btn blue" href="#" data-x="filtered">⬇ Download Filtered List (Excel)</a>
-      <a class="cs-btn green" href="#" data-x="marketing">⬇ Marketing List (Excel)</a>
+      <a class="cs-btn red" href="#" data-x="xlsx">Download All Contacts (Excel)</a>
+      <a class="cs-btn blue" href="#" data-x="filtered">Download Filtered List (Excel)</a>
+      <a class="cs-btn green" href="#" data-x="marketing">Marketing List (Excel)</a>
     </div>
     <p class="cs-msg" id="msg" role="status" aria-live="polite" hidden></p>
 
@@ -40,7 +40,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     </section>
 
     <details class="panel cs-manage" id="manage" hidden>
-      <summary>⚙️ Manage sources (Settings)</summary>
+      <summary>Manage sources (Settings)</summary>
       <p class="muted cs-small">Rename sources or change their colours. Add a new source before a new form goes live; the website manager then connects the form to it.</p>
       <ul class="cs-defs" id="defs"></ul>
       <form class="cs-add" id="addForm"><input class="form-inp" id="newLabel" placeholder="New source, e.g. Matchday Wi-Fi sign-up" maxlength="40" /><input type="color" id="newColor" value="#14B8A6" aria-label="Colour" /><button class="btn-p" type="submit">Add source</button></form>
@@ -138,10 +138,10 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     const c = data.cards;
     $('downloads').hidden = !data.canExport;
     $('cards').innerHTML = [
-      ['#E31E24', '👥', fmt(c.total), 'Total contacts', range === 'all' ? 'Unique people, no duplicates' : 'First reached us in this period'],
-      ['#10B981', '✨', fmt(c.newThisMonth), 'New this month', 'Since the 1st'],
-      ['#0EA5E9', '✅', fmt(c.consent), 'Marketing consent', `${c.consentPct}% of these contacts`],
-      ['#8B5CF6', '🏆', c.top ? c.top.label : '–', 'Top source', c.top ? `${fmt(c.top.contacts)} people (${c.top.pct}%)` : ''],
+      ['#E31E24', '', fmt(c.total), 'Total contacts', range === 'all' ? 'Unique people, no duplicates' : 'First reached us in this period'],
+      ['#10B981', '', fmt(c.newThisMonth), 'New this month', 'Since the 1st'],
+      ['#0EA5E9', '', fmt(c.consent), 'Marketing consent', `${c.consentPct}% of these contacts`],
+      ['#8B5CF6', '', c.top ? c.top.label : '–', 'Top source', c.top ? `${fmt(c.top.contacts)} people (${c.top.pct}%)` : ''],
     ].map(([col, i, v, l, s]) => `<div class="cs-card" style="--c:${col}"><i aria-hidden="true">${i}</i><span>${esc(l)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('');
     const pie = data.pie, empty = !pie.length;
     const card = getComputedStyle(document.body).getPropertyValue('--a-card').trim() || '#fff';
@@ -167,7 +167,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       $('list').innerHTML = d.rows.length ? '<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>First source</th><th>All sources</th><th>First seen</th><th>Consent</th></tr></thead><tbody>' +
         d.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td><span class="src" style="--s:${color(r.firstSource)}">${esc(label(r.firstSource))}</span></td>` +
           `<td>${r.sources.map(s => `<span class="src" style="--s:${color(s)}">${esc(label(s))}</span>`).join('')}</td><td>${esc(when(r.firstSeen))}</td><td>${r.consent ? 'Yes' : 'No'}</td></tr>`).join('') + '</tbody></table>'
-        : '<div class="empty-state"><b>📭</b><p>No contacts in this period.</p></div>';
+        : '<div class="empty-state"><p>No contacts in this period.</p></div>';
       $('pager').innerHTML = d.pages > 1 ? Array.from({ length: d.pages }, (_, i) => i + 1).filter(n => n === 1 || n === d.pages || Math.abs(n - page) <= 2)
         .map(n => `<button type="button" data-p="${n}" ${n === page ? 'aria-current="page"' : ''}>${n}</button>`).join('') : '';
     } catch (err) { msg(err.message, false); }

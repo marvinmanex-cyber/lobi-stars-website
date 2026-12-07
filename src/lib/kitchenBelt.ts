@@ -4,7 +4,7 @@
 // libraries, no cost), in the kitchen's navy and gold (Nov 2026).
 //
 // What it does: the plates turn slowly; hovering a plate (or tapping it on a phone) stops the table and
-// lifts the plate with its name and price; a flick spins the table; ← ⏸ → buttons and the arrow keys move
+// lifts the plate with its name and price; a flick spins the table; ← → buttons and the arrow keys move
 // plate by plate; tapping a lifted plate (or Enter) opens it: the plate flies into a card with the
 // description, price and "Add to order" (the same cart as the menu below). Plate rings are colour-coded by
 // price, with a legend. It stops when off screen, and stays still for visitors who prefer less motion.

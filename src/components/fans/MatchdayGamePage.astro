@@ -117,7 +117,7 @@ const live = kind === 'vote' ? settings.motmLive === true : settings.predictLive
       return;
     }
     const tab = `/matches/${m.slug}/live#${kind}`;
-    t.textContent = `${m.home_team} vs ${m.away_team}`;
+    t.textContent = `${m.home_team} VS ${m.away_team}`;
     if (now) {
       p.textContent = live
         ? (kind === 'vote' ? 'The match is live: Man of the Match voting is open now.' : 'The match is live: predictions have closed for this game.')

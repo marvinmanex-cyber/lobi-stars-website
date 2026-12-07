@@ -144,9 +144,9 @@ import { TEAM_LOGOS } from '../../../functions/api/_lib/teamLogos.js';
     document.querySelectorAll('.pr-close').forEach(el => { el.textContent = String(d.closeHours); });
     const m = (d.matches || []).find((x: any) => x.open) || (d.matches || [])[0];
     if (!m) { $('wTeams').textContent = 'Next home match to be announced'; $('wStatus').textContent = 'Accreditation'; return; }
-    const [home, away] = String(m.label).split(' v ');
+    const [home, away] = String(m.label).split(/ vs?\.? /i);
     $('wHome').innerHTML = mini(home); $('wAway').innerHTML = mini(away || '');
-    $('wTeams').textContent = `${home} v ${away || ''}`;
+    $('wTeams').textContent = `${home} VS ${away || ''}`;
     $('wWhen').textContent = `${m.day} · Kick-off ${m.kickOff} · McCarthy Stadium`;
     $('week').href = `/media/accreditation/?match=${encodeURIComponent(m.slug || m.id)}`;
     const left = Date.parse(m.closesAt) - Date.now();

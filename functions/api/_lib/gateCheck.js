@@ -54,7 +54,7 @@ function describe(t, lastScan) {
   const bought = sqlTime(t.paid_at || t.ordered_at);
   return {
     kind: 'match', id: t.id, stand: TIER_LABELS[t.tier] || t.tier, tier: t.tier, type: t.ticket_type === 'child' ? 'Child' : 'Adult',
-    match: `${t.home_team} vs ${t.away_team}`, matchDate: t.event_date, venue: t.venue, competition: t.competition,
+    match: `${t.home_team} VS ${t.away_team}`, matchDate: t.event_date, venue: t.venue, competition: t.competition,
     buyer: t.buyer_name, phone: maskPhone(t.buyer_phone), email: maskEmail(t.buyer_email),
     boughtAt: bought, pricePaidKobo: paid, orderTotalKobo: t.total_kobo, ticketsInOrder: t.quantity,
     where: { source: t.source || 'Online (lobistarsfc.com)', device: t.device || null, place: [t.city, t.region].filter(Boolean).join(', ') || null },
@@ -86,7 +86,7 @@ async function seasonCheck(env, id, { admit, station, gateRules = null }) {
   const match = await todaysHomeMatch(db);
   const ticket = {
     kind: 'season', id: p.id, stand: `${TIER_LABELS[p.tier] || p.tier} (season ${p.season})`, tier: p.tier, type: 'Adult',
-    match: match ? `${match.home_team} vs ${match.away_team}` : 'No home match today', matchDate: match?.event_date || null, venue: match?.venue || null,
+    match: match ? `${match.home_team} VS ${match.away_team}` : 'No home match today', matchDate: match?.event_date || null, venue: match?.venue || null,
     buyer: p.holder_name || p.buyer_name, phone: maskPhone(p.buyer_phone), email: maskEmail(p.buyer_email), boughtAt: sqlTime(p.paid_at || p.ordered_at),
     pricePaidKobo: Math.round((p.total_kobo || 0) / Math.max(1, p.quantity || 1)), orderTotalKobo: p.total_kobo, ticketsInOrder: p.quantity,
     where: { source: 'Online (lobistarsfc.com)', device: null, place: null }, channel: 'Season ticket, bought online', payment: p.payment_status === 'paid' ? 'Paid' : 'Not paid', status: p.status,
@@ -210,7 +210,7 @@ export async function checkTicket(env, raw, { mode = 'admit', how = 'camera', wh
   if (lagosDay(t.event_date) !== lagosDay(Date.now())) {
     await record('wrong_match', base);
     const date = new Date(t.event_date).toLocaleDateString('en-GB', { timeZone: 'Africa/Lagos', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-    return { code: 'wrong_match', title: 'WRONG MATCH', reason: `Genuine ticket, but for ${t.home_team} vs ${t.away_team} on ${date}. Do not admit today; it stays valid for that match.`, ticket: d };
+    return { code: 'wrong_match', title: 'WRONG MATCH', reason: `Genuine ticket, but for ${t.home_team} VS ${t.away_team} on ${date}. Do not admit today; it stays valid for that match.`, ticket: d };
   }
   // Wrong-gate guidance: a gate set up for certain stands sends other tickets to the right gate
   // (not checked in, so the fan can enter there). "Admit here anyway" passes override.
@@ -313,7 +313,7 @@ export async function todayView(env, user = null) {
   }
   const refused = ['used', 'fake', 'not_lobi', 'wrong_match', 'void', 'unpaid', 'banned', 'gates_closed', 'stand_full'].reduce((s, k) => s + (counts[k] || 0), 0);
   return {
-    match: match ? { id: match.id, name: `${match.home_team} vs ${match.away_team}`, date: match.event_date, venue: match.venue } : null,
+    match: match ? { id: match.id, name: `${match.home_team} VS ${match.away_team}`, date: match.event_date, venue: match.venue } : null,
     totals: { admitted: counts.admitted || 0, readmitted: counts.readmitted || 0, refused, fake: (counts.fake || 0) + (counts.not_lobi || 0), used: counts.used || 0, lookups: counts.lookup || 0 },
     stands, byGate, byStaff, timeline,
     latest: latest.map(s => ({ at: s.at, ticket: s.ticket_id, result: s.result, gate: s.gate, by: s.staff_name ? `${s.staff_name}${s.staff_code ? ` (${s.staff_code})` : ''}` : '', how: s.how, stand: TIER_LABELS[s.tier] || '', note: s.note })),
@@ -336,7 +336,7 @@ async function engineSeasonRow(db, token) {
   if (!p) return null;
   const match = await todaysHomeMatch(db).catch(() => null);
   return { pass: p, match, view: { kind: 'season', id: p.id, stand: `${TIER_LABELS[p.tier] || p.tier} (season ${p.season})`, tier: p.tier, type: 'Adult',
-    match: match ? `${match.home_team} vs ${match.away_team}` : 'No home match today', matchDate: match?.event_date || null, venue: match?.venue || null,
+    match: match ? `${match.home_team} VS ${match.away_team}` : 'No home match today', matchDate: match?.event_date || null, venue: match?.venue || null,
     buyer: p.holder_name || p.buyer_name, phone: maskPhone(p.buyer_phone), email: maskEmail(p.buyer_email), boughtAt: sqlTime(p.paid_at || p.ordered_at),
     pricePaidKobo: Math.round((p.total_kobo || 0) / Math.max(1, p.quantity || 1)), orderTotalKobo: p.total_kobo, ticketsInOrder: p.quantity,
     where: { source: 'Online (lobistarsfc.com)', device: null, place: null }, channel: 'Season ticket, bought online', payment: p.payment_status === 'paid' ? 'Paid' : 'Not paid', status: p.status } };

@@ -76,7 +76,7 @@ const matchView = m => m && ({
   createdBy: m.created_by, updatedBy: m.updated_by, verifiedBy: m.verified_by, verifiedAt: m.verified_at, publishedAt: m.published_at, updatedAt: m.updated_at,
 });
 const parse = (s, f) => { try { return s ? JSON.parse(s) : f; } catch { return f; } };
-const titleOf = m => `${m.home_team} v ${m.away_team} (${String(m.match_date).slice(0, 10)})`;
+const titleOf = m => `${m.home_team} VS ${m.away_team} (${String(m.match_date).slice(0, 10)})`;
 const byName = user => `${user.fullName} (${user.loginId})`;
 
 export async function getMatchRow(db, id) {
@@ -836,13 +836,13 @@ export async function lastOpponentLineup(db, matchId) {
 export async function recycleBin(db) {
   await ensureStatsCentreSchema(db);
   const matches = (await db.prepare(`SELECT id, home_team, away_team, match_date, updated_by, updated_at FROM sx_matches WHERE is_deleted = 1 ORDER BY updated_at DESC LIMIT 100`).all()).results
-    .map(r => ({ type: 'match', id: r.id, name: `${r.home_team} v ${r.away_team} (${String(r.match_date).slice(0, 10)})`, by: r.updated_by, at: r.updated_at }));
+    .map(r => ({ type: 'match', id: r.id, name: `${r.home_team} VS ${r.away_team} (${String(r.match_date).slice(0, 10)})`, by: r.updated_by, at: r.updated_at }));
   const events = (await db.prepare(`SELECT e.id, e.event_type, e.minute, e.player_name, e.updated_by, e.updated_at, m.home_team, m.away_team FROM sx_events e JOIN sx_matches m ON m.id = e.match_id WHERE e.is_deleted = 1 AND m.is_deleted = 0 ORDER BY e.updated_at DESC LIMIT 200`).all()).results
-    .map(r => ({ type: 'event', id: r.id, name: `${EVENT_TYPES[r.event_type] || r.event_type} ${r.minute}'${r.player_name ? ` · ${r.player_name}` : ''} (${r.home_team} v ${r.away_team})`, by: r.updated_by, at: r.updated_at }));
+    .map(r => ({ type: 'event', id: r.id, name: `${EVENT_TYPES[r.event_type] || r.event_type} ${r.minute}'${r.player_name ? ` · ${r.player_name}` : ''} (${r.home_team} VS ${r.away_team})`, by: r.updated_by, at: r.updated_at }));
   let analyses = [];
   try {
     analyses = (await db.prepare(`SELECT a.id, a.updated_by, a.updated_at, m.home_team, m.away_team FROM sx_bst_analyses a JOIN sx_matches m ON m.id = a.match_id WHERE a.is_deleted = 1 ORDER BY a.updated_at DESC LIMIT 100`).all()).results
-      .map(r => ({ type: 'analysis', id: r.id, name: `Analysis: ${r.home_team} v ${r.away_team}`, by: r.updated_by, at: r.updated_at }));
+      .map(r => ({ type: 'analysis', id: r.id, name: `Analysis: ${r.home_team} VS ${r.away_team}`, by: r.updated_by, at: r.updated_at }));
   } catch { /* no analyses yet */ }
   const left = at => Math.max(0, 30 - Math.floor((Date.now() - Date.parse(at || 0)) / 864e5));
   return [...matches, ...analyses, ...events].map(x => ({ ...x, daysLeft: left(x.at) }));

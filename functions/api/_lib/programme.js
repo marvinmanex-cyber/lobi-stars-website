@@ -235,6 +235,6 @@ export function cleanDetails(b) {
   const k = String(b.kickoffAt || '').trim();
   if (k && Number.isNaN(Date.parse(k))) return { error: 'Please enter a valid kick-off date and time.' };
   out.kickoffAt = k ? new Date(k).toISOString() : null;
-  if (!out.title) return { error: 'Please enter the match title, e.g. "Lobi Stars FC vs Bichi First FC".' };
+  if (!out.title) return { error: 'Please enter the match title, e.g. "Lobi Stars FC VS Bichi First FC".' };
   return { value: out };
 }

@@ -20,7 +20,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         <label>Phone (for WhatsApp)<input class="form-inp" name="phone" type="tel" inputmode="tel" placeholder="0803 123 4567" autocomplete="off" /></label>
         <label>Match<select class="form-sel" name="eventId" id="match" required></select></label>
         <fieldset><legend>Screen</legend>
-          <label class="hp-radio"><input type="radio" name="kind" value="gate" checked /> 🎟️ Gate ticket scanner</label>
+          <label class="hp-radio"><input type="radio" name="kind" value="gate" checked /> Gate ticket scanner</label>
         </fieldset>
         <label>Finish time (optional; normally 23:59 on match day)<input class="form-inp" name="endsAt" type="datetime-local" /></label>
       </div>
@@ -104,9 +104,9 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       data = await api();
       const sel = $('match');
       const keep = sel.value;
-      sel.innerHTML = data.matches.length ? data.matches.map(m => `<option value="${esc(m.id)}">${esc(m.home_team)} v ${esc(m.away_team)} · ${esc(when(m.event_date))}</option>`).join('') : '<option value="">No upcoming matches</option>';
+      sel.innerHTML = data.matches.length ? data.matches.map(m => `<option value="${esc(m.id)}">${esc(m.home_team)} VS ${esc(m.away_team)} · ${esc(when(m.event_date))}</option>`).join('') : '<option value="">No upcoming matches</option>';
       if (keep) sel.value = keep;
-      const name = id => { const m = data.matches.find(x => x.id === id); return m ? `${m.home_team} v ${m.away_team}` : ''; };
+      const name = id => { const m = data.matches.find(x => x.id === id); return m ? `${m.home_team} VS ${m.away_team}` : ''; };
       $('list').innerHTML = data.helpers.length ? '<table><thead><tr><th>Helper</th><th>Screen</th><th>Match</th><th>Works until</th><th>Status</th><th></th></tr></thead><tbody>' + data.helpers.map(h =>
         `<tr data-id="${esc(h.id)}"><td><strong>${esc(h.name)}</strong><br><small class="muted">${esc(h.username)}${h.phone ? ' · ' + esc(h.phone) : ''}</small></td><td>${esc(h.roleLabel)}${h.kind === 'gate' ? `<br><small class="muted">${h.scans} scans</small>` : ''}</td>` +
         `<td>${esc(name(h.event_id))}</td><td>${esc(when(h.expiresAt))}</td>` +

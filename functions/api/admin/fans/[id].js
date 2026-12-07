@@ -20,10 +20,10 @@ export async function onRequestGet({ request, env, params }) {
     for (const mid of memberIds) {
       if (await has('predictions')) activity.predictions.push(...(await env.DB.prepare(
         `SELECT p.home_goals, p.away_goals, p.created_at, p.is_winner, e.home_team, e.away_team FROM predictions p LEFT JOIN events e ON e.id = p.event_id WHERE p.member_id = ? ORDER BY p.created_at DESC LIMIT 30`
-      ).bind(mid).all()).results.map(r => ({ match: `${r.home_team || '?'} vs ${r.away_team || '?'}`, prediction: `${r.home_goals}–${r.away_goals}`, at: r.created_at, winner: !!r.is_winner })));
+      ).bind(mid).all()).results.map(r => ({ match: `${r.home_team || '?'} VS ${r.away_team || '?'}`, prediction: `${r.home_goals}–${r.away_goals}`, at: r.created_at, winner: !!r.is_winner })));
       if (await has('motm_votes')) activity.votes.push(...(await env.DB.prepare(
         `SELECT v.player_name, v.created_at, e.home_team, e.away_team FROM motm_votes v LEFT JOIN events e ON e.id = v.event_id WHERE v.member_id = ? ORDER BY v.created_at DESC LIMIT 30`
-      ).bind(mid).all()).results.map(r => ({ match: `${r.home_team || '?'} vs ${r.away_team || '?'}`, player: r.player_name, at: r.created_at })));
+      ).bind(mid).all()).results.map(r => ({ match: `${r.home_team || '?'} VS ${r.away_team || '?'}`, player: r.player_name, at: r.created_at })));
       if (await has('award_votes')) activity.awardVotes += (await env.DB.prepare(`SELECT COUNT(*) AS n FROM award_votes WHERE member_id = ?`).bind(mid).first()).n || 0;
     }
     const enqIds = (await env.DB.prepare(`SELECT ref_id FROM contact_sources WHERE contact_id = ? AND ref_table = 'enquiries'`).bind(c.id).all()).results.map(r => r.ref_id);

@@ -32,7 +32,7 @@ export async function dueReminders(db, now = Date.now()) {
        AND e.event_date <= ? AND e.event_date >= ?`
   ).bind(new Date(now - REMIND_AFTER_MIN * 60e3).toISOString(), new Date(now - 3 * 86400e3).toISOString()).all();
   return results.filter(isHomeGame).map(e => ({
-    id: e.id, label: `${e.home_team} v ${e.away_team}`, kickoff: e.event_date,
+    id: e.id, label: `${e.home_team} VS ${e.away_team}`, kickoff: e.event_date,
     since: new Date(Date.parse(e.event_date) + REMIND_AFTER_MIN * 60e3).toISOString(),
   }));
 }
@@ -54,6 +54,6 @@ export async function onRequestPost({ request, env }) {
   const e = await env.DB.prepare(`SELECT home_team, away_team FROM events WHERE id = ?`).bind(String(b.id || '')).first();
   if (!e) return Response.json({ error: 'Match not found.' }, { status: 404 });
   await env.DB.prepare(`INSERT INTO score_reminder_dismissed (event_id, by_name, at) VALUES (?, ?, ?) ON CONFLICT (event_id) DO NOTHING`).bind(String(b.id), admin.name, new Date().toISOString()).run();
-  await logAdminAction(env.DB, admin, 'score_reminder_dismissed', `${e.home_team} v ${e.away_team}: final-score reminder dismissed`);
+  await logAdminAction(env.DB, admin, 'score_reminder_dismissed', `${e.home_team} VS ${e.away_team}: final-score reminder dismissed`);
   return Response.json({ ok: true });
 }

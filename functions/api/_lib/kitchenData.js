@@ -259,7 +259,7 @@ export async function addDish(db, v, by) {
   const id = `fi-${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`, now = new Date().toISOString();
   const sort = ((await db.prepare(`SELECT MAX(sort) AS m FROM food_items`).first())?.m ?? -1) + 1;
   await db.prepare(`INSERT INTO food_items (id, name, description, price_kobo, category_id, photo_id, emoji, available, sold_out, adult, max_per_order, stock, spice, badge, sort, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, NULL, ?, 1, 0, 0, NULL, NULL, 0, NULL, ?, ?, ?)`).bind(id, value.name, value.description, value.price_kobo, value.category_id, value.emoji || '🍽️', sort, now, now).run();
+    VALUES (?, ?, ?, ?, ?, NULL, ?, 1, 0, 0, NULL, NULL, 0, NULL, ?, ?, ?)`).bind(id, value.name, value.description, value.price_kobo, value.category_id, value.emoji || '', sort, now, now).run();
   await history(db, id, by, `Added at ${formatNaira(value.price_kobo)} (MatchDay Kitchen)`);
   return { ok: true, id, name: value.name, price: formatNaira(value.price_kobo) };
 }
@@ -471,7 +471,7 @@ export async function receiptData(env, id) {
     items: items(o).map(i => ({ name: i.name, qty: Number(i.qty) || 0, priceKobo: Number(i.priceKobo) || 0 })), totalKobo: o.total_kobo,
     pointsKobo: o.points_kobo || 0, voucherKobo: o.voucher_kobo || 0,
     paidAt: o.paid_iso || o.created_iso, deliveredAt: o.delivered_at || null, channel: o.channel || 'paystack',
-    chatUrl: phone ? `https://wa.me/${phone}?text=${encodeURIComponent(`Hi ${first}, thank you for ordering from MatchDay Kitchen. Your receipt for order ${o.ref} is below 👇`)}` : null,
+    chatUrl: phone ? `https://wa.me/${phone}?text=${encodeURIComponent(`Hi ${first}, thank you for ordering from MatchDay Kitchen. Your receipt for order ${o.ref} is below`)}` : null,
     pdfUrl: `${SITE}/api/food/receipt?ref=${encodeURIComponent(o.ref)}&t=${encodeURIComponent(o.view_token || '')}`,
   };
 }

@@ -27,7 +27,7 @@ export async function onRequestGet({ request, env }) {
       WHERE l.member_id = ? AND l.id < ? AND ${where} ORDER BY l.id DESC LIMIT 31`).bind(memberId, before).all();
     const items = results.slice(0, 30).map(r => ({
       id: r.id, type: r.type, points: r.points, status: r.status, source: r.source, description: r.description, createdAt: r.created_at,
-      waitsFor: r.status === 'PENDING' && r.home_team ? { match: `${r.home_team} vs ${r.away_team}`, date: r.event_date } : null,
+      waitsFor: r.status === 'PENDING' && r.home_team ? { match: `${r.home_team} VS ${r.away_team}`, date: r.event_date } : null,
     }));
     return Response.json({ items, more: results.length > 30 }, { headers });
   } catch (err) {

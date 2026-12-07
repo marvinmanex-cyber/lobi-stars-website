@@ -13,7 +13,7 @@ import { withName, DEFAULT_FROM } from './email.js';
 export function brokenLinks(checklists) {
   const out = [];
   for (const c of checklists) for (const t of c.tasks) {
-    const where = `${c.match.home} vs ${c.match.away}: ${t.title}`;
+    const where = `${c.match.home} VS ${c.match.away}: ${t.title}`;
     if (t.link_type === 'internal' && !routeExists(t.link_route)) out.push(`${where} (page not found: ${String(t.link_route || '').split(/[?#]/)[0] || 'none'})`);
     else if (t.link_type === 'internal' && t.link?.broken) out.push(`${where} (no ${t.link.missing.join(', ')} for this match)`);
     else if (t.link_type === 'external' && !t.link) out.push(`${where} (external address must start with https://)`);
@@ -66,7 +66,7 @@ export async function runReminders(env, { now = Date.now(), dryRun = false, forc
   if (dryRun) {
     return {
       dryRun: true, subject, count,
-      checklists: items.map(x => ({ match: `${x.checklist.match.home} vs ${x.checklist.match.away}`, overdue: x.sections.overdue.map(t => t.title), today: x.sections.today.map(t => t.title), soon: x.sections.soon.map(t => t.title) })),
+      checklists: items.map(x => ({ match: `${x.checklist.match.home} VS ${x.checklist.match.away}`, overdue: x.sections.overdue.map(t => t.title), today: x.sections.today.map(t => t.title), soon: x.sections.soon.map(t => t.title) })),
       recipients: plan.map(p => ({ to: p.to, brokenLinks: p.broken.length })), brokenLinks: broken,
     };
   }

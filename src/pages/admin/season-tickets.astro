@@ -108,7 +108,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         } })));
     });
     $('list').replaceChildren(rows.length ? el('table', {}, el('thead', {}, el('tr', {}, ...['Holder', 'Stand', 'Code', 'Matches used', 'Status', 'Action'].map(h => el('th', { text: h })))), el('tbody', {}, ...rows))
-      : el('div', { class: 'empty-state' }, el('b', { text: '🎟️' }), q ? 'No season ticket matches.' : 'No season tickets sold yet.'));
+      : el('div', { class: 'empty-state' }, q ? 'No season ticket matches.' : 'No season tickets sold yet.'));
   }
   async function load() {
     try {

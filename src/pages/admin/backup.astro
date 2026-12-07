@@ -11,11 +11,11 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <div class="stag">Settings</div>
     <h1 class="stitle">Data <span class="r">Backup</span></h1>
     <p class="muted bk-lede">Download everything the website stores (fans and contacts, messages, newsletter, tickets, food orders, votes, predictions, matches and settings) as one file. Keep a copy somewhere safe <b>at least once a month</b> and before big changes. Passwords, sign-in links, two-step login secrets and stored pictures are never included.</p>
-    <p class="bk-warn">🔒 The backup contains fans' personal data. Store it privately (not in email or shared chats) and delete old copies you no longer need.</p>
+    <p class="bk-warn">The backup contains fans' personal data. Store it privately (not in email or shared chats) and delete old copies you no longer need.</p>
     <p class="bk-msg" id="msg" role="status" aria-live="polite" hidden></p>
     <div class="bk-acts">
-      <button type="button" class="btn-p" id="xlsx">⬇ Download backup (Excel)</button>
-      <button type="button" class="btn-o" id="json">⬇ Download backup (JSON, for the website manager)</button>
+      <button type="button" class="btn-p" id="xlsx">Download backup (Excel)</button>
+      <button type="button" class="btn-o" id="json">Download backup (JSON, for the website manager)</button>
     </div>
     <div class="bk-prog" id="prog" hidden><div class="bk-bar"><span id="bar"></span></div><p id="progText"></p></div>
 
@@ -177,8 +177,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       lastSent = Date.now();
       const at = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' });
       out.className = 'bk-sent ok';
-      out.textContent = `✅ Sent at ${at}: the encrypted backup of ${d.day} was emailed to ${d.to}. It should arrive within a minute (check Spam if not). Subject: "Lobi Stars website: weekly encrypted backup ${d.day}".`;
-      toast(`✅ Backup emailed to ${d.to}`, true);
+      out.textContent = `Sent at ${at}: the encrypted backup of ${d.day} was emailed to ${d.to}. It should arrive within a minute (check Spam if not). Subject: "Lobi Stars website: weekly encrypted backup ${d.day}".`;
+      toast(`Backup emailed to ${d.to}`, true);
       b.textContent = 'Sent ✓'; loadAuto();
       setTimeout(() => { b.textContent = 'Send one now'; b.disabled = false; }, 4000);
     } catch (err) {

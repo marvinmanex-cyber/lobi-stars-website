@@ -268,7 +268,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   }
   const table = (head, rows, empty) => rows.length
     ? `<div class="scroll"><table><thead><tr>${head.map(h => `<th class="${h.n ? 'n' : ''}">${esc(h.t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`
-    : `<div class="empty-state"><b>📭</b><p>${esc(empty)}</p></div>`;
+    : `<div class="empty-state"><p>${esc(empty)}</p></div>`;
   function draw(id, config) {
     if (!window.Chart) return;
     charts[id]?.destroy();
@@ -379,16 +379,16 @@ import AdminNav from '../../components/admin/AdminNav.astro';
 
     const G = g.gsc, A = g.ga4;
     $('gsKpis').innerHTML = [
-      kpiCard('Search clicks', G.now.clicks, G.prev.clicks, '🖱️', '#0EA5E9'),
-      kpiCard('Appearances in Google', G.now.impressions, G.prev.impressions, '👀', '#8B5CF6'),
-      kpiCard('Click rate', G.now.ctr, G.prev.ctr, '🎯', '#10B981', { fmt: v => v + '%' }),
-      kpiCard('Average position', G.now.position, G.prev.position, '🏁', '#EAB308', { fmt: v => (v ? v : '&ndash;'), lowerIsBetter: true }),
+      kpiCard('Search clicks', G.now.clicks, G.prev.clicks, '', '#0EA5E9'),
+      kpiCard('Appearances in Google', G.now.impressions, G.prev.impressions, '', '#8B5CF6'),
+      kpiCard('Click rate', G.now.ctr, G.prev.ctr, '', '#10B981', { fmt: v => v + '%' }),
+      kpiCard('Average position', G.now.position, G.prev.position, '', '#EAB308', { fmt: v => (v ? v : '&ndash;'), lowerIsBetter: true }),
     ].join('');
     $('gaKpis').innerHTML = [
-      kpiCard('Sessions', A.now.sessions, A.prev.sessions, '📲', '#E31E24'),
-      kpiCard('Users (sum of days)', A.now.users, A.prev.users, '🧑‍🤝‍🧑', '#F97316'),
-      kpiCard('Engagement rate', A.now.engagement, A.prev.engagement, '💬', '#14B8A6', { fmt: v => v + '%' }),
-      kpiCard('Avg. session', A.now.duration, A.prev.duration, '⏱️', '#64748B', { fmt: mins }),
+      kpiCard('Sessions', A.now.sessions, A.prev.sessions, '', '#E31E24'),
+      kpiCard('Users (sum of days)', A.now.users, A.prev.users, '', '#F97316'),
+      kpiCard('Engagement rate', A.now.engagement, A.prev.engagement, '', '#14B8A6', { fmt: v => v + '%' }),
+      kpiCard('Avg. session', A.now.duration, A.prev.duration, '', '#64748B', { fmt: mins }),
     ].join('');
 
     const dd = g.daily;
@@ -556,8 +556,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
 
     const K = d.kpis;
     $('kpis').innerHTML = [
-      ['Page views', K.pageViews, '📈', '#0EA5E9'], ['Unique visitors', K.uniqueVisitors, '🧑‍🤝‍🧑', '#8B5CF6'], ['Downloads', K.downloads, '⬇️', '#14B8A6'],
-      ['Enquiries', K.enquiries, '✉️', '#F97316'], ['Total contacts', K.totalContacts, '👥', '#E31E24'], ['New contacts', K.newContacts, '✨', '#10B981'],
+      ['Page views', K.pageViews, '', '#0EA5E9'], ['Unique visitors', K.uniqueVisitors, '', '#8B5CF6'], ['Downloads', K.downloads, '', '#14B8A6'],
+      ['Enquiries', K.enquiries, '', '#F97316'], ['Total contacts', K.totalContacts, '', '#E31E24'], ['New contacts', K.newContacts, '', '#10B981'],
     ].map(([l, k, ic, c]) => `<div class="kpi" style="--c:${c}"><span class="kpi-ic" aria-hidden="true">${ic}</span><div class="kpi-l">${l}</div><div class="kpi-v">${fmt(k.value)}</div>${change(k.value, k.previous)}</div>`).join('');
 
     $('srcCards').innerHTML = d.sources.map((s, i) => `<div class="sc" style="--c:${COLORS[i % COLORS.length]}"><b>${s.pct}%</b><span>${esc(s.label)} &middot; ${fmt(s.contacts)}</span></div>`).join('')

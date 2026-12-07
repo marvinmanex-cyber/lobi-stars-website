@@ -6,7 +6,7 @@ import { api, esc, register, go } from './core';
 import { listScreen, statusBanner, autosaver, workflowButtons } from './items';
 import { rteHtml, wireRte } from './rte';
 
-register({ path: 'press', label: 'Press Releases', icon: '📣', async render(main, parts) {
+register({ path: 'press', label: 'Press Releases', icon: '', async render(main, parts) {
   if (parts[0]) return editor(main, parts[0]);
   await listScreen(main, { kind: 'press', title: 'Press Releases & Statements', newLabel: 'New press release',
     intro: '<p class="mc-muted">Always approved before publishing. Published releases go on <a href="/media/press-releases/" target="_blank" rel="noopener">lobistarsfc.com/media/press-releases</a> (with a PDF) and are emailed to the media contacts list.</p>',

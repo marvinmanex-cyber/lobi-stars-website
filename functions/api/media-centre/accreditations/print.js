@@ -10,6 +10,6 @@ export async function onRequestGet({ request, env, data }) {
   if (!e) return new Response('Match not found', { status: 404 });
   const ms = await matchSettings(env.DB, e);
   const { results } = await env.DB.prepare(`SELECT * FROM mc_accreditations WHERE event_id = ? AND status = 'approved' ORDER BY seq`).bind(e.id).all();
-  await mcLog(env.DB, mediaActor(data.mc.user), 'print_cards', { section: 'accreditation', itemType: 'match', itemId: e.id, itemTitle: `Lobi Stars FC vs ${ms.opponent}`, details: `${results.length} card(s)`, request });
-  return new Response(printPage(`Lobi Stars FC vs ${ms.opponent}: ${results.length} approved card${results.length === 1 ? '' : 's'}`, results.map(r => cardHtml(r, e, ms))), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  await mcLog(env.DB, mediaActor(data.mc.user), 'print_cards', { section: 'accreditation', itemType: 'match', itemId: e.id, itemTitle: `Lobi Stars FC VS ${ms.opponent}`, details: `${results.length} card(s)`, request });
+  return new Response(printPage(`Lobi Stars FC VS ${ms.opponent}: ${results.length} approved card${results.length === 1 ? '' : 's'}`, results.map(r => cardHtml(r, e, ms))), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }

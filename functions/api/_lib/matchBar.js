@@ -93,7 +93,7 @@ export function matchBarHtml(matches, { now = Date.now() } = {}) {
   const slug = m.slug || matchSlug(m);
   const p = lagosParts(m.event_date);
   const t = m.ticket || { state: m.on_sale ? 'on_sale' : 'not_on_sale' };
-  const title = `${m.home_team} vs ${m.away_team}`;
+  const title = `${m.home_team} VS ${m.away_team}`;
 
   const centre = `/matches/${esc(slug)}/`;
   const listen = (cls, role) => `<a class="${cls}" href="/commentary/"${role} data-track="commentary_click" data-track-label="${esc(slug)}" aria-label="Listen live to ${esc(title)} on Lobi Stars FC Live">${cls.includes('mb-btn') ? '<span class="mb-live-dot" aria-hidden="true"></span>' : ''}Listen live</a>`;

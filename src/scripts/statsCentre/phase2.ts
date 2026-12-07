@@ -185,9 +185,9 @@ export async function compareView(c: Ctx) {
       ${d.players.map((p: any, j: number) => `<polygon points="${keys.map(([k], i) => pt(i, (p.per90[k] || 0) / max[k])).join(' ')}" fill="${colours[j]}" fill-opacity=".18" stroke="${colours[j]}" stroke-width=".8"/>`).join('')}</svg>`;
     out = `<div class="sx-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><section class="sx-card">${radar}<p class="sx-small">${d.players.map((p: any, j: number) => `<span style="color:${colours[j]}">■</span> ${esc(p.name)}`).join(' &nbsp; ')} · each axis scaled to the best of the group</p></section>
       <section class="sx-card sx-scroll"><table class="sx-t"><thead><tr><th>Per 90</th>${d.players.map((p: any) => `<th class="n">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>
-        <tr><td>Minutes</td>${d.players.map((p: any) => `<td class="n">${p.minutes}${p.enough ? '' : ' ⚠'}</td>`).join('')}</tr><tr><td>Average rating</td>${d.players.map((p: any) => `<td class="n">${p.rating ?? '—'}</td>`).join('')}</tr>
+        <tr><td>Minutes</td>${d.players.map((p: any) => `<td class="n">${p.minutes}</td>`).join('')}</tr><tr><td>Average rating</td>${d.players.map((p: any) => `<td class="n">${p.rating ?? '—'}</td>`).join('')}</tr>
         ${keys.map(([k, l]) => `<tr><td>${l}</td>${d.players.map((p: any) => `<td class="n">${p.per90[k]}</td>`).join('')}</tr>`).join('')}</tbody></table>
-        <p class="sx-small">⚠ fewer than ${d.minMinutes} minutes: per-90 figures can mislead.</p></section></div>`;
+        <p class="sx-small">fewer than ${d.minMinutes} minutes: per-90 figures can mislead.</p></section></div>`;
   }
   c.view().innerHTML = `<h2>Compare players</h2><form class="sx-card sx-row" id="cmp"><label>Season<select name="season">${S.seasons.map((s: string) => `<option ${s === f.season ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
     <label>Position<select name="pos"><option value="">All</option>${['G', 'D', 'M', 'F'].map(p => `<option value="${p}" ${p === f.pos ? 'selected' : ''}>${{ G: 'Goalkeepers', D: 'Defenders', M: 'Midfielders', F: 'Forwards' }[p]}</option>`).join('')}</select></label>

@@ -354,7 +354,7 @@ async function linkLobiFixtures(env) {
       await ensureTable(db);
       for (const r of results) await syncEvent(env, r.id);
     }
-    // The trial "Lobi Stars FC vs Kada Warriors FC, Fri 23 Oct 2026" match is not in the
+    // The trial "Lobi Stars FC VS Kada Warriors FC, Fri 23 Oct 2026" match is not in the
     // official fixture list: hidden (the club confirmed its ticket orders were test purchases).
     const old = await db.prepare(`SELECT e.id FROM events e
       WHERE e.home_team = 'Lobi Stars FC' AND e.away_team = 'Kada Warriors FC' AND substr(e.event_date, 1, 10) = '2026-10-23' AND e.active = 1

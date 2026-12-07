@@ -50,7 +50,7 @@ function renderPage(id, ticket) {
   const matchBlock = ticket ? `
     <div class="match">
       <div class="crests">${crest(ticket.home_team)}<span class="vs">VS</span>${crest(ticket.away_team)}</div>
-      <div class="teams">${esc(ticket.home_team)} vs ${esc(ticket.away_team)}</div>
+      <div class="teams">${esc(ticket.home_team)} VS ${esc(ticket.away_team)}</div>
       <div class="meta">${new Date(ticket.event_date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
       <div class="meta">${new Date(ticket.event_date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} &middot; ${esc(ticket.venue)}</div>
       <div class="tier">${esc(TIER_LABELS[ticket.tier] || ticket.tier)}</div>

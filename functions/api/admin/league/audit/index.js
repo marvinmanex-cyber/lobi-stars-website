@@ -22,7 +22,7 @@ export async function onRequestGet({ request, env }) {
     const names = new Map();
     if (ids.length) {
       const { results: fx } = await env.DB.prepare(`SELECT f.id, f.match_no, h.name AS home, a.name AS away FROM league_fixtures f JOIN league_teams h ON h.id = f.home_team_id JOIN league_teams a ON a.id = f.away_team_id WHERE f.id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
-      for (const f of fx) names.set(String(f.id), `Match ${f.match_no}: ${f.home} vs ${f.away}`);
+      for (const f of fx) names.set(String(f.id), `Match ${f.match_no}: ${f.home} VS ${f.away}`);
     }
     return ok({ total, page, pages: Math.max(1, Math.ceil(total / 50)), entries: results.map(r => ({ ...r, label: names.get(r.entity_id) || null, revertable: r.entity === 'fixture' && !!r.before_json && !!r.after_json && !r.action.startsWith('revert') })) });
   } catch (err) {

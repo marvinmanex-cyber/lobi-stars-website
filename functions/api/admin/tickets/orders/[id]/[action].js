@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env, params }) {
       else {
         const event = await db.prepare(`SELECT * FROM events WHERE id = ?`).bind(single.event_id).first();
         const { results: tickets } = await db.prepare(`SELECT id FROM tickets WHERE order_id = ? AND status != 'void'`).bind(single.id).all();
-        await sendEmail(env, { to: single.buyer_email, subject: `Your Lobi Stars tickets -- ${event.home_team} vs ${event.away_team}`, html: ticketEmailHtml({ order: single, event, tickets }) });
+        await sendEmail(env, { to: single.buyer_email, subject: `Your Lobi Stars tickets -- ${event.home_team} VS ${event.away_team}`, html: ticketEmailHtml({ order: single, event, tickets }) });
       }
       await logLeague(db, staff, 'tickets.resend', 'tickets', id, null, { to: basket ? basket.buyer_email : single.buyer_email });
       return ok();

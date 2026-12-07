@@ -9,7 +9,7 @@ import { upload, pickFile, pickFromLibrary } from './files';
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const spec = (s: string) => { const [d, t] = String(s || '').split('|'); return `${DAYS[Number(d)] || ''} ${t || ''}`; };
 
-register({ path: 'newsletter', label: 'Lobi Stars Weekly Newsletter', icon: '✉️', async render(main, parts) {
+register({ path: 'newsletter', label: 'Lobi Stars Weekly Newsletter', icon: '', async render(main, parts) {
   if (parts[0]) return editor(main, parts[0]);
   const M = await api('meta');
   await listScreen(main, { kind: 'newsletter', title: 'Lobi Stars Weekly Newsletter', newLabel: 'Start this week\'s newsletter',
@@ -126,7 +126,7 @@ async function editor(main: HTMLElement, id: string) {
   });
   const fill = (sec: string, data: any) => { for (const [k, v] of Object.entries(data || {})) { const el = main.querySelector<HTMLInputElement>(`[data-k="${sec}.${k}"]`); if (el && v != null && v !== '' && !el.value.trim()) el.value = String(v); } changed(); };
   $('#fillLast')?.addEventListener('click', async () => { const r = await api('newsletter'); if (!r.lastMatch) { toast('No past Lobi Stars match in the fixtures.'); return; } fill('lastMatch', r.lastMatch); toast(`Filled from ${r.lastMatch.opponent}. Check every detail.`); });
-  $('#fillNext')?.addEventListener('click', async () => { const r = await api('newsletter'); if (!r.nextMatch) { toast('No upcoming Lobi Stars match in the fixtures.'); return; } fill('nextMatch', r.nextMatch); toast(`Filled from the next match v ${r.nextMatch.opponent}.`); });
+  $('#fillNext')?.addEventListener('click', async () => { const r = await api('newsletter'); if (!r.nextMatch) { toast('No upcoming Lobi Stars match in the fixtures.'); return; } fill('nextMatch', r.nextMatch); toast(`Filled from the next match VS ${r.nextMatch.opponent}.`); });
   const wf = workflowButtons(item, editable, { flush: () => saver.flush(), onDone: () => go('/newsletter') });
   $('#wf').innerHTML = wf.html; wf.wire($('#wf'));
   if (item.status === 'scheduled') $('#wf').insertAdjacentHTML('afterbegin', `<p class="mc-ok">Approved: it goes out ${esc(when(item.scheduledAt))}.</p>`);

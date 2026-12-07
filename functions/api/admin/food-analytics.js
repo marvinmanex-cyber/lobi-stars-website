@@ -125,7 +125,7 @@ export async function onRequestGet({ request, env }) {
 
   const { results: matches } = await db.prepare(`SELECT DISTINCT f.event_id AS id, e.home_team, e.away_team, e.event_date FROM food_orders f JOIN events e ON e.id = f.event_id ORDER BY e.event_date DESC LIMIT 50`).all();
   return Response.json({
-    range, from: new Date(start).toISOString(), to: new Date(end).toISOString(), match: ev ? `${ev.home_team} vs ${ev.away_team}` : null, canExport: admin.canExport,
+    range, from: new Date(start).toISOString(), to: new Date(end).toISOString(), match: ev ? `${ev.home_team} VS ${ev.away_team}` : null, canExport: admin.canExport,
     kpis: {
       paidOrders: paid.length, revenueKobo: totalRev, avgOrderKobo: paid.length ? Math.round(totalRev / paid.length) : 0,
       customers: customers.size, repeatPct: pct(repeat, customers.size), conversionPct: pct(paid.length, all.length), ordersCreated: all.length,
@@ -134,6 +134,6 @@ export async function onRequestGet({ request, env }) {
     },
     items: itemRows, favourite: itemRows[0] || null, categories, timeline, timelineMode,
     stands: [...stands.values()].sort((a, b) => b.orders - a.orders),
-    matches: matches.map(m => ({ id: m.id, label: `${m.home_team} vs ${m.away_team} (${new Date(m.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' })})` })),
+    matches: matches.map(m => ({ id: m.id, label: `${m.home_team} VS ${m.away_team} (${new Date(m.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' })})` })),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }

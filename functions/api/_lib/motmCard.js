@@ -22,7 +22,7 @@ const face = (p, cls) => (p.photoUrl
 /** The winner card (an announcement as returned by the status API, plus match and venue). */
 export function announcementHtml(a, { opponent, venue = 'McCarthy Stadium', sponsor = null, date: when = null } = {}) {
   if (!a) return '';
-  if (!a.winner) return `<article class="motm-card motm-card--none"><p class="motm-k">Man of the Match</p><h2>No Man of the Match this game.</h2><p class="motm-match">Lobi Stars vs ${esc(opponent)} &middot; ${esc(venue)}</p></article>`;
+  if (!a.winner) return `<article class="motm-card motm-card--none"><p class="motm-k">Man of the Match</p><h2>No Man of the Match this game.</h2><p class="motm-match">Lobi Stars VS ${esc(opponent)} &middot; ${esc(venue)}</p></article>`;
   const w = a.winner;
   const hero = w.photoUrl
     ? `<img class="motm-photo" src="${esc(w.photoUrl)}" alt="${esc(w.name)}" width="320" height="320">`
@@ -35,7 +35,7 @@ export function announcementHtml(a, { opponent, venue = 'McCarthy Stadium', spon
     + `<p class="motm-k">Man of the Match${when ? ` &middot; ${esc(date(when))}` : ''}</p>`
     + `<div class="motm-main">${hero}<div class="motm-who"><h2>${esc(w.name)}</h2>`
     + `<p class="motm-meta">${w.number != null ? `#${esc(w.number)} &middot; ` : ''}${esc(POS[w.position] || w.position || '')}</p>`
-    + `<p class="motm-match">Lobi Stars vs ${esc(opponent)} &middot; ${esc(venue)}</p></div></div>`
+    + `<p class="motm-match">Lobi Stars VS ${esc(opponent)} &middot; ${esc(venue)}</p></div></div>`
     + `<div class="motm-msg">${lines.map((l, i) => (i === 0 ? `<p class="motm-msg-h">${esc(l)}</p>` : `<p>${esc(l)}</p>`)).join('')}</div>`
     + (sponsor ? `<p class="motm-card-sp">${esc(sponsor.line)}</p>` : '')
     + `<h3 class="motm-h3">How the top 3 were voted</h3><ol class="motm-top3">${top3}</ol>`
@@ -49,9 +49,9 @@ export function cardHtml(s) {
     ? { a: s.announcement, opponent: s.opponent, venue: s.venue, date: s.kickoff }
     : (s.archive || [])[0] ? { a: s.archive[0], opponent: s.archive[0].match.replace(/^Lobi Stars vs /, ''), venue: 'McCarthy Stadium', date: s.archive[0].date } : null;
   const live = s.status === 'open'
-    ? `<div class="motm-live"><strong>Voting is open now</strong> for Lobi Stars vs ${esc(s.opponent)}, until ${esc(time(s.closesAt))}. <a href="/matches/${esc(s.slug)}/live/#vote">Vote in Matchday Live &rarr;</a></div>`
+    ? `<div class="motm-live"><strong>Voting is open now</strong> for Lobi Stars VS ${esc(s.opponent)}, until ${esc(time(s.closesAt))}. <a href="/matches/${esc(s.slug)}/live/#vote">Vote in Matchday Live &rarr;</a></div>`
     : s.status === 'upcoming'
-      ? `<div class="motm-live motm-live--soon">Next vote: Lobi Stars vs ${esc(s.opponent)}, ${esc(date(s.opensAt))}. Voting opens at ${esc(time(s.opensAt))} and closes at ${esc(time(s.closesAt))}.</div>`
+      ? `<div class="motm-live motm-live--soon">Next vote: Lobi Stars VS ${esc(s.opponent)}, ${esc(date(s.opensAt))}. Voting opens at ${esc(time(s.opensAt))} and closes at ${esc(time(s.closesAt))}.</div>`
       : '';
   const archive = (s.archive || []).length
     ? `<section class="motm-arch" aria-labelledby="motm-arch-h"><h3 id="motm-arch-h" class="motm-h3">Season 2026/27 winners</h3><ul>${s.archive.map(r => `<li><span class="motm-arch-w">${esc(r.winner ? r.winner.name : 'No Man of the Match')}</span>`

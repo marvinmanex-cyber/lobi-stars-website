@@ -396,7 +396,7 @@ export async function syncChecklists(env, { now = Date.now() } = {}) {
           .bind(created.id, r.template_task_id, r.title, r.description, r.phase, r.priority, r.due_offset_minutes, r.remind_from_offset_minutes, r.due_at, r.remind_from_at, r.owner_unit, r.sort_order,
             r.link_type, r.link_route, r.link_params, r.link_url, r.link_label, nowIso, nowIso)));
       }
-      await logActivity(db, { checklistId: created.id, action: 'generated', newValue: `${e.home_team} vs ${e.away_team} (${rows.length} tasks)` });
+      await logActivity(db, { checklistId: created.id, action: 'generated', newValue: `${e.home_team} VS ${e.away_team} (${rows.length} tasks)` });
       done.generated.push(created.id);
     }
   }
@@ -567,7 +567,7 @@ export function digestSections(tasks, now = Date.now()) {
 export function digestSubject(checklist, count, now = Date.now()) {
   const m = checklist.match;
   const matchDay = lagosDay(Date.parse(checklist.kickoffAt)) === lagosDay(now);
-  return `${matchDay ? 'MATCH DAY: ' : ''}[${count} outstanding] Match checklist: ${m.home} vs ${m.away} — ${fmtLagos(checklist.kickoffAt, { time: false })}`;
+  return `${matchDay ? 'MATCH DAY: ' : ''}[${count} outstanding] Match checklist: ${m.home} VS ${m.away} — ${fmtLagos(checklist.kickoffAt, { time: false })}`;
 }
 
 /** Who gets the daily digest: all active staff (not gate/kitchen helpers), or task owners + Super Admins; plus extra addresses. */

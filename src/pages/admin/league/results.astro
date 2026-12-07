@@ -59,7 +59,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
   function draw() {
     var list = state.fixtures.filter(function (f) { return f.matchday === state.md; });
     state.rows = list.map(function (f) {
-      var st = el('select', { 'aria-label': 'Status: ' + f.home.name + ' vs ' + f.away.name });
+      var st = el('select', { 'aria-label': 'Status: ' + f.home.name + ' VS ' + f.away.name });
       [['scheduled', 'Not played'], ['live', 'Live'], ['half_time', 'Half time'], ['full_time', 'Full time'], ['awarded', 'Awarded'], ['abandoned', 'Abandoned'], ['postponed', 'Postponed'], ['cancelled', 'Cancelled']]
         .forEach(function (o) { st.add(new Option(o[1], o[0], false, o[0] === f.status)); });
       var hg = el('input', { type: 'number', inputmode: 'numeric', min: 0, max: 30, step: 1, value: f.homeGoals ?? '', 'aria-label': f.home.name + ' goals' });
@@ -102,8 +102,8 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     rows.forEach(function (r) {
       var f = r.f, wasDone = ['full_time', 'awarded'].indexOf(f.status) >= 0;
       var before = outcome(f.homeGoals, f.awayGoals), after = outcome(val(r.hg) === null ? null : Number(r.hg.value), val(r.ag) === null ? null : Number(r.ag.value));
-      if (wasDone && before && after && before !== after) warnings.push(f.home.name + ' vs ' + f.away.name + ': the result changes from a ' + before + ' to a ' + after + '.');
-      else if (wasDone && f.kickoff && Date.parse(f.kickoff) < Date.now() - 3 * 864e5) warnings.push(f.home.name + ' vs ' + f.away.name + ' was played over 3 days ago: you are changing an old result.');
+      if (wasDone && before && after && before !== after) warnings.push(f.home.name + ' VS ' + f.away.name + ': the result changes from a ' + before + ' to a ' + after + '.');
+      else if (wasDone && f.kickoff && Date.parse(f.kickoff) < Date.now() - 3 * 864e5) warnings.push(f.home.name + ' VS ' + f.away.name + ' was played over 3 days ago: you are changing an old result.');
     });
     var go = function () {
       var body = { competition: state.comp.slug, rows: rows.map(function (r) {

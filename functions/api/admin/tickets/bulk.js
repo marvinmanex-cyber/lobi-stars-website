@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env }) {
     if (b.discounts) {
       for (const m of matches) for (const t of m.tiers) {
         const off = Number(b.discounts[t.tier]) || 0, price = b.prices?.[t.tier] !== undefined && b.prices[t.tier] !== '' ? Number(b.prices[t.tier]) : t.priceNaira;
-        if (off > 0 && price > 0 && off >= price) return fail(`${t.label}: the discount (₦${off.toLocaleString('en-NG')}) must be less than the price (₦${price.toLocaleString('en-NG')}) for ${m.homeTeam} vs ${m.awayTeam}.`);
+        if (off > 0 && price > 0 && off >= price) return fail(`${t.label}: the discount (₦${off.toLocaleString('en-NG')}) must be less than the price (₦${price.toLocaleString('en-NG')}) for ${m.homeTeam} VS ${m.awayTeam}.`);
       }
     }
     for (const m of matches) await saveTicketSettings(env.DB, m.id, parsed, staff);

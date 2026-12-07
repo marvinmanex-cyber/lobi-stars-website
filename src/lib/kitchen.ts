@@ -292,7 +292,7 @@ function renderMenu() {
   const pop = onTable ? null : popularCat();
   const cats = pop ? [pop, ...sortedCats()] : sortedCats();
   if (!cats.length) { $('kxMenu').innerHTML = '<p class="kx-empty">The menu will be ready on match day.</p>'; $('kxTabs').innerHTML = ''; return; }
-  $('kxTabs').innerHTML = (onTable ? '<a class="kx-tab" href="#cat-table" data-cat="table" aria-current="true">🍽️ On the table</a>' : '') + cats.map((c, i) => `<a class="kx-tab" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}"${i === 0 && !onTable ? ' aria-current="true"' : ''}>${esc(c.name)}</a>`).join('');
+  $('kxTabs').innerHTML = (onTable ? '<a class="kx-tab" href="#cat-table" data-cat="table" aria-current="true">On the table</a>' : '') + cats.map((c, i) => `<a class="kx-tab" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}"${i === 0 && !onTable ? ' aria-current="true"' : ''}>${esc(c.name)}</a>`).join('');
   const isDrinks = (c: Cat) => !mgr && /drink/i.test(c.name) && c.items.length >= 2;
   $('kxMenu').innerHTML = cats.map(c => isDrinks(c) ? `<section class="kx-cat kx-cat--drinks" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2><div class="kd-slot"></div></section>` : `<section class="kx-cat${c.id === 'popular' ? ' kx-cat--popular' : /combo/i.test(c.name) ? ' kx-cat--combo' : ''}" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2><ul class="kx-grid">${c.items.map(card).join('')}</ul></section>`).join('') + photoCredits();
   placeDrinks(cats.find(isDrinks) || null);
@@ -387,7 +387,7 @@ function renderState() {
   if (dealOn && !deal) { deal = document.createElement('p'); deal.id = 'kxDeal'; deal.className = 'kx-banner kx-deal'; deal.setAttribute('role', 'status'); $('kxClosed').before(deal); }
   if (deal) {
     deal.hidden = !dealOn;
-    if (dealOn) { const left = Math.max(0, Math.ceil((Date.parse(menu.goalDeal!.until) - Date.now()) / 60000)); deal.innerHTML = `<b>⚽ GOAL DEAL: ${menu.goalDeal!.percent}% off</b><span>Lobi Stars scored! ${menu.goalDeal!.percent}% comes off your order at checkout for about ${left} more minute${left === 1 ? '' : 's'}.</span>`; }
+    if (dealOn) { const left = Math.max(0, Math.ceil((Date.parse(menu.goalDeal!.until) - Date.now()) / 60000)); deal.innerHTML = `<b>GOAL DEAL: ${menu.goalDeal!.percent}% off</b><span>Lobi Stars scored! ${menu.goalDeal!.percent}% comes off your order at checkout for about ${left} more minute${left === 1 ? '' : 's'}.</span>`; }
   }
   const pill = $('kxPill');
   const soon = !menu.open && menu.reason === 'opening-soon';
@@ -425,7 +425,7 @@ async function loadFixture() {
     kickoffAt = when.getTime(); whenOptions();
     const date = when.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Lagos' });
     const time = when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Lagos' });
-    $('kxFix').innerHTML = `${esc(home.home_team)} vs ${esc(home.away_team)}<small>${esc(date)} · ${esc(time)} · McCarthy Stadium</small>`;
+    $('kxFix').innerHTML = `${esc(home.home_team)} VS ${esc(home.away_team)}<small>${esc(date)} · ${esc(time)} · McCarthy Stadium</small>`;
   } catch { /* keep the default text */ }
 }
 
@@ -585,7 +585,7 @@ function renderStatus(o: Order) {
   $('kxWhenShow').hidden = !(o.deliverWhen && o.deliverWhen !== 'now') || o.status === 'DELIVERED';
   $('kxWhenShow').textContent = o.deliverWhen === 'half-time' ? `Ordered for half-time${due ? ` (about ${due})` : ''}.` : o.deliverWhen === 'kickoff' ? `Ordered for kick-off${due ? ` (${due})` : ''}.` : '';
   $('kxAlertBtn').hidden = !step || ['OUT_FOR_DELIVERY', 'DELIVERED', 'FAILED_DELIVERY'].includes(o.status) || !('PushManager' in window) || !('serviceWorker' in navigator);
-  if (o.alerts || alertsOn) { $('kxAlertBtn').classList.add('on'); $('kxAlertBtn').textContent = "🔔 Alerts on: we'll tell you when it's on the way"; }
+  if (o.alerts || alertsOn) { $('kxAlertBtn').classList.add('on'); $('kxAlertBtn').textContent = "Alerts on: we'll tell you when it's on the way"; }
   document.querySelectorAll<HTMLElement>('#kxSteps li').forEach(li => {
     const n = Number(li.dataset.step);
     li.classList.toggle('done', n <= step); li.classList.toggle('now', n === step + 1 && step > 0 && step < 4);
@@ -670,7 +670,7 @@ async function turnOnAlerts() {
     const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) }));
     const r = await post('/api/food/notify', { ref: current.ref, t: current.token, subscription: sub.toJSON() });
     if (!r.ok) throw new Error(r.d.error || 'Alerts could not be turned on.');
-    alertsOn = true; btn.classList.add('on'); btn.textContent = "🔔 Alerts on: we'll tell you when it's on the way";
+    alertsOn = true; btn.classList.add('on'); btn.textContent = "Alerts on: we'll tell you when it's on the way";
     gaEvent('kitchen_alerts_on');
   } catch (err) { $('kxStatus').textContent = (err as Error).message; btn.disabled = false; }
 }

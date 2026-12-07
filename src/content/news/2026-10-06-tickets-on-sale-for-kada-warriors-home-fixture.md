@@ -1,6 +1,6 @@
 ---
 title: "Tickets on sale now for Kada Warriors home fixture"
-summary: "Regular, Premium and VIP tickets for Lobi Stars FC vs Kada Warriors FC are available online, with QR-code tickets sent straight to your email."
+summary: "Regular, Premium and VIP tickets for Lobi Stars FC VS Kada Warriors FC are available online, with QR-code tickets sent straight to your email."
 category: Tickets
 coverImage: /images/popular-stand2.jpg
 imageAlt: "Supporters' stand at McCarthy Stadium"
@@ -14,7 +14,7 @@ status: "draft"
 isBanner: false
 ---
 
-Tickets for Lobi Stars FC vs Kada Warriors FC on Friday 23 October 2026 are now on sale.
+Tickets for Lobi Stars FC VS Kada Warriors FC on Friday 23 October 2026 are now on sale.
 
 ## How to buy
 

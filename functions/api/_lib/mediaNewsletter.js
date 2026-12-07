@@ -103,9 +103,9 @@ export async function issueFrom(db, v, { edition, date = new Date().toISOString(
   add('table', lines(`Lobi Stars: ${v.table.position}${/^\d+$/.test(v.table.position) ? ordinal(v.table.position) : ''} with ${v.table.points} points`, v.table.top ? `Top of the conference: ${v.table.top}` : ''));
   add('squad', lines(v.squad.injuries ? `Injuries: ${v.squad.injuries}` : '', v.squad.returns ? `Returns: ${v.squad.returns}` : '', v.squad.suspensions ? `Suspensions: ${v.squad.suspensions}` : ''));
   const n = v.nextMatch;
-  add('nextMatch', lines(`Lobi Stars v ${n.opponent}`, `${n.date} · kick-off ${n.kickoff} · ${n.venue}`, n.form ? `Their form: ${n.form}` : '', n.expect), null, n.ticketLink || '/tickets/');
+  add('nextMatch', lines(`Lobi Stars VS ${n.opponent}`, `${n.date} · kick-off ${n.kickoff} · ${n.venue}`, n.form ? `Their form: ${n.form}` : '', n.expect), null, n.ticketLink || '/tickets/');
   const fx = await comingFixtures(db);
-  if (fx.length) add('fixtures', fx.map(e => `${lagosDate(e.event_date)} ${lagosTime(e.event_date)}: ${e.home_team} v ${e.away_team}${e.venue ? ` (${e.venue})` : ''}`).join('\n'), null, '/fixtures/');
+  if (fx.length) add('fixtures', fx.map(e => `${lagosDate(e.event_date)} ${lagosTime(e.event_date)}: ${e.home_team} VS ${e.away_team}${e.venue ? ` (${e.venue})` : ''}`).join('\n'), null, '/fixtures/');
   if (v.spotlight.name || v.spotlight.text) add('spotlight', lines(v.spotlight.name, v.spotlight.text), v.spotlight.photo);
   add('clubNews', v.clubNews, null, '/news/');
   add('fans', v.fans);

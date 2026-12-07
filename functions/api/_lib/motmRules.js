@@ -113,7 +113,7 @@ export function announcementView(data, { opponent, venue = 'McCarthy Stadium', s
   const first = String(w.name).split(' ')[0];
   const lines = [
     `Your Man of the Match: ${w.name}!`,
-    `Lobi Stars fans have spoken. ${w.name}${w.number != null ? ` (#${w.number})` : ''} is the Man of the Match for Lobi Stars vs ${opponent} at ${venue}, with ${w.votes} vote${w.votes === 1 ? '' : 's'} (${w.percent}% of the fan vote). Congratulations, ${first}!`,
+    `Lobi Stars fans have spoken. ${w.name}${w.number != null ? ` (#${w.number})` : ''} is the Man of the Match for Lobi Stars VS ${opponent} at ${venue}, with ${w.votes} vote${w.votes === 1 ? '' : 's'} (${w.percent}% of the fan vote). Congratulations, ${first}!`,
   ];
   if (sponsor) lines.push(`The Lobi Stars Man of the Match award is proudly sponsored by ${sponsor.name}.`);
   return { winner: w, top3: data.top3, totalVotes: data.totalVotes, tieBroken: !!data.tieBroken, announcedAt: data.announcedAt, message: lines.join('\n') };

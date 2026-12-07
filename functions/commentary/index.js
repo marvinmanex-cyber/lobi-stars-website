@@ -17,7 +17,7 @@ export async function onRequestGet({ request, env }) {
     : !st.enabled ? 'Off air'
     : f?.commentaryStart ? `Off air – commentary starts at ${when(f.commentaryStart)}` : 'Off air – check back on matchday';
   const upcoming = st.upcoming.length
-    ? st.upcoming.map(u => `<li><div><span class="cm-teams">${esc(u.home_team)} vs ${esc(u.away_team)}</span><span class="cm-when">${esc(fmtDate(u.event_date))} · Kick-off ${esc(fmtTime(u.event_date))} · Commentary from ${esc(fmtTime(u.commentaryStart || u.event_date))}</span></div></li>`).join('')
+    ? st.upcoming.map(u => `<li><div><span class="cm-teams">${esc(u.home_team)} VS ${esc(u.away_team)}</span><span class="cm-when">${esc(fmtDate(u.event_date))} · Kick-off ${esc(fmtTime(u.event_date))} · Commentary from ${esc(fmtTime(u.commentaryStart || u.event_date))}</span></div></li>`).join('')
     : '<li class="cm-empty">No live commentary scheduled yet. Check the fixtures for the next match.</li>';
 
   return renderPage(request, env, '/commentary/', [

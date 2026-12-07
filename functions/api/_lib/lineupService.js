@@ -206,7 +206,7 @@ export async function applyChanges(db, actor, matchId, side, baseVersion, change
       // the Statistics Center keeps formations on the match too (one value, the sheet is its owner)
       db.prepare(`UPDATE sx_matches SET ${side === 'home' ? 'formation_home = ?, formation_home_finish = ?' : 'formation_away = ?, formation_away_finish = ?'}, updated_at = ? WHERE id = ?`).bind(formation || null, formationFinish || null, nowIso(), matchId),
     ]);
-    await sxLog(db, logActor(actor), s.status === 'locked' ? 'lineup_correction' : 'lineup_change', { itemType: 'lineup', itemId: s.id, itemTitle: `${m.home_team} v ${m.away_team} (${side})`, details: (reason ? `Reason: ${reason}. ` : '') + summary.join(', '), request });
+    await sxLog(db, logActor(actor), s.status === 'locked' ? 'lineup_correction' : 'lineup_change', { itemType: 'lineup', itemId: s.id, itemTitle: `${m.home_team} VS ${m.away_team} (${side})`, details: (reason ? `Reason: ${reason}. ` : '') + summary.join(', '), request });
     return { ok: true, merged: changedSince.length > 0, sheet: await getSheet(db, matchId, side, actor) };
   }
   return { error: 'Several people are saving at the same moment. Please try again.', status: 409 };

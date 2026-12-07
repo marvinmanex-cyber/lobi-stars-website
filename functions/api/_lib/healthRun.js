@@ -185,7 +185,7 @@ async function healthEmail(env, origin, failNow, resolved) {
   if (failNow.length) await sendEmail(env, { to, subject: failNow.length === 1 ? `Website problem: ${failNow[0].name}` : `Website problems: ${failNow.length} things are broken`,
     html: wrap(origin, `<p>Website Health found ${failNow.length === 1 ? 'a problem' : `${failNow.length} problems`}:</p>${failNow.map(block).join('')}`) });
   if (resolved.length) await sendEmail(env, { to, subject: `Resolved: ${resolved.map(x => x.name).join(', ').slice(0, 120)}`,
-    html: wrap(origin, `<p>Fixed and working again:</p>${resolved.map(x => `<p>✅ <strong>${esc(x.name)}</strong></p>`).join('')}`) });
+    html: wrap(origin, `<p>Fixed and working again:</p>${resolved.map(x => `<p><strong>${esc(x.name)}</strong></p>`).join('')}`) });
 }
 
 /** The daily summary (08:00 Nigeria time) of everything that still needs attention. */

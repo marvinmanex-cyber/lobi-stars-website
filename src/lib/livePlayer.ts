@@ -252,7 +252,7 @@ class LiveEngine {
     if (!('mediaSession' in navigator) || !this.info) return;
     const f = this.info.fixture;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: f ? `Lobi Stars vs ${opponentOf(f)} – Live` : this.info.brand,
+      title: f ? `Lobi Stars VS ${opponentOf(f)} – Live` : this.info.brand,
       artist: this.info.brand,
       album: 'Match Commentary',
       artwork: [192, 512].map(s => ({ src: `/images/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })),

@@ -161,7 +161,7 @@ function ticketHtml(t: any) {
     <div class="mk-ord-top"><span class="mk-ord-no">#${esc(String(t.ref).split('-').pop())}</span><span class="mk-mins">${esc(mins(t.minutes))}</span></div>
     <div class="mk-status" style="margin-top:-6px">${esc(t.ref)}</div>
     ${t.late ? '<div><span class="mk-late">LATE</span></div>' : ''}
-    ${t.deliverWhen && t.deliverWhen !== 'now' ? `<div class="mk-due">⏱ ${t.deliverWhen === 'half-time' ? 'HALF-TIME' : 'KICK-OFF'}${t.deliverAt ? ` · due ${esc(new Date(t.deliverAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }))}` : ''}</div>` : ''}
+    ${t.deliverWhen && t.deliverWhen !== 'now' ? `<div class="mk-due">${t.deliverWhen === 'half-time' ? 'HALF-TIME' : 'KICK-OFF'}${t.deliverAt ? ` · due ${esc(new Date(t.deliverAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }))}` : ''}</div>` : ''}
     ${t.customer || t.where ? `<div class="mk-who2">${esc([t.customer, t.where].filter(Boolean).join(' · '))}</div>` : ''}
     <ul class="mk-items">${t.items.map((i: any) => `<li>${esc(i.qty)} × ${esc(i.name)}${i.note ? `<em>${esc(i.note)}</em>` : ''}</li>`).join('')}</ul>
     ${t.note ? `<div class="mk-onote">Note: ${esc(t.note)}</div>` : ''}
@@ -399,16 +399,16 @@ const PAGES: Record<string, () => Promise<void>> = {
       const all = d.groups.flatMap((g: any) => g.dishes), on = all.filter((m: any) => !m.soldOut).length;
       main.innerHTML = (all.length ? `<section class="mk-section"><div class="mk-box mk-allbox"><div><b>${on} of ${all.length} dishes are ON</b><span>Fans can order only dishes that are ON. Changes show on the fans' menu within a minute.</span></div>
           ${d.canAll ? `<div class="mk-actions" style="justify-content:flex-start;margin:0"><button type="button" class="mk-btn go" data-all="all_on">Turn all ON</button><button type="button" class="mk-btn danger" data-all="all_off">Turn all OFF</button></div>` : ''}</div></section>` : '')
-        + (d.goalDeal ? `<section class="mk-section"><h2>⚽ Goal deal</h2><form class="mk-box" id="dealF">
+        + (d.goalDeal ? `<section class="mk-section"><h2>Goal deal</h2><form class="mk-box" id="dealF">
             <p style="margin:0 0 10px">When Lobi Stars score at a home match, food is money off for a few minutes. Fans see it on the menu, and fans with match alerts get it with the goal alert. ${d.goalDeal.activeUntil ? `<b>A goal deal is on now, until ${esc(new Date(d.goalDeal.activeUntil).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }))}.</b>` : ''}</p>
             <label style="display:flex;gap:10px;align-items:center;min-height:48px;font-size:18px"><input type="checkbox" id="gdOn" ${d.goalDeal.enabled ? 'checked' : ''} style="width:26px;height:26px" /> Goal deals on</label>
             <div class="mk-filters"><div class="mk-field"><label for="gdPct">Percent off</label><input id="gdPct" inputmode="numeric" value="${esc(d.goalDeal.percent)}" /></div><div class="mk-field"><label for="gdMin">For how many minutes</label><input id="gdMin" inputmode="numeric" value="${esc(d.goalDeal.minutes)}" /></div></div>
             <button class="mk-btn go" type="submit">Save goal deal</button></form></section>` : '')
-        + (d.slotCapacity !== null && d.slotCapacity !== undefined ? `<section class="mk-section"><h2>⏱ Half-time slots</h2><form class="mk-box" id="slotF">
+        + (d.slotCapacity !== null && d.slotCapacity !== undefined ? `<section class="mk-section"><h2>Half-time slots</h2><form class="mk-box" id="slotF">
             <p style="margin:0 0 10px">Half-time orders are spread over three slots: start (45'), middle (50') and end (55') of half-time. When a slot is full, fans are offered the next one. 0 means no limit.</p>
             <div class="mk-filters"><div class="mk-field"><label for="slCap">Orders per slot</label><input id="slCap" inputmode="numeric" value="${esc(d.slotCapacity)}" /></div></div>
             <button class="mk-btn go" type="submit">Save</button></form></section>` : '')
-        + (d.payTransfer !== null && d.payTransfer !== undefined ? `<section class="mk-section"><h2>🏦 Pay by bank transfer</h2><form class="mk-box" id="ptF">
+        + (d.payTransfer !== null && d.payTransfer !== undefined ? `<section class="mk-section"><h2>Pay by bank transfer</h2><form class="mk-box" id="ptF">
             <p style="margin:0 0 10px">Fans get a one-time account number from Paystack and pay from any bank app. Paystack confirms the payment by itself, so nobody checks transfers by hand. Switch on only after Paystack has turned on "Transfer" for the kitchen's payments.</p>
             <label style="display:flex;gap:10px;align-items:center;min-height:48px;font-size:18px"><input type="checkbox" id="ptOn" ${d.payTransfer ? 'checked' : ''} style="width:26px;height:26px" /> Show "Pay by bank transfer" to fans</label>
             <button class="mk-btn go" type="submit">Save</button></form></section>` : '')
@@ -541,7 +541,7 @@ const PAGES: Record<string, () => Promise<void>> = {
     main.innerHTML = `<form class="mk-box" id="nF"><div class="mk-field"><label for="nT">New note for the next shift</label><textarea id="nT" maxlength="1000" placeholder="e.g. Jollof rice running low, about 20 portions left."></textarea></div><button class="mk-btn go big" type="submit">Post note</button></form><div id="nList"></div>`;
     const draw = async (quiet = false) => {
       const d = await api('notes', { quiet });
-      $('nList').innerHTML = d.notes.length ? `<div class="mk-notes">${d.notes.map((n: any) => `<article class="mk-notecard${n.pinned ? ' pin' : ''}"><p>${n.pinned ? '📌 ' : ''}${esc(n.text)}</p>
+      $('nList').innerHTML = d.notes.length ? `<div class="mk-notes">${d.notes.map((n: any) => `<article class="mk-notecard${n.pinned ? ' pin' : ''}"><p>${esc(n.text)}</p>
         <div class="meta"><span>${esc(n.author)} (${esc(n.code || '')}) · ${esc(dayTime(n.at))}</span><span>
           ${d.canManage ? `<button type="button" class="mk-btn" data-note="${esc(n.id)}" data-act="${n.pinned ? 'unpin' : 'pin'}">${n.pinned ? 'Unpin' : 'Pin'}</button>` : ''}
           ${d.canManage || n.mine ? `<button type="button" class="mk-btn danger" data-note="${esc(n.id)}" data-act="delete">Delete</button>` : ''}</span></div></article>`).join('')}</div>` : '<p class="mk-empty">No handover notes yet.</p>';
@@ -790,7 +790,7 @@ const PAGES: Record<string, () => Promise<void>> = {
     const draw = async () => {
       const [d, pf] = await Promise.all([api('sales-reports'), api('prep-forecast').catch(() => null)]);
       const tLagos = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
-      const prep = pf ? `<section class="mk-section"><h2>🍳 How much to prepare${pf.next ? ` <span class="mk-badge">${esc(pf.next.title)}</span>` : ''}</h2>
+      const prep = pf ? `<section class="mk-section"><h2>How much to prepare${pf.next ? ` <span class="mk-badge">${esc(pf.next.title)}</span>` : ''}</h2>
           ${pf.items.length ? `<p class="mk-status" style="text-transform:none;letter-spacing:0">A suggestion from the last ${pf.basedOn.length} saved report${pf.basedOn.length === 1 ? '' : 's'} (the most recent counts most), plus ${pf.margin}% extra. It never goes below what fans have already paid for. Use your judgement for big matches, rain or holidays.</p>
           <div class="mk-table-wrap"><table class="mk-table"><thead><tr><th>Item</th><th>Prepare</th><th>Already ordered</th><th>Average sold</th><th>Last match</th></tr></thead><tbody>${pf.items.map((i: any) => `<tr><td>${esc(i.name)}</td><td><b>${i.suggest}</b></td><td>${i.preordered}</td><td>${i.average}</td><td>${i.last}</td></tr>`).join('')}</tbody></table></div>`
           : '<p class="mk-empty">No saved reports yet. After the first home match, the suggestion appears here.</p>'}

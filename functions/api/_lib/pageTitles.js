@@ -19,7 +19,7 @@ export function pageMeta(path, { title, description }) {
   if (d.length > 160) d = clip(d, 160);
   return { title: o.title || title, description: d };
 }
-/** Default match titles that fit: "Home vs Away | Match Centre", shorter forms when names are long. */
+/** Default match titles that fit: "Home VS Away | Match Centre", shorter forms when names are long. */
 export function matchTitle(home, away, label) {
-  return fitTitle([`${home} vs ${away} | ${label}`, `${shortTeam(home)} vs ${shortTeam(away)} | ${label}`, `${home} vs ${away}`, `${shortTeam(home)} vs ${shortTeam(away)} | Lobi Stars`]);
+  return fitTitle([`${home} VS ${away} | ${label}`, `${shortTeam(home)} VS ${shortTeam(away)} | ${label}`, `${home} VS ${away}`, `${shortTeam(home)} VS ${shortTeam(away)} | Lobi Stars`]);
 }

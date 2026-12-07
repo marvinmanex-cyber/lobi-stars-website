@@ -1,5 +1,5 @@
 ---
-title: "Match preview: Lobi Stars FC vs Kada Warriors FC"
+title: "Match preview: Lobi Stars FC VS Kada Warriors FC"
 summary: "Everything you need to know ahead of the Conference D meeting with Kada Warriors at McCarthy Stadium on Friday 23 October."
 category: First Team
 coverImage: /images/stadium-1.jpg

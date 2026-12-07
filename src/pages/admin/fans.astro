@@ -7,7 +7,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <AdminNav current="fans" />
     <div class="stag">Fans &amp; Inbox</div>
     <h1 class="stitle">Fan <span class="r">Database</span></h1>
-    <p class="fd-links"><a href="/admin/contact-sources/">📊 Contact sources chart</a> · <a href="/admin/fans/duplicates/">🔍 Possible duplicates</a></p>
+    <p class="fd-links"><a href="/admin/contact-sources/">Contact sources chart</a> · <a href="/admin/fans/duplicates/">Possible duplicates</a></p>
     <p class="muted fd-lede">
       Everyone who has given us their details (newsletter, contact form, fan accounts, membership, tickets, partnership
       enquiries, food orders and downloads), merged into one row per person by email or phone number.
@@ -18,9 +18,9 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <div class="panel fd-exports" id="exports" hidden>
       <h2>Downloads</h2>
       <div class="fd-btns">
-        <a class="fd-dl red" href="/api/admin/fans/export?type=xlsx" data-export>⬇ Download All Contacts (Excel)</a>
-        <a class="fd-dl blue" href="/api/admin/fans/export?type=filtered" data-export data-filtered>⬇ Download Filtered List (Excel)</a>
-        <a class="fd-dl green" href="/api/admin/fans/export?type=marketing" data-export>⬇ Marketing List (Excel)</a>
+        <a class="fd-dl red" href="/api/admin/fans/export?type=xlsx" data-export>Download All Contacts (Excel)</a>
+        <a class="fd-dl blue" href="/api/admin/fans/export?type=filtered" data-export data-filtered>Download Filtered List (Excel)</a>
+        <a class="fd-dl green" href="/api/admin/fans/export?type=marketing" data-export>Marketing List (Excel)</a>
         <a class="btn-o sm" href="/api/admin/fans/export?type=sources" data-export>Source breakdown (CSV)</a>
         <button type="button" class="btn-o sm" id="backfill" hidden>Import existing records</button>
       </div>
@@ -184,7 +184,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
         `<dt>Marketing consent</dt><dd>${c.marketingConsent ? 'Y' : 'N'}${c.unsubscribedAt ? ` (unsubscribed ${esc(wat(c.unsubscribedAt))})` : ''}</dd></dl>` +
         `<h3>History</h3><ol>${d.history.map(h => `<li>${esc(wat(h.at))} &middot; ${esc(h.source)}${h.detail ? ` &middot; ${esc(h.detail)}` : ''}</li>`).join('')}</ol>` +
         (d.activity && d.activity.messages.length ? `<h3>Messages (${d.activity.messages.length})</h3><ol>${d.activity.messages.map(m => `<li>${esc(wat(m.at))} &middot; ${esc(m.kind)}${m.subject ? ` &middot; <b>${esc(m.subject)}</b>` : ''}<br><span class="muted">${esc(m.message)}</span></li>`).join('')}</ol>` : '') +
-        (d.activity && d.activity.predictions.length ? `<h3>Predict &amp; Win (${d.activity.predictions.length})</h3><ol>${d.activity.predictions.map(x => `<li>${esc(wat(x.at))} &middot; ${esc(x.match)} &middot; predicted ${esc(x.prediction)}${x.winner ? ' &middot; 🏆 winner' : ''}</li>`).join('')}</ol>` : '') +
+        (d.activity && d.activity.predictions.length ? `<h3>Predict &amp; Win (${d.activity.predictions.length})</h3><ol>${d.activity.predictions.map(x => `<li>${esc(wat(x.at))} &middot; ${esc(x.match)} &middot; predicted ${esc(x.prediction)}${x.winner ? ' &middot; winner' : ''}</li>`).join('')}</ol>` : '') +
         (d.activity && d.activity.votes.length ? `<h3>Man of the Match votes (${d.activity.votes.length})</h3><ol>${d.activity.votes.map(x => `<li>${esc(wat(x.at))} &middot; ${esc(x.match)} &middot; ${esc(x.player)}</li>`).join('')}</ol>` : '') +
         (d.activity && d.activity.awardVotes ? `<p class="muted">Fan award votes: ${d.activity.awardVotes}</p>` : '') +
         (d.foodOrders && d.foodOrders.length ? `<h3>In-seat food orders (${d.foodOrders.length})</h3><ol>${d.foodOrders.map(o => `<li>${esc(wat(o.at))} &middot; ${esc(o.ref)} &middot; ${esc(o.items)} &middot; ₦${(o.totalKobo / 100).toLocaleString('en-NG')} &middot; ${esc(o.seat)}</li>`).join('')}</ol>` : '');

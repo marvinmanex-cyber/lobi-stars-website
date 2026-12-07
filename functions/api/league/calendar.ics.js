@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
       if (!/^\d{1,9}$/.test(fixture)) return badRequest('Unknown fixture.');
       list = list.filter(f => f.id === Number(fixture));
       if (!list.length) return new Response('Not found', { status: 404 });
-      name = `${list[0].home.name} vs ${list[0].away.name}`;
+      name = `${list[0].home.name} VS ${list[0].away.name}`;
     } else if (teamParam) {
       const team = findTeam(league, teamParam);
       if (!team) return badRequest('Unknown team.');

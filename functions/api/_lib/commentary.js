@@ -254,7 +254,7 @@ export async function broadcastStats(db, fromIso, toIso) {
     const peak = await db.prepare(`SELECT peak, peak_at FROM commentary_peaks WHERE event_id = ?`).bind(f.id).first();
     const ev = hasEvents ? (await db.prepare(`SELECT name, COUNT(*) AS n FROM track_events WHERE label = ? AND name IN ('commentary_play', 'commentary_error') GROUP BY name`).bind(f.id).all()).results : [];
     out.push({
-      id: f.id, match: `${f.home_team} vs ${f.away_team}`, date: f.event_date,
+      id: f.id, match: `${f.home_team} VS ${f.away_team}`, date: f.event_date,
       listens: ev.find(e => e.name === 'commentary_play')?.n || 0,
       uniqueListeners: l?.sessions || 0,
       avgMinutes: l?.avg_min ? Math.round(l.avg_min * 10) / 10 : 0,

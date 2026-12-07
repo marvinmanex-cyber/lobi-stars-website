@@ -102,7 +102,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
   function showPause(p) {
     if (!p) return; pauseNow = p;
     var st = $('pauseState');
-    st.textContent = p.paused ? '⏸ Online ticket sales are PAUSED. Nobody can buy tickets online.' : '✅ Online ticket sales are running normally.';
+    st.textContent = p.paused ? 'Online ticket sales are PAUSED. Nobody can buy tickets online.' : 'Online ticket sales are running normally.';
     st.className = 'tk-pause-state ' + (p.paused ? 'is-paused' : 'is-on');
     if (document.activeElement !== $('pauseMsg')) $('pauseMsg').value = p.message || '';
     $('pauseOn').hidden = !!p.paused; $('pauseOff').hidden = !p.paused;
@@ -166,7 +166,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
       LA.api('/api/admin/tickets/match/' + encodeURIComponent(m.id), { method: 'PUT', body: body }).then(function (r) { r.ok ? (LA.toast('Saved'), load()) : LA.toast(r.d.error || 'Could not save.', true); });
     });
     return el('div', { class: 'tk-m' },
-      el('div', { class: 'tk-m-head' }, el('span', {}, el('b', { text: (m.matchday ? 'Matchday ' + m.matchday + ': ' : '') + m.homeTeam + ' vs ' + m.awayTeam }), el('br'), el('span', { class: 'la-muted', text: LA.date(m.kickoff) + ', ' + LA.time(m.kickoff) + ' · ' + m.venue })),
+      el('div', { class: 'tk-m-head' }, el('span', {}, el('b', { text: (m.matchday ? 'Matchday ' + m.matchday + ': ' : '') + m.homeTeam + ' VS ' + m.awayTeam }), el('br'), el('span', { class: 'la-muted', text: LA.date(m.kickoff) + ', ' + LA.time(m.kickoff) + ' · ' + m.venue })),
         el('span', { class: 'la-chip ' + (m.state === 'on_sale' ? 'full_time' : m.state === 'sold_out' ? 'cancelled' : '') , text: STATE[m.state] || m.state })),
       el('div', { class: 'tk-m-grid' }, tierBoxes),
       el('div', { class: 'la-row', style: 'margin-top:10px;align-items:flex-end' },

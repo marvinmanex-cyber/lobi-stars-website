@@ -1,9 +1,9 @@
 // Match-day alerts for fans: phone / computer notifications (Web Push) for
-//   radio    🎙️ the pre-match radio show / commentary goes on air (Lobi Stars FC Live)
-//   match    ⚽ kick-off, half-time, second half, full time
-//   goals    🥅 goals
+//   radio    the pre-match radio show / commentary goes on air (Lobi Stars FC Live)
+//   match    kick-off, half-time, second half, full time
+//   goals    goals
 // plus any alert staff send by hand (Admin › Matchday › Fan Match Alerts).
-// Fans turn them on with "🔔 Match alerts" on the commentary, match and
+// Fans turn them on with "Match alerts" on the commentary, match and
 // fixtures pages and the homepage; no account or personal details needed.
 //
 // Sending: an alert becomes a job; subscribers are sent in batches of 40
@@ -79,20 +79,20 @@ const matchUrl = e => { try { return `/matches/${matchSlug(e)}/`; } catch { retu
 
 /** The text for an automatic alert. */
 export function alertText(kind, event, extra = {}) {
-  const vs = `${short(event.home_team)} vs ${short(event.away_team)}`;
+  const vs = `${short(event.home_team)} VS ${short(event.away_team)}`;
   switch (kind) {
     case 'radio_live': return extra.preMatch
-      ? { title: '🎙️ Pre-match show is live', body: `Lobi Stars FC Live: build-up and analysis before ${vs}. Tap to listen.`, url: '/commentary/' }
-      : { title: '🎙️ Live commentary has started', body: `Lobi Stars FC Live: ${vs}. Tap to listen.`, url: '/commentary/' };
-    case 'kickoff': return { title: `⚽ Kick-off! ${vs}`, body: 'Follow live updates, listen to the commentary and vote for Man of the Match.', url: matchUrl(event) };
-    case 'halftime': return { title: `⏸️ Half-time: ${scoreLine(event, extra.home, extra.away)}`, body: 'Tap for the first-half updates.', url: matchUrl(event) };
-    case 'second_half': return { title: `▶️ Second half under way: ${scoreLine(event, extra.home, extra.away)}`, body: 'Follow it live.', url: matchUrl(event) };
-    case 'fulltime': return { title: `🏁 Full time: ${scoreLine(event, extra.home, extra.away)}`, body: 'Tap for the match report, Man of the Match and Predict & Win.', url: matchUrl(event) };
+      ? { title: 'Pre-match show is live', body: `Lobi Stars FC Live: build-up and analysis before ${vs}. Tap to listen.`, url: '/commentary/' }
+      : { title: 'Live commentary has started', body: `Lobi Stars FC Live: ${vs}. Tap to listen.`, url: '/commentary/' };
+    case 'kickoff': return { title: `Kick-off! ${vs}`, body: 'Follow live updates, listen to the commentary and vote for Man of the Match.', url: matchUrl(event) };
+    case 'halftime': return { title: `Half-time: ${scoreLine(event, extra.home, extra.away)}`, body: 'Tap for the first-half updates.', url: matchUrl(event) };
+    case 'second_half': return { title: `▶ Second half under way: ${scoreLine(event, extra.home, extra.away)}`, body: 'Follow it live.', url: matchUrl(event) };
+    case 'fulltime': return { title: `Full time: ${scoreLine(event, extra.home, extra.away)}`, body: 'Tap for the match report, Man of the Match and Predict & Win.', url: matchUrl(event) };
     case 'goal': {
       const lobi = /lobi stars/i.test(extra.scorerTeam || '');
-      return { title: `${lobi ? '⚽ GOAL for Lobi Stars!' : '⚽ Goal'} ${scoreLine(event, extra.home, extra.away)}`, body: `${short(extra.scorerTeam)} score${extra.minute ? ` (${extra.minute}')` : ''}. Tap to follow live.`, url: matchUrl(event) };
+      return { title: `${lobi ? 'GOAL for Lobi Stars!' : 'Goal'} ${scoreLine(event, extra.home, extra.away)}`, body: `${short(extra.scorerTeam)} score${extra.minute ? ` (${extra.minute}')` : ''}. Tap to follow live.`, url: matchUrl(event) };
     }
-    case 'food_halftime': return { title: '🍽️ Half-time is coming', body: 'Order now from MatchDay Kitchen and get your food at half-time, at your seat.', url: '/kitchen/?utm_source=push&utm_medium=halftime' };
+    case 'food_halftime': return { title: 'Half-time is coming', body: 'Order now from MatchDay Kitchen and get your food at half-time, at your seat.', url: '/kitchen/?utm_source=push&utm_medium=halftime' };
     default: return null;
   }
 }
@@ -126,7 +126,7 @@ export async function autoAlert(env, kind, event, extra = {}, { onceKey, waitUnt
     if (!claim.meta?.changes) return null;
     const t = alertText(kind, event, extra);
     if (!t) return null;
-    if (deal) { t.body = `${t.body} 🍔 Goal deal: ${deal.percent}% off MatchDay Kitchen for ${deal.minutes} minutes!`; t.url = '/kitchen/?utm_source=push&utm_medium=goal_deal'; }
+    if (deal) { t.body = `${t.body} Goal deal: ${deal.percent}% off MatchDay Kitchen for ${deal.minutes} minutes!`; t.url = '/kitchen/?utm_source=push&utm_medium=goal_deal'; }
     const id = await createJob(db, { kind, category: AUTO_KINDS[kind].category, eventId: event.id, ...t });
     const job = runFanPush(env, { origin });
     if (waitUntil) waitUntil(job); else await job;

@@ -8,7 +8,7 @@ const ICON = '/images/matchday-kitchen/icon-192.png';
 const OFFLINE = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>No connection | MatchDay Kitchen</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07471a;color:#fff;font:18px/1.5 Arial,Helvetica,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
 .c{max-width:420px}h1{font-size:28px;margin:12px 0 8px}button{margin-top:18px;min-height:56px;padding:0 28px;border:0;border-radius:12px;background:#fff;color:#07471a;font-weight:bold;font-size:18px;cursor:pointer}</style></head>
-<body><div class="c"><div style="font-size:56px" aria-hidden="true">📶</div><h1>No connection</h1><p>The MatchDay Kitchen app needs the internet to show live orders. Check the Wi-Fi or mobile data, then try again.</p>
+<body><div class="c"><div style="font-size:56px" aria-hidden="true"></div><h1>No connection</h1><p>The MatchDay Kitchen app needs the internet to show live orders. Check the Wi-Fi or mobile data, then try again.</p>
 <button onclick="location.reload()">Try again</button></div><script>addEventListener('online',()=>location.reload())</script></body></html>`;
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -22,7 +22,7 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     let d = {};
     try { d = e.data ? e.data.json() : {}; } catch { d = {}; }
-    await self.registration.showNotification(d.title || '🍽️ New MatchDay Kitchen order', {
+    await self.registration.showNotification(d.title || 'New MatchDay Kitchen order', {
       body: d.body || 'Open MatchDay Kitchen.', tag: d.ref ? `kitchen-${d.ref}` : 'kitchen', renotify: true,
       requireInteraction: d.attempt !== 'test' && d.loud !== false, silent: d.loud === false, vibrate: d.loud === false ? [] : [300, 100, 300, 100, 500], icon: ICON, badge: ICON,
       data: { url: d.url || '/matchday-kitchen/' },

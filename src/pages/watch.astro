@@ -121,11 +121,11 @@ import WhatsAppChannel from '../components/WhatsAppChannel.astro';
     date.append(el('b', '', day(m.event_date, { day: 'numeric' })), el('span', '', day(m.event_date, { month: 'short' })));
     const mid = el('div');
     const teams = el('div', 'wv-teams');
-    teams.append(crest(m.home_team, 32), `${m.home_team} vs ${m.away_team}`);
+    teams.append(crest(m.home_team, 32), `${m.home_team} VS ${m.away_team}`);
     if (isLive(m)) teams.append(el('span', 'wv-live', 'Live now'));
     mid.append(teams, el('span', 'wv-meta', isLive(m) ? 'Streaming now' : `${day(m.event_date, { weekday: 'long' })} · Live from kick-off, ${fmtTime(m.event_date)}`));
     const acts = el('div', 'wv-acts');
-    acts.append(link(`/matches/${m.slug}/live#watch`, isLive(m) ? '▶ Watch live' : '▶ Watch', 'btn-p'), link('/commentary/', '🎧 Listen', 'btn-o'));
+    acts.append(link(`/matches/${m.slug}/live#watch`, isLive(m) ? '▶ Watch live' : '▶ Watch', 'btn-p'), link('/commentary/', 'Listen', 'btn-o'));
     row.append(date, mid, acts);
     return row;
   }

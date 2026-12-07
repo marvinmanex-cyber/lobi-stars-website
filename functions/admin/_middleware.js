@@ -86,7 +86,7 @@ function deniedPage(admin, url) {
   .i { font-size: 44px; } h1 { margin: 8px 0 10px; font-size: 24px; } p { color: var(--muted); margin: 0 0 14px; }
   a.b { display: inline-block; margin-top: 8px; padding: 11px 20px; border-radius: 8px; background: var(--red); color: #fff; text-decoration: none; font-weight: 700; }
 </style></head><body><main>
-<div class="i" aria-hidden="true">🔒</div>
+<div class="i" aria-hidden="true"></div>
 <h1>You don't have access to this section</h1>
 <p>You're signed in as <strong>${esc(admin.name)}</strong> (${esc(roleLabel(admin))}). Your role doesn't include this screen.</p>
 <p>If you need it for your work, ask a Super Admin to change your role.</p>

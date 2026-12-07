@@ -27,7 +27,7 @@ export async function calendar(db, from, to) {
   const settings = await mcSettings(db);
   const users = (await db.prepare(`SELECT id, full_name FROM mc_users WHERE is_active = 1 ORDER BY full_name`).all()).results.map(u => ({ id: u.id, name: u.full_name }));
   const matches = (await db.prepare(`SELECT id, home_team, away_team, event_date, venue FROM events WHERE active = 1 AND event_date >= ? AND event_date <= ? ORDER BY event_date`).bind(from, to).all().catch(() => ({ results: [] }))).results
-    .filter(e => /lobi stars/i.test(`${e.home_team} ${e.away_team}`)).map(e => ({ kind: 'match', id: e.id, title: `${e.home_team} v ${e.away_team}`, at: e.event_date, home: /lobi stars/i.test(e.home_team), venue: e.venue }));
+    .filter(e => /lobi stars/i.test(`${e.home_team} ${e.away_team}`)).map(e => ({ kind: 'match', id: e.id, title: `${e.home_team} VS ${e.away_team}`, at: e.event_date, home: /lobi stars/i.test(e.home_team), venue: e.venue }));
   const wednesdays = [];
   for (let t = Date.parse(from) - 1; wednesdays.length < 10;) { const w = nextWeekly(settings.newsletter_publish, t); if (w > to) break; wednesdays.push({ kind: 'newsletter', title: 'Lobi Stars Weekly Newsletter goes out', at: w }); t = Date.parse(w) + 60e3; }
   const planned = (await db.prepare(`SELECT c.*, i.status AS item_status, i.correction AS item_correction FROM mc_calendar c LEFT JOIN mc_items i ON i.id = c.item_id WHERE c.due_at IS NULL OR (c.due_at >= ? AND c.due_at <= ?) ORDER BY c.due_at`).bind(from, to).all()).results

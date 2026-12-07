@@ -15,15 +15,15 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       <div class="lb-tools">
         <button type="button" class="lb-open" id="openBtn" aria-live="polite">Ordering…</button>
         <span class="lb-live" id="liveState" aria-live="polite">● Connecting…</span>
-        <a class="btn-o" href="/admin/food-orders/kitchen-alerts/#device" target="_blank" rel="noopener">🔔 Notifications</a>
-        <a class="btn-o" href="/admin/kitchen/" target="_blank" rel="noopener">👩‍🍳 Kitchen Screen</a>
+        <a class="btn-o" href="/admin/food-orders/kitchen-alerts/#device" target="_blank" rel="noopener">Notifications</a>
+        <a class="btn-o" href="/admin/kitchen/" target="_blank" rel="noopener">Kitchen Screen</a>
         <a class="btn-o" href="/admin/food-orders/" target="_blank" rel="noopener">Orders list</a>
       </div>
     </div>
     <p class="lb-msg" id="msg" role="status" aria-live="polite" hidden></p>
 
     <section class="lb-wa" id="waSec" aria-labelledby="waH">
-      <h2 id="waH">💬 WhatsApp orders: confirm and take payment <span data-n="WA"></span></h2>
+      <h2 id="waH">WhatsApp orders: confirm and take payment <span data-n="WA"></span></h2>
       <div class="lb-wa-cards" data-col="WA"></div>
     </section>
 
@@ -117,7 +117,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   let orders = [], known = new Set(), first = true, offset = 0, settings = {};
   const WA = ['AWAITING_WHATSAPP', 'CONFIRMED'];
   // "Chat on WhatsApp" with the right ready-made message for where the order is.
-  const chat = (o, step) => o.wa ? `<a class="lb-chat" href="https://wa.me/${esc(o.wa.phone)}?text=${encodeURIComponent(o.wa.messages[step] || '')}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>` : '';
+  const chat = (o, step) => o.wa ? `<a class="lb-chat" href="https://wa.me/${esc(o.wa.phone)}?text=${encodeURIComponent(o.wa.messages[step] || '')}" target="_blank" rel="noopener">Chat on WhatsApp</a>` : '';
   const placeOf = o => o.fulfilment === 'pickup' ? `<div class="lb-seat">Pickup</div><div class="lb-stand">${esc(o.pickupPoint)}</div>` : `<div class="lb-seat">Seat ${esc(o.seat)}</div><div class="lb-stand">${esc(o.stand || 'Stand not given')}</div>`;
   const ago = iso => { const m = Math.max(0, Math.floor((Date.now() + offset - new Date(iso).getTime()) / 60000)); return m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function waCard(o) {
@@ -125,7 +125,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     return `<article class="lb-card${!first && !known.has(o.id) ? ' new' : ''}" data-id="${esc(o.id)}">
       <div class="lb-top"><div>${placeOf(o)}</div><span class="lb-wa-st" style="--s:${confirmed ? '#0EA5E9' : '#25D366'}">${confirmed ? 'Confirmed – awaiting payment' : 'New – confirm it'}</span></div>
       <ul class="lb-items">${o.items.map(i => `<li><b>${esc(i.qty)}×</b> ${esc(i.name)}</li>`).join('')}</ul>
-      ${o.notes ? `<p class="lb-note">📝 ${esc(o.notes)}</p>` : ''}
+      ${o.notes ? `<p class="lb-note">${esc(o.notes)}</p>` : ''}
       <p class="lb-meta">${esc(o.ref)} · ${esc(o.name || '–')} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <b>${naira(o.totalKobo)}</b> · ${esc(ago(o.createdAt))}</p>
       <div class="lb-acts">${chat(o, 'CONFIRMED')}${confirmed ? '' : '<button class="go" style="--g:#0EA5E9" data-s="CONFIRMED">Confirm order</button>'}<button class="go" style="--g:#16A34A" data-s="PAID">Payment received</button><button data-s="CANCELLED">Cancel</button></div>
     </article>`;
@@ -145,11 +145,11 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     return `<article class="lb-card${!first && !known.has(o.id) ? ' new' : ''}" data-id="${esc(o.id)}">
       <div class="lb-top"><div>${placeOf(o)}</div>${timer}</div>
       <ul class="lb-items">${o.items.map(i => `<li><b>${esc(i.qty)}×</b> ${esc(i.name)}</li>`).join('')}</ul>
-      ${o.notes ? `<p class="lb-note">📝 ${esc(o.notes)}</p>` : ''}
-      ${o.kitchen ? `<p class="lb-kitchen ${esc(o.kitchen.state)}">👩‍🍳 ${esc(o.kitchen.text)}</p>` : ''}
+      ${o.notes ? `<p class="lb-note">${esc(o.notes)}</p>` : ''}
+      ${o.kitchen ? `<p class="lb-kitchen ${esc(o.kitchen.state)}">${esc(o.kitchen.text)}</p>` : ''}
       <p class="lb-meta">${esc(o.ref)}${o.channel === 'whatsapp' ? '<span class="lb-tag-wa">WhatsApp</span>' : ''} · ${esc(o.name || '–')} · ${naira(o.totalKobo)}${o.statusBy ? ` · ${esc(o.statusBy)} ${esc(time(o.statusAt))}` : ''}</p>
-      <div class="lb-acts">${nx ? `<button class="go" style="--g:${nx[2]}" data-s="${nx[1]}">${o.status === 'PREPARING' && o.fulfilment === 'pickup' ? 'Ready for pickup' : o.status === 'OUT_FOR_DELIVERY' && o.fulfilment === 'pickup' ? 'Collected' : nx[0]}</button>` : ''}${o.channel === 'whatsapp' && o.status === 'PAID' ? chat(o, 'PAID') : ''}${o.channel === 'whatsapp' && o.status === 'OUT_FOR_DELIVERY' ? chat(o, 'READY') : ''}${BACK[o.status] ? `<button data-s="${BACK[o.status]}" aria-label="Move back">↩</button>` : ''}<button data-print aria-label="Print kitchen ticket">🖨</button></div>
-      ${o.status === 'DELIVERED' ? `<div class="lb-receipt"><span>🧾 Receipt to the buyer:</span><button type="button" data-rc="whatsapp" class="wa">WhatsApp${o.receipt && o.receipt.whatsappAt ? ` ✓ ${esc(time(o.receipt.whatsappAt))}` : ''}</button><button type="button" data-rc="email">Email${o.receipt && o.receipt.emailAt ? ` ✓ ${esc(time(o.receipt.emailAt))}` : ''}</button><button type="button" data-rc="pdf">PDF</button></div>` : ''}
+      <div class="lb-acts">${nx ? `<button class="go" style="--g:${nx[2]}" data-s="${nx[1]}">${o.status === 'PREPARING' && o.fulfilment === 'pickup' ? 'Ready for pickup' : o.status === 'OUT_FOR_DELIVERY' && o.fulfilment === 'pickup' ? 'Collected' : nx[0]}</button>` : ''}${o.channel === 'whatsapp' && o.status === 'PAID' ? chat(o, 'PAID') : ''}${o.channel === 'whatsapp' && o.status === 'OUT_FOR_DELIVERY' ? chat(o, 'READY') : ''}${BACK[o.status] ? `<button data-s="${BACK[o.status]}" aria-label="Move back">↩</button>` : ''}<button data-print aria-label="Print kitchen ticket">Print</button></div>
+      ${o.status === 'DELIVERED' ? `<div class="lb-receipt"><span>Receipt to the buyer:</span><button type="button" data-rc="whatsapp" class="wa">WhatsApp${o.receipt && o.receipt.whatsappAt ? ` ✓ ${esc(time(o.receipt.whatsappAt))}` : ''}</button><button type="button" data-rc="email">Email${o.receipt && o.receipt.emailAt ? ` ✓ ${esc(time(o.receipt.emailAt))}` : ''}</button><button type="button" data-rc="pdf">PDF</button></div>` : ''}
     </article>`;
   }
   function render() {
@@ -163,7 +163,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       const box = document.querySelector(`[data-col="${col}"]`);
       box.innerHTML = col === 'AWAITING_PAYMENT'
         ? (list.length ? list.map(o => `<span class="lb-pill">${esc(o.ref)} · Seat ${esc(o.seat)} · ${naira(o.totalKobo)} · expires ${esc(time(o.expiresAt))}</span>`).join('') : '<span class="lb-pill">None</span>')
-        : (list.length ? list.map(card).join('') : `<p class="lb-empty">${col === 'PAID' ? 'No new paid orders 🎉' : 'Nothing here'}</p>`);
+        : (list.length ? list.map(card).join('') : `<p class="lb-empty">${col === 'PAID' ? 'No new paid orders' : 'Nothing here'}</p>`);
     }
     orders.forEach(o => known.add(o.id));
     first = false;
@@ -201,7 +201,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   function drawOpen() {
     const m = settings.orderingMode, btn = $('openBtn');
     btn.className = 'lb-open ' + (m === 'closed' ? 'off' : m === 'open' ? 'on' : '');
-    btn.textContent = m === 'open' ? '🟢 Ordering OPEN (tap to close)' : m === 'closed' ? '🔴 Ordering CLOSED (tap to open)' : '⏱ Ordering automatic (tap to open now)';
+    btn.textContent = m === 'open' ? 'Ordering OPEN (tap to close)' : m === 'closed' ? 'Ordering CLOSED (tap to open)' : 'Ordering automatic (tap to open now)';
   }
   $('openBtn').addEventListener('click', async () => {
     const to = settings.orderingMode === 'open' ? 'closed' : 'open';
@@ -236,7 +236,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     catch (e) {
       if (e && e.name === 'AbortError') return true;
       if (e && e.name === 'NotAllowedError') {   // the tap "expired" while the PDF was being made: one more tap
-        const go = document.createElement('button'); go.type = 'button'; go.className = 'btn-p'; go.textContent = '📎 Send the receipt PDF on WhatsApp';
+        const go = document.createElement('button'); go.type = 'button'; go.className = 'btn-p'; go.textContent = 'Send the receipt PDF on WhatsApp';
         go.onclick = () => shareFile(file, r, o);
         say(txt('The receipt is ready. '), go); return true;
       }
@@ -272,9 +272,9 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
         saveFile(file);
         // The chat opens empty (no typed message): only the PDF is sent.
         const chat = document.createElement('a'); chat.className = 'btn-p'; chat.href = `https://wa.me/${r.phone}`; chat.target = '_blank'; chat.rel = 'noopener';
-        chat.textContent = `💬 Open WhatsApp chat with ${o.name || 'the customer'}`;
+        chat.textContent = `Open WhatsApp chat with ${o.name || 'the customer'}`;
         say(txt(`1. The receipt PDF is saved in your Downloads folder (${file.name}). `), chat,
-          txt(' 2. In the chat, click 📎 (or +) › Document, open Downloads, choose the receipt and press Send. You can also drag the file from the download bar straight into the chat.'));
+          txt(' 2. In the chat, click (or +) › Document, open Downloads, choose the receipt and press Send. You can also drag the file from the download bar straight into the chat.'));
         load(); return;
       }
       let email = o.email && o.email.includes('@') ? o.email : '';

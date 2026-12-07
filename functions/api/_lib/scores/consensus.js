@@ -207,18 +207,18 @@ export async function settleFixture(env, fixtureId, { now = Date.now(), settings
 
   // Plain-English history, alerts.
   if (prev?.applied_key !== resultKey && state !== 'PENDING') {
-    const line = state === 'CONFLICT' ? `Conflict: ${f.home_name} v ${f.away_name}. ${explanation}`
-      : state === 'NONE' ? `${f.home_name} v ${f.away_name}: no result (reports withdrawn or rejected)`
+    const line = state === 'CONFLICT' ? `Conflict: ${f.home_name} VS ${f.away_name}. ${explanation}`
+      : state === 'NONE' ? `${f.home_name} VS ${f.away_name}: no result (reports withdrawn or rejected)`
         : `${words(f, result)}: ${STATE_LABEL[state].toLowerCase()}. ${explanation}`;
     await logLeague(db, SYSTEM, `score.${state.toLowerCase()}`, 'fixture', f.id, prev ? { state: prev.state, result: prev.applied_key } : null, { state, result: line });
   }
   if (state === 'CONFLICT' && prev?.conflict_key !== conflictKey) {
-    await scoreAlert(env, { key: `conflict:${f.id}:${conflictKey}`, superAdmins: true, subject: `Score conflict: ${f.home_name} v ${f.away_name}`, link: `/admin/scores/?fixture=${f.id}`, lines: [
-      `Sources disagree about ${f.home_name} v ${f.away_name}, and still did after ${s.grace_minutes} minutes.`, explanation,
+    await scoreAlert(env, { key: `conflict:${f.id}:${conflictKey}`, superAdmins: true, subject: `Score conflict: ${f.home_name} VS ${f.away_name}`, link: `/admin/scores/?fixture=${f.id}`, lines: [
+      `Sources disagree about ${f.home_name} VS ${f.away_name}, and still did after ${s.grace_minutes} minutes.`, explanation,
       'The table is not using this match until it is resolved. Open the match to accept one score or enter the correct one.'] });
   }
   if (state === 'OFFICIAL' && prev && COUNTED_STATES.includes(prev.state) && prev.applied_key && prev.applied_key.replace(/^\w+:/, '') !== resultKey.replace(/^\w+:/, '')) {
-    await scoreAlert(env, { key: `official-correction:${f.id}:${resultKey}`, superAdmins: true, subject: `Official correction: ${f.home_name} v ${f.away_name}`, link: `/admin/scores/?fixture=${f.id}`, lines: [
+    await scoreAlert(env, { key: `official-correction:${f.id}:${resultKey}`, superAdmins: true, subject: `Official correction: ${f.home_name} VS ${f.away_name}`, link: `/admin/scores/?fixture=${f.id}`, lines: [
       `The official result ${words(f, result)} replaces what the table had before (${String(prev.applied_key).replace(/^\w+:/, '').replace(':', ' ')}).`,
       'The table has been worked out again.', explanation] });
   }
@@ -277,8 +277,8 @@ export async function missingResults(env, { now = Date.now(), settings = null, a
     .bind(comp.id, new Date(now - 3 * 864e5).toISOString(), new Date(now - after).toISOString()).all()).results;
   const missing = rows.filter(r => !(COUNTED_STATES.includes(r.state) && FINISHED.has(r.st_status)));
   if (alert) for (const r of missing) {
-    await scoreAlert(env, { key: `missing:${r.id}`, subject: `No confirmed result yet: ${r.home_name} v ${r.away_name}`, link: `/admin/scores/?fixture=${r.id}`, lines: [
-      `${r.home_name} v ${r.away_name} kicked off over ${s.missing_after_minutes} minutes ago and there is no confirmed full-time result.`,
+    await scoreAlert(env, { key: `missing:${r.id}`, subject: `No confirmed result yet: ${r.home_name} VS ${r.away_name}`, link: `/admin/scores/?fixture=${r.id}`, lines: [
+      `${r.home_name} VS ${r.away_name} kicked off over ${s.missing_after_minutes} minutes ago and there is no confirmed full-time result.`,
       r.state === 'CONFLICT' ? 'The sources disagree.' : r.state === 'UNCONFIRMED' ? 'Only one source has reported so far.' : 'No source has reported the final score.',
       'Please get the result (club officers, the NNL) and enter it in Matchday › Other Games.'] });
   }

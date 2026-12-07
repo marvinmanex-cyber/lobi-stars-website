@@ -179,7 +179,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
       <input type="checkbox" class="mcl-tick" aria-label="Done: ${esc(t.title)}" ${t.status === 'done' ? 'checked' : ''} ${tickOk ? '' : `disabled title="${esc(closed ? 'This checklist is closed.' : SUPER_TIP)}"`} />
       <div>
         <p class="mcl-t">${esc(t.title)}</p>
-        <p class="mcl-meta">${finished ? `<span>${esc(data.labels.status[t.status])}${t.completed_by_name ? ` by ${esc(t.completed_by_name)}` : ''}${t.completed_at ? `, ${esc(wat(t.completed_at))}` : ''}</span>` : due}${owner ? `<span>Owner: ${esc(owner)}</span>` : '<span>No owner yet</span>'}${t.hasAttachment ? `<span>📎 ${esc(t.attachment_name || 'File')}</span>` : ''}</p>
+        <p class="mcl-meta">${finished ? `<span>${esc(data.labels.status[t.status])}${t.completed_by_name ? ` by ${esc(t.completed_by_name)}` : ''}${t.completed_at ? `, ${esc(wat(t.completed_at))}` : ''}</span>` : due}${owner ? `<span>Owner: ${esc(owner)}</span>` : '<span>No owner yet</span>'}${t.hasAttachment ? `<span>${esc(t.attachment_name || 'File')}</span>` : ''}</p>
         ${t.description ? `<p class="mcl-desc">${esc(t.description)}</p>` : ''}
       </div>
       <div class="mcl-side">
@@ -194,10 +194,10 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
           ${ownerSel ? `<div class="mcl-2">${ownerSel}</div>` : ''}
           <label>Notes<textarea data-f="notes" rows="2" maxlength="2000">${esc(t.notes || '')}</textarea></label>
           <div class="mcl-row"><button type="button" class="btn-p sm" data-act="save">Save</button>
-            <label class="btn-o sm" style="display:inline-flex;align-items:center;cursor:pointer">📎 ${t.hasAttachment ? 'Replace file' : 'Upload file'}<input type="file" data-act="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlsx" hidden /></label>
+            <label class="btn-o sm" style="display:inline-flex;align-items:center;cursor:pointer">${t.hasAttachment ? 'Replace file' : 'Upload file'}<input type="file" data-act="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlsx" hidden /></label>
             <span class="mcl-desc">PDF, JPG, PNG, DOCX or XLSX, up to 10 MB</span></div>`}
-          ${t.hasAttachment ? `<p><a href="/api/admin/match-checklist/tasks/${t.id}/file">⬇ Download ${esc(t.attachment_name || 'file')}</a></p>` : ''}
-          ${WRITING.has(t.title) && !closed ? `<div class="mcl-draft" data-draft="${t.id}"><p class="mcl-desc">✍ Draft with Claude loads when you open this.</p></div>` : ''}
+          ${t.hasAttachment ? `<p><a href="/api/admin/match-checklist/tasks/${t.id}/file">Download ${esc(t.attachment_name || 'file')}</a></p>` : ''}
+          ${WRITING.has(t.title) && !closed ? `<div class="mcl-draft" data-draft="${t.id}"><p class="mcl-desc">Draft with Claude loads when you open this.</p></div>` : ''}
           <ul class="mcl-hist" data-hist="${t.id}"><li>History loads when you open this.</li></ul>
         </div>
       </details>
@@ -219,7 +219,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
   function draw() {
     const c = data.checklists.find(x => x.id === shown) || data.checklists[0];
     if (!c) {
-      $('view').innerHTML = `<section class="mcl-card"><div class="empty-state"><b style="font-size:34px">📋</b><p>No checklist yet. One is made by itself for the next Lobi Stars match (and any within 14 days) as soon as it is in <a href="/admin/league/fixtures/">Fixtures</a>.</p></div></section>`;
+      $('view').innerHTML = `<section class="mcl-card"><div class="empty-state"><b style="font-size:34px"></b><p>No checklist yet. One is made by itself for the next Lobi Stars match (and any within 14 days) as soon as it is in <a href="/admin/league/fixtures/">Fixtures</a>.</p></div></section>`;
       return;
     }
     shown = c.id;
@@ -233,16 +233,16 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
     }).join('');
     $('view').innerHTML = `<section class="mcl-card" aria-label="Match">
         <div class="mcl-top">
-          <div><h2>${esc(m.home)}${m.away ? ` vs ${esc(m.away)}` : ''}</h2>
+          <div><h2>${esc(m.home)}${m.away ? ` VS ${esc(m.away)}` : ''}</h2>
             <p class="mcl-det">${[m.competition, m.matchday ? `Matchday ${m.matchday}` : '', wat(m.kickoff, { weekday: 'long', month: 'long' }) + ' (Lagos)', m.venue].filter(Boolean).map(esc).join(' · ')}</p></div>
           <div class="mcl-count"><b>${closed ? 'Closed' : esc(countdown(m.kickoff))}</b><span>${c.status === 'awaiting_closeout' ? 'Match over: finish the after-match tasks' : closed ? esc(c.note || '') : c.isHome ? 'Home match' : 'Away match'}</span></div>
         </div>
         <div class="mcl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}" aria-label="Checklist progress"><i style="width:${p.pct}%"></i></div>
         <div class="mcl-stats"><span><b>${p.pct}%</b> complete</span><span><b>${p.finished}</b> of ${p.total} tasks finished</span><span class="${p.overdue ? 'bad' : ''}"><b>${p.overdue}</b> overdue</span></div>
         <div class="mcl-actions">
-          <a class="btn-o sm" href="/api/admin/match-checklist/pdf?id=${c.id}&mode=report">⬇ Download PDF</a>
-          <a class="btn-o sm" href="/api/admin/match-checklist/pdf?id=${c.id}&mode=print&inline=1" target="_blank" rel="noopener">🖨 Print view</a>
-          ${data.me.readOnly ? '' : '<button type="button" class="btn-o sm" id="emailBtn">✉ Email PDF</button>'}
+          <a class="btn-o sm" href="/api/admin/match-checklist/pdf?id=${c.id}&mode=report">Download PDF</a>
+          <a class="btn-o sm" href="/api/admin/match-checklist/pdf?id=${c.id}&mode=print&inline=1" target="_blank" rel="noopener">Print view</a>
+          ${data.me.readOnly ? '' : '<button type="button" class="btn-o sm" id="emailBtn">Email PDF</button>'}
           ${data.me.isSuper && !closed ? '<button type="button" class="btn-o sm" id="closeBtn">Close checklist</button>' : ''}
         </div>
         ${closed ? '<p class="mcl-note">This checklist is closed (in the archive): it can no longer be changed.</p>' : ''}
@@ -261,7 +261,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
     const box = $('matches');
     const open = data.checklists.filter(c => c.status !== 'closed');
     box.hidden = open.length < 2;
-    box.innerHTML = open.map(c => `<button type="button" data-cl="${c.id}" aria-pressed="${c.id === shown}">${esc(c.match.home)} vs ${esc(c.match.away)} · ${esc(wat(c.match.kickoff, { weekday: undefined, hour: undefined, minute: undefined }))}</button>`).join('');
+    box.innerHTML = open.map(c => `<button type="button" data-cl="${c.id}" aria-pressed="${c.id === shown}">${esc(c.match.home)} VS ${esc(c.match.away)} · ${esc(wat(c.match.kickoff, { weekday: undefined, hour: undefined, minute: undefined }))}</button>`).join('');
   }
 
   async function load(first) {
@@ -365,7 +365,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
     if (!d.available) { box.innerHTML = ''; return; }
     const f = d.facts || {};
     const known = [f.match, f.competition, f.kickoffNigeriaTime, f.score ? `Score: ${f.score}` : '', f.timeline && f.timeline.length ? `${f.timeline.length} timeline events` : '', f.stats ? 'match stats' : ''].filter(Boolean).join(' · ');
-    let html = `<div class="mcl-dbox"><p class="mcl-dh">✍ Draft with Claude: ${esc(d.label)}</p>
+    let html = `<div class="mcl-dbox"><p class="mcl-dh">Draft with Claude: ${esc(d.label)}</p>
       <p class="mcl-desc">Already filled in from the fixtures and Live Match Control: ${esc(known || 'the match details')}.</p>`;
     if (d.saved) html += `<p class="mcl-ok">✓ ${esc(d.saved.note || 'Saved')}${d.saved.path ? ` (${esc(d.saved.path.split('/').pop())})` : ''}, ${esc(wat(d.saved.at))}${d.saved.by ? `, ${esc(d.saved.by)}` : ''}</p>`;
     if (!d.canDraft) { box.innerHTML = html + '<p class="mcl-desc">Drafting with Claude is for content editors and Super Admins.</p></div>'; return; }
@@ -374,7 +374,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
       <p class="mcl-desc">Emails and phone numbers are removed before anything is sent. Claude must not invent facts or quotes.</p>
       <div class="mcl-row"><button type="button" class="btn-p sm" data-dact="prepare">${d.proposal ? 'Write it again' : 'Write the draft with Claude'}</button><span class="mcl-desc">Costs a fraction of a US cent</span></div>`;
     if (d.proposal) {
-      html += `<p class="mcl-warn">⚠️ Check the facts before saving: names, the score, minutes and quotes must be right.${d.proposal.mock ? ' (Mock answer: CLAUDE_MOCK is on, no AI was used.)' : ''}</p>`
+      html += `<p class="mcl-warn">Check the facts before saving: names, the score, minutes and quotes must be right.${d.proposal.mock ? ' (Mock answer: CLAUDE_MOCK is on, no AI was used.)' : ''}</p>`
         + Object.entries(d.schema).map(([k, r]) => `<label>${esc(FIELD[k] || k)} (${r.min}–${r.max} characters)${r.multiline || r.max > 300 ? `<textarea data-dfield="${esc(k)}" rows="${r.max > 1000 ? 10 : 4}" maxlength="${r.max}">${esc(d.proposal[k])}</textarea>` : `<input data-dfield="${esc(k)}" maxlength="${r.max}" value="${esc(d.proposal[k])}" />`}</label>`).join('')
         + `<div class="mcl-row"><button type="button" class="btn-p sm" data-dact="save" ${d.kind === 'news' && !d.githubReady ? 'disabled title="Needs the GitHub connection"' : ''}>${d.kind === 'news' ? 'Save as Draft in News' : '✓ Mark posts as used'}</button>
           <input data-dnote maxlength="300" placeholder="Try again with a note, e.g. shorter" /><button type="button" class="btn-o sm" data-dact="retry">Try again</button></div>`;

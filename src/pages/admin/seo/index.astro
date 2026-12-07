@@ -11,7 +11,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   <div class="wrap seo">
     <AdminNav current="seo" />
     <header class="seo-head">
-      <div><div class="stag">Settings</div><h1 class="stitle">🔎 SEO <span class="r">Scanner</span></h1></div>
+      <div><div class="stag">Settings</div><h1 class="stitle">SEO <span class="r">Scanner</span></h1></div>
       <div class="seo-acts noprint">
         <button type="button" class="btn-p" id="scanNow">Scan now</button>
         <a class="btn-o" href="/admin/seo/settings/">Settings &amp; connections</a>
@@ -194,7 +194,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     $('top').replaceChildren(...(D.top.length ? D.top.map((i, n) => el('div', { class: 'seo-item', style: `--c:${SEV[i.severity]}` }, el('h3', {}, `${n + 1}. ${i.name}`, el('span', { class: 'badge', text: i.severityLabel })), statusLine(i), el('p', { text: i.problem }), el('p', { class: 'muted', text: i.why }), threeButtons(i))) : [el('p', { class: 'muted', text: 'Nothing urgent: well done.' })]));
     ranks(D.ranks);
     const cat = $('fCat');
-    if (cat.options.length === 1) for (const k of D.categories) cat.append(el('option', { value: k.key, text: `${k.icon} ${k.label}` }));
+    if (cat.options.length === 1) for (const k of D.categories) cat.append(el('option', { value: k.key, text: k.label }));
     issues();
     history();
     const u = D.usage;
@@ -220,12 +220,12 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     const wrap = el('div', {},
       el('div', { class: 'three' },
         el('button', { type: 'button', class: 'a1', disabled: a.ai && !i.progress?.lock ? null : '', title: !a.ai ? 'No AI Fix for this kind of issue' : i.progress?.lock ? i.progress.text : '', onclick: e => aiFix(i, box, e.currentTarget) },
-          i.progress?.lock ? (i.progress.button || '⏳ Fix recorded') : i.progress?.state === 'proposed' ? '🤖 AI Fix: see the prepared fix' : a.code ? '🤖 AI Fix (VS Code instruction)' : '🤖 AI Fix'),
-        el('button', { type: 'button', class: 'a2', disabled: a.automate ? null : '', title: a.automate ? '' : 'This kind of issue needs a person or code', onclick: () => { location.href = `/admin/seo/settings/?rule=${encodeURIComponent(i.type)}#rules`; } }, '⚙️ Set up AI to fix this next time'),
-        el('button', { type: 'button', class: 'a3', onclick: () => myself(i, box) }, '🛠️ Fix it myself')),
+          i.progress?.lock ? (i.progress.button || 'Fix recorded') : i.progress?.state === 'proposed' ? 'AI Fix: see the prepared fix' : a.code ? 'AI Fix (VS Code instruction)' : 'AI Fix'),
+        el('button', { type: 'button', class: 'a2', disabled: a.automate ? null : '', title: a.automate ? '' : 'This kind of issue needs a person or code', onclick: () => { location.href = `/admin/seo/settings/?rule=${encodeURIComponent(i.type)}#rules`; } }, 'Set up AI to fix this next time'),
+        el('button', { type: 'button', class: 'a3', onclick: () => myself(i, box) }, 'Fix it myself')),
       el('div', { class: 'small-btns' },
-        i.path ? el('button', { type: 'button', onclick: () => checkAgain([i.path], i.category === 'speed') }, '🔁 Check again') : null,
-        i.path ? el('button', { type: 'button', onclick: () => openPage(i.path) }, '📄 Page details') : null,
+        i.path ? el('button', { type: 'button', onclick: () => checkAgain([i.path], i.category === 'speed') }, 'Check again') : null,
+        i.path ? el('button', { type: 'button', onclick: () => openPage(i.path) }, 'Page details') : null,
         i.status === 'ignored' ? el('button', { type: 'button', onclick: () => unignore(i) }, 'Stop ignoring') : el('button', { type: 'button', onclick: () => ignore(i) }, 'Mark as ignored')),
       box);
     return wrap;
@@ -234,7 +234,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   function statusLine(i) {
     const pr = i.progress;
     if (!pr) return null;
-    const label = { checking: '⏳ Checking', applied: '✅ Fix applied', still_open: '⚠️ Still open after the fix', waiting_google: '⏳ Waiting for Google', instruction: '🧑‍💻 Instruction given', draft: '📝 Suggestion given', proposed: '📝 Waiting for your approval' }[pr.state] || 'Fix';
+    const label = { checking: 'Checking', applied: 'Fix applied', still_open: 'Still open after the fix', waiting_google: 'Waiting for Google', instruction: 'Instruction given', draft: 'Suggestion given', proposed: 'Waiting for your approval' }[pr.state] || 'Fix';
     const again = (pr.state === 'instruction' || pr.state === 'draft') && i.fix?.id
       ? el('button', { type: 'button', class: 'fxs-again', onclick: async e => { const box = e.currentTarget.closest('.seo-item').querySelector('.fix-box'); try { const r = await api({ action: 'show', fixId: i.fix.id }); showFix(box, r.fix, i); } catch (err) { msg(err.message, false); } } }, 'Show it again')
       : null;
@@ -265,11 +265,11 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
 
   // ── AI Fix: preview, edit, approve, cancel ──
   async function aiFix(i, box, btn) {
-    if (btn) { if (btn.disabled) return; btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = '⏳ Preparing…'; }
+    if (btn) { if (btn.disabled) return; btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Preparing…'; }
     box.replaceChildren(el('div', { class: 'panel', text: 'Preparing… (nothing changes until you approve). Please wait: there is no need to press again.' }));
     try { const r = await api({ action: 'prepare', issueId: i.id }); showFix(box, r.fix, i); }
     catch (e) { box.replaceChildren(el('div', { class: 'panel' }, el('p', { text: e.message }))); }
-    finally { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || '🤖 AI Fix'; } }
+    finally { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'AI Fix'; } }
   }
   function showFix(box, f, issue) {
     const p = f.proposal || {};
@@ -277,9 +277,9 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     const fields = {};
     if (p.kind === 'vscode' || p.vscode) {
       const t = p.vscode;
-      kids.push(el('pre', { text: t }), el('button', { type: 'button', onclick: () => copy(t) }, '📋 Copy'), el('button', { type: 'button', onclick: () => developer(issue?.id || f.issue_id) }, '✉️ Send to developer'));
+      kids.push(el('pre', { text: t }), el('button', { type: 'button', onclick: () => copy(t) }, 'Copy'), el('button', { type: 'button', onclick: () => developer(issue?.id || f.issue_id) }, 'Send to developer'));
     }
-    if (p.kind === 'draft' || p.kind === 'ideas') kids.push(el('pre', { text: p.draft }), el('button', { type: 'button', onclick: () => copy(p.draft) }, '📋 Copy'));
+    if (p.kind === 'draft' || p.kind === 'ideas') kids.push(el('pre', { text: p.draft }), el('button', { type: 'button', onclick: () => copy(p.draft) }, 'Copy'));
     if (p.kind === 'seo_meta') {
       kids.push(el('div', { class: 'ba' }, el('div', { class: 'bef' }, el('b', { text: 'Now' }), el('div', { text: p.preview.before.title || '(no title)' }), el('small', { text: p.preview.before.description || '(no description)' })),
         el('div', { class: 'aft' }, el('b', { text: 'After' }), el('div', { text: p.preview.after.title }), el('small', { text: p.preview.after.description }))));
@@ -296,23 +296,23 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       const show = v => Array.isArray(v) ? v.join('\n') : typeof v === 'string' ? v : JSON.stringify(v, null, 2);
       kids.push(el('div', { class: 'ba' }, el('div', { class: 'bef' }, el('b', { text: 'Now' }), el('pre', { text: show(p.preview.before) })), el('div', { class: 'aft' }, el('b', { text: 'After' }), el('pre', { text: show(p.preview.after) }))));
     }
-    for (const w of p.warnings || []) kids.push(el('p', { class: 'warn', text: `⚠️ ${w}` }));
+    for (const w of p.warnings || []) kids.push(el('p', { class: 'warn', text: `${w}` }));
     if (p.note) kids.push(el('p', { class: 'warn', text: p.note }));
     if (f.status === 'proposed') {
       kids.push(el('div', {}, el('button', { type: 'button', class: 'go', onclick: async e => {
         e.target.disabled = true;
         const edited = {}; for (const [k, inp] of Object.entries(fields)) edited[k] = inp.value;
-        e.target.textContent = '⏳ Applying…';
+        e.target.textContent = 'Applying…';
         try {
           const r = await api({ action: 'apply', fixId: f.id, edited });
           const googleType = ['rank_drop', 'clicks_drop', 'low_ctr', 'almost_top', 'cannibal', 'not_indexed', 'deindexed'].includes(issue?.type);
           const next = googleType ? 'This kind of issue is measured from Google\'s figures, so it clears only when Google reacts (usually 2 to 4 weeks). No need to fix it again.' : 'The website rebuilds now and the page is checked again in about 4 minutes. This card updates by itself: it turns into "Fixed" or says what is still wrong.';
           msg(r.message || 'Applied.');
-          box.replaceChildren(el('div', { class: 'panel fxs fxs-checking' }, el('b', { text: `✅ ${r.message || 'Fix applied.'}` }), el('p', { text: next })));
+          box.replaceChildren(el('div', { class: 'panel fxs fxs-checking' }, el('b', { text: `${r.message || 'Fix applied.'}` }), el('p', { text: next })));
           setTimeout(load, 1200);
         }
         catch (err) { e.target.disabled = false; msg(err.message, false); }
-      } }, '✅ Approve'), el('button', { type: 'button', onclick: async () => { try { await api({ action: 'cancel', fixId: f.id }); box.replaceChildren(); msg('Cancelled: nothing was changed.'); load(); } catch (err) { msg(err.message, false); } } }, 'Cancel')));
+      } }, 'Approve'), el('button', { type: 'button', onclick: async () => { try { await api({ action: 'cancel', fixId: f.id }); box.replaceChildren(); msg('Cancelled: nothing was changed.'); load(); } catch (err) { msg(err.message, false); } } }, 'Cancel')));
       if (p.cost) kids.push(el('small', { class: 'muted', text: `AI cost about $${Number(p.cost).toFixed(4)}` }));
     }
     box.replaceChildren(el('div', { class: 'panel' }, ...kids));
@@ -325,8 +325,8 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       const kids = [el('h4', { text: `How to fix it yourself (usually: ${g.who})` }), el('ol', {}, ...g.steps.map(s => el('li', { text: s })))];
       if (g.admin) kids.push(el('p', {}, 'Where: ', el('a', { href: g.admin.href, text: g.admin.label })));
       if (g.help) kids.push(el('p', {}, 'Google’s help: ', el('a', { href: g.help, target: '_blank', rel: 'noopener', text: g.help })));
-      if (r.vscode) kids.push(el('h4', { text: 'For the developer (VS Code)' }), el('pre', { text: r.vscode }), el('button', { type: 'button', onclick: () => copy(r.vscode) }, '📋 Copy'), el('button', { type: 'button', onclick: () => developer(i.id) }, '✉️ Send to developer'));
-      if (i.path) kids.push(el('button', { type: 'button', onclick: () => checkAgain([i.path], i.category === 'speed') }, '🔁 Check again'));
+      if (r.vscode) kids.push(el('h4', { text: 'For the developer (VS Code)' }), el('pre', { text: r.vscode }), el('button', { type: 'button', onclick: () => copy(r.vscode) }, 'Copy'), el('button', { type: 'button', onclick: () => developer(i.id) }, 'Send to developer'));
+      if (i.path) kids.push(el('button', { type: 'button', onclick: () => checkAgain([i.path], i.category === 'speed') }, 'Check again'));
       box.replaceChildren(el('div', { class: 'panel' }, ...kids));
     } catch (e) { box.replaceChildren(el('div', { class: 'panel', text: e.message })); }
   }
@@ -388,7 +388,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       $('history').replaceChildren(r.fixes.length ? el('div', { class: 'seo-scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['When', 'Fix', 'Page', 'By', 'Status', 'Google before', 'Google after', ''].map(t => el('th', { text: t })))),
         el('tbody', {}, ...r.fixes.map(f => el('tr', {}, el('td', { text: when(f.appliedAt || f.createdAt) }), el('td', { text: f.name }), el('td', { text: f.path || 'Whole website' }), el('td', { text: f.auto ? 'Automatic rule' : f.by }),
           el('td', { text: { applied: 'Applied', undone: `Undone ${when(f.undoneAt)}`, failed: `Failed: ${f.note || ''}`, cancelled: 'Cancelled' }[f.status] || f.status }), el('td', { text: fig(f.metrics?.before) }), el('td', { text: fig(f.metrics?.after) }),
-          el('td', {}, f.undoable ? el('button', { type: 'button', class: 'btn-o', onclick: async () => { if (!confirm('Undo this fix? The file goes back to how it was before.')) return; try { msg((await api({ action: 'undo', fixId: f.id })).message); load(); } catch (e) { msg(e.message, false); } } }, '↩️ Undo') : null)))))) : el('p', { class: 'muted', text: 'No fixes yet.' }));
+          el('td', {}, f.undoable ? el('button', { type: 'button', class: 'btn-o', onclick: async () => { if (!confirm('Undo this fix? The file goes back to how it was before.')) return; try { msg((await api({ action: 'undo', fixId: f.id })).message); load(); } catch (e) { msg(e.message, false); } } }, '↩ Undo') : null)))))) : el('p', { class: 'muted', text: 'No fixes yet.' }));
     } catch (e) { $('history').replaceChildren(el('p', { text: e.message })); }
   }
   $('pdf').addEventListener('click', async () => { try { await api({ action: 'report' }); } catch {} window.print(); });

@@ -48,14 +48,14 @@ test('Upcoming Matches features the same match as the strip', () => {
   assert.match(html, /Postponed – date to be confirmed/, 'the postponed match is still listed');
 });
 
-test('strip: "Lobi Stars FC vs <opponent>" and always "Read free" to the programme page', () => {
+test('strip: "Lobi Stars FC VS <opponent>" and always "Read free" to the programme page', () => {
   const on = programmeStripHtml({ opponent: 'Bichi First FC', home: true, kickoff: MD1.event_date, programmeSlug: 'lobi-stars-vs-bichi-first-2026-11-08' });
   assert.match(on, /Match Day Programme/);
-  assert.match(on, /Lobi Stars FC vs Bichi First FC <span class="pgb-ha">Home<\/span>/);
-  assert.match(on, /<a class="pgb-link" href="\/programme\/\?src=homepage" aria-label="Read the match day programme: Lobi Stars FC vs Bichi First FC">/);
+  assert.match(on, /Lobi Stars FC VS Bichi First FC <span class="pgb-ha">Home<\/span>/);
+  assert.match(on, /<a class="pgb-link" href="\/programme\/\?src=homepage" aria-label="Read the match day programme: Lobi Stars FC VS Bichi First FC">/);
   assert.match(on, /Read free &rarr;/);
   const soon = programmeStripHtml({ opponent: 'Kada Warriors FC', home: false, kickoff: MD2.event_date, programmeSlug: null });
-  assert.match(soon, /Lobi Stars FC vs Kada Warriors FC <span class="pgb-ha">Away<\/span>/);
+  assert.match(soon, /Lobi Stars FC VS Kada Warriors FC <span class="pgb-ha">Away<\/span>/);
   assert.match(soon, /<a class="pgb-link" href="\/programme\/\?src=homepage"/, 'Read free even before the programme is out');
   assert.match(soon, /Read free &rarr;/);
   assert.ok(!soon.includes('coming soon'));

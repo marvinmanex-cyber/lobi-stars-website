@@ -21,7 +21,7 @@ export async function onRequestGet({ request, env }) {
         (SELECT COUNT(*) FROM match_checklist_tasks t WHERE t.match_checklist_id = c.id) AS total,
         (SELECT COUNT(*) FROM match_checklist_tasks t WHERE t.match_checklist_id = c.id AND t.status IN ('done', 'not_applicable')) AS finished
       FROM match_checklists c LEFT JOIN events e ON e.id = c.match_id WHERE c.status = 'closed' ORDER BY c.kickoff_at DESC LIMIT 200`).all();
-    return json({ me, archive: results.map(r => ({ id: r.id, headline: r.home_team ? `${r.home_team} vs ${r.away_team}` : '(match removed)', competition: r.competition || '', kickoff: r.kickoff_at, closedAt: r.closed_at, note: r.note, pct: r.total ? Math.round((r.finished / r.total) * 100) : 0, total: r.total, finished: r.finished })) });
+    return json({ me, archive: results.map(r => ({ id: r.id, headline: r.home_team ? `${r.home_team} VS ${r.away_team}` : '(match removed)', competition: r.competition || '', kickoff: r.kickoff_at, closedAt: r.closed_at, note: r.note, pct: r.total ? Math.round((r.finished / r.total) * 100) : 0, total: r.total, finished: r.finished })) });
   }
 
   let ids = [];

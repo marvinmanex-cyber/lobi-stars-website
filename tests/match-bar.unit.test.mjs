@@ -18,7 +18,7 @@ const primary = html => html.match(/<a class="mb-btn mb-btn--primary"[^>]*>(.*?)
 // Since Dec 2026 "Listen live" is not in More: it is the Live commentary button in the follow block (Aeson's page).
 test('home match on sale: "Buy ticket from ₦1,000"; Match Centre, calendar, share in More; commentary in the follow block', () => {
   const html = matchBarHtml([LATER, HOME, AWAY], { now: NOW });
-  assert.match(html, /aria-label="Next match: Lobi Stars FC vs Bichi First FC"/);
+  assert.match(html, /aria-label="Next match: Lobi Stars FC VS Bichi First FC"/);
   assert.equal(primary(html), 'Buy ticket from ₦1,000');
   assert.match(html, /href="\/tickets\/\?event=md1"/);
   const more = menu(html);

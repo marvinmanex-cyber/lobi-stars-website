@@ -15,26 +15,26 @@ const siteLink = key => { const v = String(site.social?.[SITE_SOCIAL[key]] || ''
 
 export const SITE = 'https://lobistarsfc.com';
 const HASHTAGS = '#LobiStarsFC #LobiStars #MatchDay #NNL';
-const LIVE = `📖 The Match Day Programme for {title} is OUT!
+const LIVE = `The Match Day Programme for {title} is OUT!
 
-🗓 {kickoff_date} · ⏰ {kickoff_time} · 📍 {venue}
+{kickoff_date} · {kickoff_time} · {venue}
 
-Free for fans. Sign in with your email to read online or download the PDF 👇
+Free for fans. Sign in with your email to read online or download the PDF
 {link}
 
 {hashtags}`;
-const LIVE_BIO = LIVE.replace(/Free for fans\.[^\n]*\n\{link\}/, 'Free for fans. Sign in with your email to read online or download the PDF.\n🔗 Link in bio to read or download');
-const UPCOMING = `📖 The Match Day Programme for {title} drops {drop_date} at {drop_time}!
+const LIVE_BIO = LIVE.replace(/Free for fans\.[^\n]*\n\{link\}/, 'Free for fans. Sign in with your email to read online or download the PDF.\n Link in bio to read or download');
+const UPCOMING = `The Match Day Programme for {title} drops {drop_date} at {drop_time}!
 
-🗓 {kickoff_date} · ⏰ {kickoff_time} · 📍 {venue}
+{kickoff_date} · {kickoff_time} · {venue}
 
-Register now so it's waiting for you 👇
+Register now so it's waiting for you
 {link}
 
 {hashtags}`;
-const UPCOMING_BIO = UPCOMING.replace(/Register now so it's waiting for you 👇\n\{link\}/, "Register now so it's waiting for you.\n🔗 Link in bio");
-const X_LIVE = '📖 {title} Match Day Programme is OUT! Free for fans, sign in to read or download 👇 {link} {hashtags}';
-const X_UPCOMING = "📖 {title} Match Day Programme drops {drop_date}, {drop_time}! Register now so it's waiting for you 👇 {link} {hashtags}";
+const UPCOMING_BIO = UPCOMING.replace(/Register now so it's waiting for you \n\{link\}/, "Register now so it's waiting for you.\n Link in bio");
+const X_LIVE = '{title} Match Day Programme is OUT! Free for fans, sign in to read or download {link} {hashtags}';
+const X_UPCOMING = "{title} Match Day Programme drops {drop_date}, {drop_time}! Register now so it's waiting for you {link} {hashtags}";
 
 // key, name, mode, live template, upcoming template
 export const PLATFORM_SEED = [

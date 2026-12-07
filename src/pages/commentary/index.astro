@@ -94,7 +94,7 @@ import MatchAlerts from '../../components/MatchAlerts.astro';
     const end = new Date(new Date(f.event_date).getTime() + 2 * 3600e3).toISOString();
     const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lobi Stars FC//Lobi Stars FC Live//EN', 'BEGIN:VEVENT',
       `UID:commentary-${f.id}@lobistarsfc.com`, `DTSTAMP:${d(new Date().toISOString())}`, `DTSTART:${d(start)}`, `DTEND:${d(end)}`,
-      `SUMMARY:Lobi Stars FC Live: ${f.home_team} vs ${f.away_team}`,
+      `SUMMARY:Lobi Stars FC Live: ${f.home_team} VS ${f.away_team}`,
       'DESCRIPTION:Live match commentary at https://lobistarsfc.com/commentary', 'URL:https://lobistarsfc.com/commentary',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([body], { type: 'text/calendar' })), download: `lobi-stars-fc-live-${f.slug}.ics` });
@@ -111,12 +111,12 @@ import MatchAlerts from '../../components/MatchAlerts.astro';
     list.replaceChildren(...up.map(f => {
       const li = document.createElement('li');
       const t = document.createElement('div');
-      const teams = document.createElement('span'); teams.className = 'cm-teams'; teams.textContent = `${f.home_team} vs ${f.away_team}`;
+      const teams = document.createElement('span'); teams.className = 'cm-teams'; teams.textContent = `${f.home_team} VS ${f.away_team}`;
       const when = document.createElement('span'); when.className = 'cm-when';
       when.textContent = `${fmtDate(f.event_date)} · Kick-off ${fmtTime(f.event_date)} · Commentary from ${fmtTime(f.commentaryStart || f.event_date)}`;
       t.append(teams, when);
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = '📅 Add to calendar';
-      b.setAttribute('aria-label', `Add to calendar: ${f.home_team} vs ${f.away_team} commentary`);
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Add to calendar';
+      b.setAttribute('aria-label', `Add to calendar: ${f.home_team} VS ${f.away_team} commentary`);
       b.addEventListener('click', () => ics(f));
       li.append(t, b);
       return li;

@@ -88,7 +88,7 @@ async function ticketPage(doc, m, t, i, of, homeImg, awayImg) {
   doc.text('VS', W / 2, 101, { size: 12, bold: true, color: GOLD, align: 'center' });
   // Team names (wrapped to two lines when long).
   let y = 150;
-  for (const l of wrap(`${m.homeTeam} vs ${m.awayTeam}`, W - 40, 16, true).slice(0, 2)) { doc.text(l, W / 2, y, { size: 16, bold: true, color: '#FFFFFF', align: 'center' }); y += 20; }
+  for (const l of wrap(`${m.homeTeam} VS ${m.awayTeam}`, W - 40, 16, true).slice(0, 2)) { doc.text(l, W / 2, y, { size: 16, bold: true, color: '#FFFFFF', align: 'center' }); y += 20; }
   // White info bar: DATE | KICK-OFF | VENUE.
   const by = 186, bw = W - 40, col = bw / 3;
   doc.rect(20, by, bw, 56, { fill: '#F4F5F7' });

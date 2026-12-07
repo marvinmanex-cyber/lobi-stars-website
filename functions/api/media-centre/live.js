@@ -27,7 +27,7 @@ export async function onRequestPost({ request, env, data, waitUntil }) {
   if (!m) return json({ error: 'Match not found.' }, 404);
   const c = checkUpdate(b.update);
   if (c.error) return json({ error: c.error }, 400);
-  const user = data.mc.user, label = `${m.event.home_team} v ${m.event.away_team}`;
+  const user = data.mc.user, label = `${m.event.home_team} VS ${m.event.away_team}`;
   const meta = { section: 'matchday', itemType: 'match', itemId: m.event.id, itemTitle: label, request };
   const desc = `${c.value.minute ? `${c.value.minute}' ` : ''}${UPDATE_TYPES[c.value.type]}${c.value.player ? `: ${c.value.player}` : ''}${c.value.detail ? ` (${c.value.detail})` : ''}`;
   if (await hasGrant(db, m.event.id, user.id)) {

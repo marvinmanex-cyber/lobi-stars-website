@@ -107,7 +107,7 @@ export async function seasonArchive(env, { seasonStart = '2026-07-01', seasonEnd
     const d = JSON.parse(r.data_json || '{}');
     const m = { home_team: r.home_team, away_team: r.away_team, venue: r.venue };
     return {
-      matchId: r.event_id, match: `Lobi Stars vs ${opponentOf(m)}`, date: r.event_date,
+      matchId: r.event_id, match: `Lobi Stars VS ${opponentOf(m)}`, date: r.event_date,
       score: r.status === 'full-time' && r.home_score != null ? `${r.home_score}-${r.away_score}` : null,
       ...announcementView(d, { opponent: opponentOf(m), venue: venueOf(m), sponsor }),
     };

@@ -24,10 +24,10 @@ export async function onRequestGet({ request, env, params, data }) {
   const doc = r.press_doc_id ? await db.prepare(`SELECT mime, name, bytes FROM mc_files WHERE id = ?`).bind(r.press_doc_id).first() : null;
   const earlier = (await db.prepare(`SELECT id, event_id, status, number, created_at FROM mc_accreditations WHERE email = ? AND id <> ? ORDER BY created_at DESC LIMIT 20`).bind(r.email, r.id).all()).results;
   const labels = {};
-  for (const x of earlier) if (!labels[x.event_id]) { const ev = await eventById(db, x.event_id); labels[x.event_id] = ev ? `${ev.home_team} v ${ev.away_team}` : 'Past match'; }
+  for (const x of earlier) if (!labels[x.event_id]) { const ev = await eventById(db, x.event_id); labels[x.event_id] = ev ? `${ev.home_team} VS ${ev.away_team}` : 'Past match'; }
   const queue = (await db.prepare(`SELECT id FROM mc_accreditations WHERE event_id = ? AND status IN ('pending', 'info') ORDER BY created_at`).bind(r.event_id).all()).results.map(x => x.id);
   const press = await db.prepare(`SELECT subscribed FROM mc_contacts WHERE email = ?`).bind(r.email).first().catch(() => null);
-  return json({ request: view(r), match: e ? { id: e.id, label: `${e.home_team} v ${e.away_team}`, date: e.event_date } : null,
+  return json({ request: view(r), match: e ? { id: e.id, label: `${e.home_team} VS ${e.away_team}`, date: e.event_date } : null,
     doc: doc ? { mime: doc.mime, name: doc.name, bytes: doc.bytes } : null, pressList: !!press?.subscribed,
     earlier: earlier.map(x => ({ id: x.id, match: labels[x.event_id], status: x.status, number: x.number, createdAt: x.created_at })), queue });
 }

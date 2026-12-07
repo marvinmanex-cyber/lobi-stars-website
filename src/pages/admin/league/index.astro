@@ -44,7 +44,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     var tick = function () { var s = Math.floor((Date.parse(n.kickoff) - Date.now()) / 1000); if (s <= 0) { cd.textContent = 'Kick-off time'; return; } cd.textContent = Math.floor(s / 86400) + ' days ' + Math.floor(s % 86400 / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; };
     tick(); setInterval(tick, 30000);
     $('next').replaceChildren(
-      el('p', { style: 'font-weight:700;font-size:18px;margin:0' }, LA.crest(n.home), n.home.name, ' vs ', LA.crest(n.away), n.away.name),
+      el('p', { style: 'font-weight:700;font-size:18px;margin:0' }, LA.crest(n.home), n.home.name, ' VS ', LA.crest(n.away), n.away.name),
       el('p', { class: 'la-muted', text: (n.matchday ? 'Matchday ' + n.matchday + ' · ' : '') + LA.date(n.kickoff) + ', ' + LA.time(n.kickoff) + ' · ' + (n.venue || 'Venue TBC') }),
       cd,
       el('div', { class: 'la-row' }, el('a', { class: 'btn-o btn-sm', href: '/admin/league/live/?id=' + n.id, text: 'Live mode' }), n.matchUrl ? el('a', { class: 'btn-o btn-sm', href: '/admin/matches/', text: 'Tickets & settings' }) : null));
@@ -56,7 +56,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     if (!due.length) { $('due').replaceChildren(el('p', { class: 'la-msg ok', text: 'All results are up to date.' })); return; }
     $('due').replaceChildren(el('ul', { style: 'list-style:none;margin:0;padding:0;display:grid;gap:8px' }, due.map(function (f) {
       return el('li', { class: 'la-row', style: 'justify-content:space-between' },
-        el('span', {}, el('b', { text: f.home.name + ' vs ' + f.away.name }), el('br'), el('span', { class: 'la-muted', text: 'Matchday ' + f.matchday + ' · ' + LA.date(f.kickoff) + ' · ' + LA.STATUS[f.status] })),
+        el('span', {}, el('b', { text: f.home.name + ' VS ' + f.away.name }), el('br'), el('span', { class: 'la-muted', text: 'Matchday ' + f.matchday + ' · ' + LA.date(f.kickoff) + ' · ' + LA.STATUS[f.status] })),
         el('a', { class: 'btn-p btn-sm', href: '/admin/league/results/?matchday=' + f.matchday, text: 'Enter result' }));
     })));
   });

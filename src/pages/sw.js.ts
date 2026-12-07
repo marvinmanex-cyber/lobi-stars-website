@@ -42,7 +42,7 @@ async function trim(cache) {
   for (let i = 0; i < keys.length - MAX_ITEMS; i++) if (!PRECACHE.includes(new URL(keys[i].url).pathname)) await cache.delete(keys[i]);
 }
 
-// Match alerts for fans (kick-off, goals, radio show on air…), turned on with "🔔 Match alerts".
+// Match alerts for fans (kick-off, goals, radio show on air…), turned on with "Match alerts".
 self.addEventListener('push', event => {
   let d = null;
   try { d = event.data ? event.data.json() : null; } catch (e) { d = null; }

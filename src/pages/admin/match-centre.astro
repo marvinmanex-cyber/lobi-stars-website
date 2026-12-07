@@ -292,7 +292,7 @@ const roster = (await getRoster())
     const forMatch = newsIndex.filter(n => n.matchDate === day);
     const story = type => forMatch.find(n => n.contentType === type);
     const anyLineup = [m.lineups?.home, m.lineups?.away].some(l => l && l.starting && l.starting.length);
-    const vs = `${m.home_team} vs ${m.away_team}`;
+    const vs = `${m.home_team} VS ${m.away_team}`;
     const ITEMS = [
       { type: 'Preview', when: 'MD-2 (two days before)', done: !!story('Preview') || !!(m.preview || '').trim(), title: `Preview: ${vs}`, category: 'Team News' },
       { type: 'Team News', when: 'MD-1 (day before)', done: !!story('Team News'), title: `Team news: ${vs}`, category: 'Team News' },
@@ -467,7 +467,7 @@ const roster = (await getRoster())
   }
 
   $('kickoffBtn').addEventListener('click', async () => {
-    if (!current || !confirm(`Start ${current.home_team} vs ${current.away_team} now? This opens Man of the Match voting.`)) return;
+    if (!current || !confirm(`Start ${current.home_team} VS ${current.away_team} now? This opens Man of the Match voting.`)) return;
     try {
       await api(`/api/admin/match-centre/${encodeURIComponent(current.id)}`, { method: 'POST', body: JSON.stringify({ action: 'kickoff' }) });
       show('Kick-off recorded. The match is LIVE and voting is open.', true);
@@ -551,7 +551,7 @@ const roster = (await getRoster())
       const sel = $('matchSel');
       sel.innerHTML = '<option value="">Choose a match…</option>' + events.map(e => {
         const d = new Date(e.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' });
-        const t = `${d} — ${e.home_team} vs ${e.away_team}`.replace(/</g, '&lt;');
+        const t = `${d} — ${e.home_team} VS ${e.away_team}`.replace(/</g, '&lt;');
         return `<option value="${e.id}">${t}</option>`;
       }).join('');
       const want = new URLSearchParams(location.search).get('id');

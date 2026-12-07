@@ -187,10 +187,10 @@ import '../styles/follow-live.css';
     ? location.pathname.replace(/^\/matches\//, '').replace(/\/live\/?$/, '').replace(/\/$/, '')
     : new URLSearchParams(location.search).get('m') || '';
   const TABS = [
-    { id: 'watch', label: 'Watch Live', icon: '📺' },
-    { id: 'commentary', label: 'Commentary', icon: '🎙️' },
-    { id: 'vote', label: 'Vote MOTM', icon: '⭐' },
-    { id: 'predict', label: 'Predict & Win', icon: '🎯' },
+    { id: 'watch', label: 'Watch Live', icon: '' },
+    { id: 'commentary', label: 'Commentary', icon: '' },
+    { id: 'vote', label: 'Vote MOTM', icon: '' },
+    { id: 'predict', label: 'Predict & Win', icon: '' },
   ];
   let match: M | null = null;
   let clockOffset = 0; // server time - device time, so countdowns follow the server clock
@@ -234,7 +234,7 @@ import '../styles/follow-live.css';
     // Date, kick-off and venue as three separate details (shared with the match cards).
     const info = el('div', 'ml-info fx-on-dark');
     info.innerHTML = detailsHtml({ kickoff: m.event_date, venue: m.venue, tbc: m.status === 'postponed' }); // every value is escaped by the builder
-    inner.append(el('h1', 'sr-only', `Matchday Live: ${m.home_team} vs ${m.away_team}`), board);
+    inner.append(el('h1', 'sr-only', `Matchday Live: ${m.home_team} VS ${m.away_team}`), board);
     // How to follow the match, right under the scoreboard (never hidden behind the tabs): Listen live, YouTube, Facebook.
     if (!isOver(m)) {
       const follow = el('div', 'ml-follow');
@@ -265,8 +265,7 @@ import '../styles/follow-live.css';
       b.type = 'button'; b.id = `mltab-${t.id}`; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(t.id === active)); b.setAttribute('aria-controls', 'mlpanel');
       b.tabIndex = t.id === active ? 0 : -1;
-      const icon = el('span', '', t.icon); icon.setAttribute('aria-hidden', 'true');
-      b.append(icon, t.label);
+            b.append(t.label);
       b.addEventListener('click', () => select(t.id));
       b.addEventListener('keydown', e => {
         const n = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i - 1 + TABS.length) % TABS.length : -1;
@@ -379,7 +378,7 @@ import '../styles/follow-live.css';
       const card = el('div', 'mv-win');
       card.append(face(asPlayer(w), 'mv-win-face'));
       const t = el('div', 'mv-win-t');
-      t.append(el('span', 'mv-win-k', '⭐ Man of the Match'), el('strong', '', w.name),
+      t.append(el('span', 'mv-win-k', 'Man of the Match'), el('strong', '', w.name),
         el('span', '', `${w.number != null ? `#${w.number} · ` : ''}${POS[w.position] || w.position || ''}`), el('span', 'mv-win-v', `${w.votes} vote${w.votes === 1 ? '' : 's'} · ${w.percent}%`));
       card.append(t);
       const wins = el('div', 'mv-winners'); wins.append(card); out.push(wins);
@@ -395,7 +394,7 @@ import '../styles/follow-live.css';
       });
       out.push(list, el('p', 'mv-msg', `${a.totalVotes.toLocaleString('en-NG')} fan${a.totalVotes === 1 ? '' : 's'} voted`));
       if (d.myVote) out.push(el('p', 'mv-mine', `You voted for ${d.myVote.name}.`));
-      out.push(shareRow(`⭐ ${w.name} is the Lobi Stars Man of the Match vs ${m.away_team}, voted by the fans!`, m));
+      out.push(shareRow(`${w.name} is the Lobi Stars Man of the Match VS ${m.away_team}, voted by the fans!`, m));
       box.replaceChildren(...out);
       return;
     }
@@ -411,7 +410,7 @@ import '../styles/follow-live.css';
     if (d.myVote) {
       const t = el('div', 'mv-thanks');
       t.append(el('strong', '', `Thanks! You voted for ${d.myVote.name}.`), el('span', '', `Voting closes at ${closes}, when the Man of the Match is announced.`));
-      box.replaceChildren(t, shareRow(`I voted for ${d.myVote.name} as Lobi Stars Man of the Match vs ${m.away_team}. Have your say:`, m));
+      box.replaceChildren(t, shareRow(`I voted for ${d.myVote.name} as Lobi Stars Man of the Match VS ${m.away_team}. Have your say:`, m));
       return;
     }
     if (!d.fan) out.push(el('p', 'mv-msg', `Voting is open until ${closes}! Register or log in to vote for your Man of the Match.`), authButtons(m));
@@ -516,7 +515,7 @@ import '../styles/follow-live.css';
       const r = d.result;
       const panel = el('div', 'pw-result');
       panel.append(el('span', 'pw-k', 'Final score'), el('strong', 'pw-score', `${m.home_team} ${r.home} – ${r.away} ${m.away_team}`));
-      panel.append(el('p', 'pw-winner', r.winner ? `🏆 Winner: ${r.winner} (${naira(r.prize)})` : (r.noWinnerText || 'No correct prediction this time.')));
+      panel.append(el('p', 'pw-winner', r.winner ? `Winner: ${r.winner} (${naira(r.prize)})` : (r.noWinnerText || 'No correct prediction this time.')));
       if (d.sponsor) panel.append(el('p', 'pw-sp-line', d.sponsor.line));
       panel.append(el('p', 'pw-stats', `${r.correct} correct prediction${r.correct === 1 ? '' : 's'} · ${r.total} total`));
       out.push(panel);
@@ -528,7 +527,7 @@ import '../styles/follow-live.css';
         const list = el('ol', 'pw-exact-list');
         r.exact.forEach(x => {
           const li = el('li', x.winner ? 'win' : '');
-          li.append(el('span', 'pw-exact-name', `${x.winner ? '🏆 ' : ''}${x.name}${x.you ? ' (you)' : ''}`), el('span', 'pw-exact-at', exactAt(x.at)));
+          li.append(el('span', 'pw-exact-name', `${x.name}${x.you ? ' (you)' : ''}`), el('span', 'pw-exact-at', exactAt(x.at)));
           if (x.winner) li.append(el('span', 'pw-exact-tag', 'Predicted first: winner'));
           else if (x.note) li.append(el('span', 'pw-exact-tag muted', x.note));
           list.append(li);
@@ -536,10 +535,10 @@ import '../styles/follow-live.css';
         box.append(list);
         out.push(box);
       }
-      out.push(shareRow(r.winner ? `🏆 ${m.home_team} ${r.home} – ${r.away} ${m.away_team}: someone predicted it exactly and won ${naira(r.prize)} on Lobi Stars Predict & Win!` : `${m.home_team} ${r.home} – ${r.away} ${m.away_team}. Nobody predicted it exactly on Lobi Stars Predict & Win this time. Try next home game!`, m));
+      out.push(shareRow(r.winner ? `${m.home_team} ${r.home} – ${r.away} ${m.away_team}: someone predicted it exactly and won ${naira(r.prize)} on Lobi Stars Predict & Win!` : `${m.home_team} ${r.home} – ${r.away} ${m.away_team}. Nobody predicted it exactly on Lobi Stars Predict & Win this time. Try next home game!`, m));
       if (r.youWon) {
         const won = el('div', 'mv-thanks');
-        won.append(el('strong', '', `🎉 Congratulations, you won ${naira(r.prize)}!`), el('span', '', r.claim || ''));
+        won.append(el('strong', '', `Congratulations, you won ${naira(r.prize)}!`), el('span', '', r.claim || ''));
         out.push(won);
       } else if (d.mine) {
         out.push(el('p', 'pw-own', d.mine.disqualified ? 'Your entry for this match was disqualified.'
@@ -557,7 +556,7 @@ import '../styles/follow-live.css';
     }
 
     if (d.state === 'notyet') {
-      out.push(el('p', 'mv-msg', `Predict the final score of ${m.home_team} vs ${m.away_team}. The earliest exact prediction wins ${naira(d.prize)}. Predictions open 24 hours before kick-off and close at kick-off.`));
+      out.push(el('p', 'mv-msg', `Predict the final score of ${m.home_team} VS ${m.away_team}. The earliest exact prediction wins ${naira(d.prize)}. Predictions open 24 hours before kick-off and close at kick-off.`));
       out.push(countdown(new Date(d.opensAt).getTime(), 'Predictions open in', reload));
       if (!d.fan) out.push(auth());
       box.replaceChildren(...out); return;
@@ -680,7 +679,7 @@ import '../styles/follow-live.css';
       const s = st[source as 'youtube' | 'facebook']!;
       const f = document.createElement('iframe');
       f.src = s.embed;
-      f.title = `${m.home_team} vs ${m.away_team} – ${isOver(m) ? 'full match replay' : 'live stream'}`;
+      f.title = `${m.home_team} VS ${m.away_team} – ${isOver(m) ? 'full match replay' : 'live stream'}`;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -724,7 +723,7 @@ import '../styles/follow-live.css';
     p.append(panel(active, m));
     body.append(p);
     root.replaceChildren(header(m), body);
-    document.title = `${m.home_team} vs ${m.away_team} | Matchday Live | Lobi Stars FC`;
+    document.title = `${m.home_team} VS ${m.away_team} | Matchday Live | Lobi Stars FC`;
   }
 
   async function load() {

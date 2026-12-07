@@ -459,7 +459,7 @@ export async function buildReport(env, match = null) {
   const gates = await gatesStatus(db, match);
   const refusals = Object.entries(REFUSAL).map(([k, label]) => ({ label, n: counts[k] || 0 })).filter(x => x.n);
   return {
-    match: match ? { id: match.id, name: `${match.home_team} vs ${match.away_team}`, date: match.event_date, venue: match.venue } : null, day: lagosDay(Date.parse(from) + 3600e3),
+    match: match ? { id: match.id, name: `${match.home_team} VS ${match.away_team}`, date: match.event_date, venue: match.venue } : null, day: lagosDay(Date.parse(from) + 3600e3),
     admitted: counts.admitted || 0, readmitted: counts.readmitted || 0, refusedTotal: refusals.filter(r => r.label !== 'Sent to another gate').reduce((s, r) => s + r.n, 0), refusals,
     fake: (counts.fake || 0) + (counts.not_lobi || 0), passes: counts.pass_ok || 0, passesRefused: counts.pass_bad || 0,
     byGate, byScanner, stands, first: times[0] ? new Date(times[0]).toISOString() : null, last: times.length ? new Date(times[times.length - 1]).toISOString() : null,

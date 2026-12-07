@@ -281,7 +281,7 @@ export async function sendBasketEmail(env, basket) {
     const cal = fx ? `https://lobistarsfc.com/api/league/add-to-calendar?fixture=${fx.id}` : null;
     const saved = rows.reduce((t, r) => t + (Number(r.discount_kobo) || 0), 0);
     const count = children ? `${adults} adult${adults === 1 ? '' : 's'}, ${children} child${children === 1 ? '' : 'ren'}` : `${adults} ticket${adults === 1 ? '' : 's'}`;
-    sections.push(`<h3 style="color:#0d1a33;margin:26px 0 8px;font-family:Arial,sans-serif;">${esc(o.home_team)} vs ${esc(o.away_team)}</h3>
+    sections.push(`<h3 style="color:#0d1a33;margin:26px 0 8px;font-family:Arial,sans-serif;">${esc(o.home_team)} VS ${esc(o.away_team)}</h3>
       <p style="margin:0 0 12px;font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#333;"><b>Date:</b> ${esc(lagosParts(o.event_date)?.date || 'To be confirmed')}<br><b>Kick-off:</b> ${esc(lagosParts(o.event_date)?.time || 'TBC')}<br><b>Venue:</b> ${esc(o.venue)}<br><b>Tickets:</b> ${count}${saved ? ` (you saved ${naira(saved)})` : ''}${cal ? `<br><a href="${cal}">Add to calendar</a>` : ''}</p>
       ${blocks.join('')}`);
   }

@@ -88,7 +88,7 @@ import { PRIZE_AMOUNT, formatNaira } from '../../../functions/api/_lib/predictSe
     $('csv').hidden = !d.canExport;
     $('csv').href = `/api/admin/predictions/${encodeURIComponent(id)}?format=csv`;
     const r = d.result;
-    let html = `<h2>${esc(d.match.home_team)} vs ${esc(d.match.away_team)}</h2>` +
+    let html = `<h2>${esc(d.match.home_team)} VS ${esc(d.match.away_team)}</h2>` +
       `<p class="muted small">Predictions open ${esc(wat(d.opensAt).slice(0, 16))} &middot; close ${esc(d.closesAt ? wat(d.closesAt).slice(0, 16) : '–')} &middot; <strong>${esc(STATE[d.state] || d.state)}</strong></p>`;
     if (!r) html += '<p class="muted">The result appears here when you enter the final score (Match Centre &rarr; End Match).</p>';
     else if (!r.winner) html += `<p><strong>Final score ${r.home} – ${r.away}.</strong> No correct prediction this time (${r.total} entries): nobody has won and no prize is given out.</p>`;
@@ -117,7 +117,7 @@ import { PRIZE_AMOUNT, formatNaira } from '../../../functions/api/_lib/predictSe
         `</td><td class="reason">${esc(p.reason)}</td><td>` +
         (p.disqualified ? '<button data-act="reinstate">Reinstate</button>' : '<button data-act="disqualify">Disqualify</button>') +
         `<button data-act="staff" data-on="${p.staff ? '0' : '1'}">${p.staff ? 'Not staff' : 'Mark club staff/player'}</button></td></tr>`).join('') +
-      '</tbody></table>' : '<div class="empty-state"><b>🔮</b><p>No predictions yet. They open 24 hours before kick-off.</p></div>';
+      '</tbody></table>' : '<div class="empty-state"><p>No predictions yet. They open 24 hours before kick-off.</p></div>';
   }
 
   $('entries').addEventListener('click', async e => {
@@ -154,7 +154,7 @@ import { PRIZE_AMOUNT, formatNaira } from '../../../functions/api/_lib/predictSe
       const home = events.filter(e => e.is_home === 1 || (e.is_home == null && /lobi stars/i.test(e.home_team)));
       $('matchSel').innerHTML = '<option value="">Choose a home game…</option>' + home.map(e => {
         const d = new Date(e.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' });
-        return `<option value="${esc(e.id)}">${esc(`${d} — ${e.home_team} vs ${e.away_team}`)}</option>`;
+        return `<option value="${esc(e.id)}">${esc(`${d} — ${e.home_team} VS ${e.away_team}`)}</option>`;
       }).join('');
       const want = new URLSearchParams(location.search).get('id');
       if (want) { $('matchSel').value = want; await open(want); }

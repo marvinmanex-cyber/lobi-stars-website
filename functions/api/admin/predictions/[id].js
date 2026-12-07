@@ -41,7 +41,7 @@ export async function onRequestGet({ request, env, params }) {
   if (csv) {
     const needCode = await freshCodeCheck(request, env, admin);
     if (needCode) return needCode;
-    await logAdminAction(env.DB, admin, 'export_predictions_csv', `${match.home_team} vs ${match.away_team}`);
+    await logAdminAction(env.DB, admin, 'export_predictions_csv', `${match.home_team} VS ${match.away_team}`);
     const body = buildCsv(
       ['Submitted (Nigerian time to the millisecond)', 'Name', 'Email', 'Phone', 'Prediction', 'Correct', 'Winner', 'Club staff/player', 'Disqualified', 'Reason'],
       rows.map(p => [`${watTime(p.created_at)}:${p.created_at.slice(17, 23)}`, name(p), p.email || '', p.phone_e164 || '', `${p.home_goals}-${p.away_goals}`,
@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env, params }) {
   let b;
   try { b = await request.json(); } catch { b = {}; }
   const db = env.DB;
-  const label = `${match.home_team} vs ${match.away_team}`;
+  const label = `${match.home_team} VS ${match.away_team}`;
   const now = new Date().toISOString();
   const entry = async () => db.prepare(`SELECT * FROM predictions WHERE id = ? AND event_id = ?`).bind(Number(b.predictionId) || 0, match.id).first();
   // Marking a prize paid needs matchday.predict.pay_prizes; everything else matchday.predict.manage.

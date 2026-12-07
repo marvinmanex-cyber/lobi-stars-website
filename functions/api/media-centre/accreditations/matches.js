@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env, data }) {
       try { ok = await sendApprovalTo(env, r, e, ms); } catch (err) { console.error('[accreditation] approval email', err); }
       if (ok) sent++; else { failed++; await db.prepare(`UPDATE mc_accreditations SET email_sent_at = NULL WHERE id = ?`).bind(r.id).run(); }
     }
-    await mcLog(db, mediaActor(data.mc.user), 'approval_emails', { section: 'accreditation', itemType: 'match', itemId: e.id, itemTitle: `Lobi Stars FC vs ${ms.opponent}`, details: `${sent} sent${failed ? `, ${failed} failed` : ''}`, request });
+    await mcLog(db, mediaActor(data.mc.user), 'approval_emails', { section: 'accreditation', itemType: 'match', itemId: e.id, itemTitle: `Lobi Stars FC VS ${ms.opponent}`, details: `${sent} sent${failed ? `, ${failed} failed` : ''}`, request });
     return json({ ok: true, sent, failed });
   }
   return json({ error: 'Unknown action.' }, 400);

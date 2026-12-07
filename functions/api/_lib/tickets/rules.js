@@ -125,7 +125,7 @@ export function priceBasket(lines, catalogue) {
     seen.add(key);
     const c = catalogue.get(String(l.eventId));
     if (!c) return { ok: false, error: 'One of the matches was not found.', eventId: l.eventId };
-    const name = `${c.event.home_team} vs ${c.event.away_team}`;
+    const name = `${c.event.home_team} VS ${c.event.away_team}`;
     if (c.ticket.state === 'away') return { ok: false, error: `${name} is an away match: tickets are sold by the home club.`, eventId: l.eventId };
     if (c.ticket.state !== 'on_sale') return { ok: false, error: `Tickets for ${name} are not on sale.`, eventId: l.eventId };
     const tier = c.ticket.tiers.find(t => t.tier === l.tier);

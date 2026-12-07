@@ -44,7 +44,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     if (!r.ok) { $('out').innerHTML = `<p>${esc(d.error || 'Could not load.')}</p>`; return; }
     if (view === 'staff') $('out').innerHTML = table(['Name', 'Staff ID', 'Role', 'Can sign in', 'Last sign-in'], d.staff.map((s: any) => [`<b>${esc(s.name)}</b>`, esc(s.staffId), esc(s.roleLabel), s.active ? (s.locked ? 'Locked (15 min)' : 'Yes') : 'Switched off', esc(when(s.lastLogin))]));
     if (view === 'shifts') $('out').innerHTML = table(['Who', 'Role', 'Start', 'End'], d.shifts.map((s: any) => [`<b>${esc(s.name)}</b> <small>${esc(s.code || '')}</small>`, esc(s.role), esc(when(s.started_at)), s.ended_at ? esc(when(s.ended_at)) : 'On shift']));
-    if (view === 'notes') $('out').innerHTML = table(['Note', 'By', 'When'], d.notes.map((n: any) => [`${n.pinned ? '📌 ' : ''}${esc(n.text)}`, `${esc(n.author_name)} <small>${esc(n.author_code || '')}</small>`, esc(when(n.created_at))]));
+    if (view === 'notes') $('out').innerHTML = table(['Note', 'By', 'When'], d.notes.map((n: any) => [`${esc(n.text)}`, `${esc(n.author_name)} <small>${esc(n.author_code || '')}</small>`, esc(when(n.created_at))]));
     if (view === 'activity') {
       if (!staffLoaded) { $('fStaff').insertAdjacentHTML('beforeend', d.staff.map((s: any) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')); staffLoaded = true; }
       $('out').innerHTML = table(['When', 'Who', 'What happened', 'IP address'], d.rows.map((a: any) => [esc(when(a.at)), `${esc(a.who || '')}<br><small>${esc(a.code || '')}</small>`, `${esc(a.action)}${a.details ? `<br><small>${esc(a.details)}</small>` : ''}`, `<small>${esc(a.ip || '')}</small>`]));

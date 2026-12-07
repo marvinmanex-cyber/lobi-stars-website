@@ -12,8 +12,8 @@ import PushEnable from '../../components/admin/PushEnable.astro';
     <div class="fo-head">
       <div><div class="stag">Commerce › In-Seat Food</div><h1 class="stitle">Food <span class="r">Orders</span></h1></div>
       <div class="fo-tools">
-        <a class="btn-p" href="/admin/food-orders/live/">📺 Live order board</a>
-        <a class="btn-o" href="/admin/food-orders/menu/">🍽️ Menu &amp; prices</a>
+        <a class="btn-p" href="/admin/food-orders/live/">Live order board</a>
+        <a class="btn-o" href="/admin/food-orders/menu/">Menu &amp; prices</a>
         <PushEnable />
       </div>
     </div>
@@ -31,16 +31,16 @@ import PushEnable from '../../components/admin/PushEnable.astro';
       <label>Stand <select name="stand"><option value="">All stands</option></select></label>
       <label>From <input type="date" name="from" /></label>
       <label>To <input type="date" name="to" /></label>
-      <div class="fo-fbtn"><button class="btn-p" type="submit">Filter</button><button class="btn-o" type="button" id="reset">Clear</button><a class="btn-o" id="xlsx" href="#" hidden>⬇ Excel</a></div>
+      <div class="fo-fbtn"><button class="btn-p" type="submit">Filter</button><button class="btn-o" type="button" id="reset">Clear</button><a class="btn-o" id="xlsx" href="#" hidden>Excel</a></div>
     </form>
     <p class="muted fo-count" id="count"></p>
     <div class="panel fo-table" data-server-paged><div class="scroll" id="table"><p class="muted">Loading…</p></div></div>
     <div class="fo-pager" id="pager"></div>
 
     <details class="panel fo-alerts" id="alertBox">
-      <summary>🔔 Alert settings (for everyone)</summary>
+      <summary>Alert settings (for everyone)</summary>
       <form id="alertForm" class="fo-aform">
-        <p class="muted">Each staff member chooses their own phone alerts with the <strong>🔔 Notifications</strong> button, and can mute sounds with 🔊 in the top bar.</p>
+        <p class="muted">Each staff member chooses their own phone alerts with the <strong>Notifications</strong> button, and can mute sounds with in the top bar.</p>
         <label><input type="checkbox" name="push" /> Phone / computer notifications (Web Push) <span class="muted" id="pushInfo"></span></label>
         <label><input type="checkbox" name="emailPaid" /> Email for <b>paid</b> orders</label>
         <label><input type="checkbox" name="emailUnpaid" /> Email for <b>new unpaid</b> orders (off by default to avoid a full inbox)</label>
@@ -164,9 +164,9 @@ import PushEnable from '../../components/admin/PushEnable.astro';
       $('xlsx').href = '/api/admin/food-orders?' + x; $('xlsx').hidden = !d.canExport;
       $('count').textContent = `${d.total.toLocaleString('en-NG')} order${d.total === 1 ? '' : 's'}`;
       $('table').innerHTML = rows.length ? '<table><thead><tr><th>Reference</th><th>Status</th><th>Created</th><th>Name</th><th>Seat / pickup</th><th>Items</th><th>Total</th><th>Match</th></tr></thead><tbody>' +
-        rows.map(o => `<tr data-id="${esc(o.id)}" tabindex="0"><td class="ref">${esc(o.ref)}${o.channel === 'whatsapp' ? '<div class="sm">💬 WhatsApp</div>' : ''}</td><td>${badge(o.status)}</td><td>${esc(when(o.createdAt))}</td><td>${esc(o.name || '–')}<div class="sm">${esc(o.phone)}</div></td>` +
+        rows.map(o => `<tr data-id="${esc(o.id)}" tabindex="0"><td class="ref">${esc(o.ref)}${o.channel === 'whatsapp' ? '<div class="sm">WhatsApp</div>' : ''}</td><td>${badge(o.status)}</td><td>${esc(when(o.createdAt))}</td><td>${esc(o.name || '–')}<div class="sm">${esc(o.phone)}</div></td>` +
           `<td>${o.fulfilment === 'pickup' ? `Pickup<div class="sm">${esc(o.pickupPoint)}</div>` : `${esc(o.seat)}<div class="sm">${esc(o.stand)}</div>`}</td><td>${esc(o.items.map(i => `${i.qty}× ${i.name}`).join(', '))}</td><td>${naira(o.totalKobo)}</td><td class="sm">${esc(o.match)}</td></tr>`).join('') + '</tbody></table>'
-        : '<div class="empty-state"><b>🍽️</b><p>No orders match these filters.</p></div>';
+        : '<div class="empty-state"><p>No orders match these filters.</p></div>';
       $('pager').innerHTML = d.pages > 1 ? Array.from({ length: d.pages }, (_, i) => i + 1).filter(n => n === 1 || n === d.pages || Math.abs(n - page) <= 2)
         .map(n => `<button type="button" data-p="${n}" ${n === page ? 'aria-current="page"' : ''}>${n}</button>`).join('') : '';
     } catch (err) { msg(err.message, false); }
@@ -177,14 +177,14 @@ import PushEnable from '../../components/admin/PushEnable.astro';
     $('dBody').innerHTML = `<p>${badge(o.status)} ${o.paidLate ? '<span class="sm">paid after expiry</span>' : ''}</p>` +
       `<ul class="it">${o.items.map(i => `<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${naira(i.priceKobo * i.qty)}</span></li>`).join('')}<li><b>Total</b><b>${naira(o.totalKobo)}</b></li></ul>` +
       `<dl><dt>Name</dt><dd>${esc(o.name || '–')}</dd><dt>Phone</dt><dd><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></dd><dt>Email</dt><dd>${esc(o.email)}</dd>` +
-      `<dt>Ordered by</dt><dd>${o.channel === 'whatsapp' ? '💬 WhatsApp' : 'Website (Paystack)'}</dd>` +
+      `<dt>Ordered by</dt><dd>${o.channel === 'whatsapp' ? 'WhatsApp' : 'Website (Paystack)'}</dd>` +
       `<dt>${o.fulfilment === 'pickup' ? 'Pickup' : 'Seat'}</dt><dd>${o.fulfilment === 'pickup' ? esc(o.pickupPoint) : `${esc(o.seat)} · ${esc(o.stand || 'Stand not given')}`}</dd><dt>Note</dt><dd>${esc(o.notes || '–')}</dd><dt>Match</dt><dd>${esc(o.match || '–')}</dd>` +
       `<dt>${/^WhatsApp:/.test(o.paystackRef || '') ? 'Paid via' : 'Paystack ref'}</dt><dd>${esc(o.paystackRef || '–')}${/^WhatsApp: .*recorded by/.test(o.paystackRef || '') ? ` · <a href="/api/admin/food-orders/proof?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener">See the evidence</a>` : ''}</dd><dt>Payment</dt><dd>${esc(o.payment)}</dd></dl>` +
-      (o.kitchen ? `<p class="fo-kitchen ${esc(o.kitchen.state)}">👩‍🍳 Kitchen: ${esc(o.kitchen.text)}</p>` : '') +
-      `<ul class="tl"><li>🕒 Ordered ${esc(when(o.createdAt))}</li>${o.paidAt ? `<li>🟢 Paid ${esc(when(o.paidAt))}</li>` : `<li>⏳ Pay by ${esc(when(o.expiresAt))}</li>`}` +
-      `${o.preparingAt ? `<li>👩‍🍳 Preparing ${esc(when(o.preparingAt))}</li>` : ''}${o.outAt ? `<li>🏃 Out for delivery ${esc(when(o.outAt))}</li>` : ''}${o.deliveredAt ? `<li>✅ Delivered ${esc(when(o.deliveredAt))}</li>` : ''}` +
+      (o.kitchen ? `<p class="fo-kitchen ${esc(o.kitchen.state)}">Kitchen: ${esc(o.kitchen.text)}</p>` : '') +
+      `<ul class="tl"><li>Ordered ${esc(when(o.createdAt))}</li>${o.paidAt ? `<li>Paid ${esc(when(o.paidAt))}</li>` : `<li>Pay by ${esc(when(o.expiresAt))}</li>`}` +
+      `${o.preparingAt ? `<li>Preparing ${esc(when(o.preparingAt))}</li>` : ''}${o.outAt ? `<li>Out for delivery ${esc(when(o.outAt))}</li>` : ''}${o.deliveredAt ? `<li>Delivered ${esc(when(o.deliveredAt))}</li>` : ''}` +
       `${o.cancelledAt ? `<li>✖ Cancelled ${esc(when(o.cancelledAt))}</li>` : ''}${o.statusBy ? `<li>Last change by ${esc(o.statusBy)} ${esc(when(o.statusAt))}</li>` : ''}</ul>` +
-      `<div class="acts" data-id="${esc(o.id)}">${o.wa && STEP[o.status] ? `<a class="fo-chat" href="${waLink(o, STEP[o.status][0])}" target="_blank" rel="noopener">💬 Chat on WhatsApp: ${esc(STEP[o.status][1])}</a>` : ''}${nx ? `<button data-s="${nx[1]}">${nx[0]}</button>` : ''}${o.status === 'PAID' ? '<button data-resend>🔔 Resend kitchen alert</button>' : ''}${['AWAITING_WHATSAPP', 'CONFIRMED', 'PAID', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY'].includes(o.status) ? '<button data-s="CANCELLED">Cancel</button>' : ''}${o.status === 'CANCELLED' ? '<button data-s="REFUNDED">Mark refunded</button>' : ''}</div>`;
+      `<div class="acts" data-id="${esc(o.id)}">${o.wa && STEP[o.status] ? `<a class="fo-chat" href="${waLink(o, STEP[o.status][0])}" target="_blank" rel="noopener">Chat on WhatsApp: ${esc(STEP[o.status][1])}</a>` : ''}${nx ? `<button data-s="${nx[1]}">${nx[0]}</button>` : ''}${o.status === 'PAID' ? '<button data-resend>Resend kitchen alert</button>' : ''}${['AWAITING_WHATSAPP', 'CONFIRMED', 'PAID', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY'].includes(o.status) ? '<button data-s="CANCELLED">Cancel</button>' : ''}${o.status === 'CANCELLED' ? '<button data-s="REFUNDED">Mark refunded</button>' : ''}</div>`;
     $('dlg').showModal();
   }
   $('table').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) open(rows.find(o => o.id === tr.dataset.id)); });

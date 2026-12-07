@@ -22,7 +22,7 @@ export async function ensureDecisions(env) {
 const sameResult = (a, b) => a.home_goals === b.home_goals && a.away_goals === b.away_goals && a.status === b.status;
 /**
  * The agreement indicator from the latest report of each independent source:
- * none / single (🟡 1 source) / agreed (🟢 two or more agree, none differ) / conflict (🔴).
+ * none / single (1 source) / agreed (two or more agree, none differ) / conflict ().
  * (Phase 4 adds the live-play grace window and turns this into confirmed results.)
  */
 export function agreement(latest) {
@@ -155,7 +155,7 @@ export async function withdrawDecision(env, admin, id, why) {
   if (reason.length < 5) return { error: 'Give the reason for withdrawing it.' };
   await env.DB.prepare(`UPDATE score_decisions SET active = 0 WHERE id = ?`).bind(d.id).run();
   const f = await fixtureNames(env, d.fixture_id);
-  await logLeague(env.DB, admin, 'score.withdrawn', 'fixture', d.fixture_id, d, { result: `${d.kind === 'OFFICIAL' ? 'Official' : 'Verified'} result for ${f?.home_name} v ${f?.away_name} withdrawn by ${admin.name}: ${reason}` });
+  await logLeague(env.DB, admin, 'score.withdrawn', 'fixture', d.fixture_id, d, { result: `${d.kind === 'OFFICIAL' ? 'Official' : 'Verified'} result for ${f?.home_name} VS ${f?.away_name} withdrawn by ${admin.name}: ${reason}` });
   const settled = await settleFixture(env, d.fixture_id);
   return { ok: true, state: settled?.state };
 }

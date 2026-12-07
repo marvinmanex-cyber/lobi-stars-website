@@ -60,7 +60,7 @@ export function downloadIcs(m: Match) {
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lobi Stars FC//Match//EN', 'BEGIN:VEVENT',
     `UID:${m.id || m.slug || start.getTime()}@lobistarsfc.com`, `DTSTAMP:${icsStamp(new Date())}`,
     `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`,
-    `SUMMARY:${icsEsc(`${m.home_team} vs ${m.away_team}`)}`, `LOCATION:${icsEsc(m.venue)}`,
+    `SUMMARY:${icsEsc(`${m.home_team} VS ${m.away_team}`)}`, `LOCATION:${icsEsc(m.venue)}`,
     `DESCRIPTION:${icsEsc(`${m.competition}. ${matchUrl(m)}`)}`, 'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
   const a = document.createElement('a');
@@ -73,7 +73,7 @@ export function downloadIcs(m: Match) {
 export function googleCalUrl(m: Match) {
   const { start, end } = window2h(m);
   const p = new URLSearchParams({
-    action: 'TEMPLATE', text: `${m.home_team} vs ${m.away_team}`, dates: `${icsStamp(start)}/${icsStamp(end)}`,
+    action: 'TEMPLATE', text: `${m.home_team} VS ${m.away_team}`, dates: `${icsStamp(start)}/${icsStamp(end)}`,
     details: `${m.competition}. ${matchUrl(m)}`, location: m.venue, ctz: TZ,
   });
   return `https://calendar.google.com/calendar/render?${p}`;

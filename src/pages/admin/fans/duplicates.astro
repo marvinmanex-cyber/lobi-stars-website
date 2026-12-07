@@ -56,9 +56,9 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   async function load() {
     try {
       pairs = (await api()).pairs;
-      $('list').innerHTML = pairs.length ? pairs.map((p, i) => `<article class="dp-pair" data-i="${i}"><p class="dp-why">⚠️ ${esc(p.why)}</p><div class="dp-cols">${person(p.a, 'A')}${person(p.b, 'B')}</div>` +
+      $('list').innerHTML = pairs.length ? pairs.map((p, i) => `<article class="dp-pair" data-i="${i}"><p class="dp-why">${esc(p.why)}</p><div class="dp-cols">${person(p.a, 'A')}${person(p.b, 'B')}</div>` +
         `<div class="dp-acts"><button class="go" data-act="mergeAB">Merge (keep A's details)</button><button class="go" data-act="mergeBA">Merge (keep B's details)</button><button data-act="separate">Keep separate</button></div></article>`).join('')
-        : '<div class="empty-state"><b>🎉</b><p>No possible duplicates. The fan database is clean.</p></div>';
+        : '<div class="empty-state"><p>No possible duplicates. The fan database is clean.</p></div>';
     } catch (err) { msg(err.message, false); }
   }
   $('list').addEventListener('click', async e => {

@@ -200,8 +200,8 @@ const STEPS = {
     const lg = await db.prepare(`SELECT f.kickoff_at, h.name AS home, a.name AS away FROM league_fixtures f JOIN league_teams h ON h.id = f.home_team_id JOIN league_teams a ON a.id = f.away_team_id
       WHERE f.is_published = 1 AND f.status = 'scheduled' AND f.kickoff_at IS NOT NULL AND f.kickoff_at < ? ORDER BY f.kickoff_at DESC LIMIT 20`).bind(new Date(now - 72 * 3600e3).toISOString()).all().catch(() => ({ results: [] }));
     st.stale = {
-      events: (ev.results || []).filter(e => Date.parse(e.event_date) < now - 6 * 3600e3 && !['full-time', 'postponed', 'cancelled', 'abandoned'].includes(e.status || '')).map(e => `${e.home_team} v ${e.away_team} (${lagosDay(Date.parse(e.event_date))})`),
-      league: (lg.results || []).map(f => `${f.home} v ${f.away} (${String(f.kickoff_at).slice(0, 10)})`),
+      events: (ev.results || []).filter(e => Date.parse(e.event_date) < now - 6 * 3600e3 && !['full-time', 'postponed', 'cancelled', 'abandoned'].includes(e.status || '')).map(e => `${e.home_team} VS ${e.away_team} (${lagosDay(Date.parse(e.event_date))})`),
+      league: (lg.results || []).map(f => `${f.home} VS ${f.away} (${String(f.kickoff_at).slice(0, 10)})`),
     };
   },
   async gsc({ env, db, st }) {

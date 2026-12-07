@@ -15,7 +15,7 @@ export async function onRequestGet({ request, env }) {
     if (!league) return fail('No competition found.', 404);
     const w = [];
     const add = (level, text, fixtureId = null) => w.push({ level, text, fixtureId });
-    const name = f => `Match ${f.match_no} (${f.home?.name} vs ${f.away?.name}${f.kickoff_at ? `, ${formatShortDate(f.kickoff_at)}` : ''})`;
+    const name = f => `Match ${f.match_no} (${f.home?.name} VS ${f.away?.name}${f.kickoff_at ? `, ${formatShortDate(f.kickoff_at)}` : ''})`;
     const int = Number.isInteger;
     const now = Date.now();
     for (const f of league.fixtures) {

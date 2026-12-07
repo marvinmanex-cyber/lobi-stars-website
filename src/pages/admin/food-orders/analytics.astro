@@ -19,7 +19,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       </div>
       <span class="fa-custom" id="custom" hidden><input type="date" id="from" aria-label="From" /> to <input type="date" id="to" aria-label="To" /> <button class="btn-o" type="button" id="apply">Apply</button></span>
       <label>Match <select id="event"><option value="">All matches</option></select></label>
-      <span class="fa-exports" id="exports" hidden><a class="btn-p" href="#" data-x="report">⬇ Food Report (Excel)</a><a class="btn-o" href="#" data-x="customers">⬇ Customers (Excel)</a></span>
+      <span class="fa-exports" id="exports" hidden><a class="btn-p" href="#" data-x="report">Food Report (Excel)</a><a class="btn-o" href="#" data-x="customers">Customers (Excel)</a></span>
     </form>
     <p class="fa-msg" id="msg" role="status" aria-live="polite" hidden></p>
 
@@ -120,13 +120,13 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     $('exports').hidden = !d.canExport;
     const k = d.kpis;
     $('kpis').innerHTML = [
-      ['#16A34A', '🧾', fmt(k.paidOrders), 'Paid orders', `${fmt(k.itemsSold)} portions`],
-      ['#0EA5E9', '💰', naira(k.revenueKobo), 'Revenue', ''],
-      ['#8B5CF6', '🧮', naira(k.avgOrderKobo), 'Average order', ''],
-      ['#EC4899', '👥', fmt(k.customers), 'Unique customers', `${k.repeatPct}% came back`],
-      ['#F97316', '✅', `${k.conversionPct}%`, 'Payment conversion', `${fmt(k.paidOrders)} paid of ${fmt(k.ordersCreated)} started`],
-      ['#64748B', '⏳', fmt(k.unpaidOrExpired), 'Unpaid / expired', 'Orders not paid'],
-      ['#14B8A6', '🏃', k.avgDeliveryMinutes == null ? '–' : `${k.avgDeliveryMinutes} min`, 'Avg. delivery time', 'Paid → delivered'],
+      ['#16A34A', '', fmt(k.paidOrders), 'Paid orders', `${fmt(k.itemsSold)} portions`],
+      ['#0EA5E9', '', naira(k.revenueKobo), 'Revenue', ''],
+      ['#8B5CF6', '', naira(k.avgOrderKobo), 'Average order', ''],
+      ['#EC4899', '', fmt(k.customers), 'Unique customers', `${k.repeatPct}% came back`],
+      ['#F97316', '', `${k.conversionPct}%`, 'Payment conversion', `${fmt(k.paidOrders)} paid of ${fmt(k.ordersCreated)} started`],
+      ['#64748B', '', fmt(k.unpaidOrExpired), 'Unpaid / expired', 'Orders not paid'],
+      ['#14B8A6', '', k.avgDeliveryMinutes == null ? '–' : `${k.avgDeliveryMinutes} min`, 'Avg. delivery time', 'Paid → delivered'],
     ].map(([c, i, v, l, s]) => `<div class="fa-kpi" style="--c:${c}"><i aria-hidden="true">${i}</i><span>${esc(l)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('');
 
     const items = d.items;
@@ -135,13 +135,13 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       datasets: [{ data: empty ? [1] : items.map(i => i.qty), backgroundColor: empty ? ['#E5E7EB'] : COLORS, borderColor: card(), borderWidth: 3, hoverOffset: 10, borderRadius: 6 }] },
       options: { cutout: '60%', plugins: { legend: { position: window.innerWidth < 700 ? 'bottom' : 'right' }, tooltip: { callbacks: { label: c => empty ? 'No data' : ` ${items[c.dataIndex].name}: ${items[c.dataIndex].qtyPct}% (${fmt(items[c.dataIndex].qty)})` } } } } });
     const f = d.favourite;
-    $('fav').innerHTML = f ? `<span class="k">⭐ Fan favourite</span>${f.photo ? `<img src="${esc(f.photo)}" alt="">` : `<span class="em" aria-hidden="true">${esc(f.emoji || '🍽️')}</span>`}<span class="n">${esc(f.name)}</span><p>${f.qtyPct}% of all portions · ${fmt(f.qty)} sold · ${naira(f.revenueKobo)}</p>`
-      : '<span class="k">⭐ Fan favourite</span><p>Appears once orders are paid.</p>';
+    $('fav').innerHTML = f ? `<span class="k">Fan favourite</span>${f.photo ? `<img src="${esc(f.photo)}" alt="">` : `<span class="em" aria-hidden="true">${esc(f.emoji || '')}</span>`}<span class="n">${esc(f.name)}</span><p>${f.qtyPct}% of all portions · ${fmt(f.qty)} sold · ${naira(f.revenueKobo)}</p>`
+      : '<span class="k">Fan favourite</span><p>Appears once orders are paid.</p>';
     draw('bars', { type: 'bar', data: { labels: items.map(i => i.name), datasets: [{ label: 'Portions sold', data: items.map(i => i.qty), backgroundColor: COLORS, borderRadius: 8, borderSkipped: false, maxBarThickness: 34 }] },
       options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fmt(items[c.dataIndex].qty)} portions (${items[c.dataIndex].qtyPct}%) · ${naira(items[c.dataIndex].revenueKobo)}` } } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
-    $('itemTable').innerHTML = empty ? '<div class="empty-state"><b>🍽️</b><p>No paid orders in this period.</p></div>' :
+    $('itemTable').innerHTML = empty ? '<div class="empty-state"><p>No paid orders in this period.</p></div>' :
       '<table><thead><tr><th></th><th>Item</th><th class="n">Sold</th><th class="n">% of items</th><th class="n">Revenue</th><th class="n">% of revenue</th></tr></thead><tbody>' +
-      items.map(i => `<tr><td>${i.photo ? `<img class="th" src="${esc(i.photo)}" alt="">` : `<span class="th" aria-hidden="true">${esc(i.emoji || '🍽️')}</span>`}</td><td>${esc(i.name)}<div class="muted" style="font-size:12px">${esc(i.category)}</div></td><td class="n">${fmt(i.qty)}</td><td class="n">${i.qtyPct}%</td><td class="n">${naira(i.revenueKobo)}</td><td class="n">${i.revenuePct}%</td></tr>`).join('') + '</tbody></table>';
+      items.map(i => `<tr><td>${i.photo ? `<img class="th" src="${esc(i.photo)}" alt="">` : `<span class="th" aria-hidden="true">${esc(i.emoji || '')}</span>`}</td><td>${esc(i.name)}<div class="muted" style="font-size:12px">${esc(i.category)}</div></td><td class="n">${fmt(i.qty)}</td><td class="n">${i.qtyPct}%</td><td class="n">${naira(i.revenueKobo)}</td><td class="n">${i.revenuePct}%</td></tr>`).join('') + '</tbody></table>';
     draw('cats', { type: 'doughnut', data: { labels: d.categories.length ? d.categories.map(c => `${c.name} – ${c.qtyPct}%`) : ['No data'], datasets: [{ data: d.categories.length ? d.categories.map(c => c.qty) : [1], backgroundColor: d.categories.length ? COLORS.slice(2) : ['#E5E7EB'], borderColor: card(), borderWidth: 3, borderRadius: 6 }] }, options: { cutout: '58%' } });
     draw('stands', { type: 'bar', data: { labels: d.stands.map(s => s.stand), datasets: [{ label: 'Paid orders', data: d.stands.map(s => s.orders), backgroundColor: '#0EA5E9', borderRadius: 8, maxBarThickness: 46 }] }, options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
     $('timeTitle').textContent = d.timelineMode === 'kickoff' ? `Orders per 15 minutes – ${d.match}` : 'Orders per 15 minutes (time of day)';

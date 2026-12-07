@@ -294,7 +294,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       return '<div class="m-card ' + (e.active ? '' : 'inactive') + '" data-id="' + esc(e.id) + '">' +
         crestEl +
         '<div class="m-main">' +
-          '<div class="m-teams">' + esc(e.home_team) + '  vs  ' + esc(e.away_team) + '</div>' +
+          '<div class="m-teams">' + esc(e.home_team) + '  VS  ' + esc(e.away_team) + '</div>' +
           '<div class="m-when">' + fmtWhen(e.event_date) + '</div>' +
           '<div class="m-sub">' + esc(e.competition) + ' &nbsp;•&nbsp; ' + esc(e.venue) + '</div>' +
           '<div class="m-prices">' +
@@ -427,7 +427,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       }
 
       if (act === 'delete') {
-        if (!confirm('Delete ' + e.home_team + ' vs ' + e.away_team + '? This cannot be undone.')) return;
+        if (!confirm('Delete ' + e.home_team + ' VS ' + e.away_team + '? This cannot be undone.')) return;
         try {
           await api('/api/admin/events/' + id, { method: 'DELETE' });
           await load();

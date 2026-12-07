@@ -31,6 +31,6 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'The email could not be sent. Please try again.' }, 502);
   }
   await logActivity(env.DB, { checklistId: c.id, admin, action: 'emailed', newValue: to.join(', ') });
-  await logAdminAction(env.DB, admin, 'checklist_emailed', `Match checklist ${c.match.home} vs ${c.match.away} emailed to ${to.join(', ')}`);
+  await logAdminAction(env.DB, admin, 'checklist_emailed', `Match checklist ${c.match.home} VS ${c.match.away} emailed to ${to.join(', ')}`);
   return json({ ok: true, sentTo: to });
 }

@@ -86,7 +86,7 @@ export async function listContacts(db) {
   const applied = new Map((await db.prepare(`SELECT email, GROUP_CONCAT(DISTINCT event_id) AS ev FROM mc_accreditations GROUP BY email`).all()).results.map(r => [r.email, String(r.ev || '').split(',').filter(Boolean)]));
   const evIds = [...new Set([...applied.values()].flat())];
   const matches = [];
-  for (const id of evIds) { const e = await eventById(db, id); if (e) matches.push({ id: e.id, label: `${e.home_team} v ${e.away_team}`, date: e.event_date }); }
+  for (const id of evIds) { const e = await eventById(db, id); if (e) matches.push({ id: e.id, label: `${e.home_team} VS ${e.away_team}`, date: e.event_date }); }
   matches.sort((a, b) => b.date.localeCompare(a.date));
   return { contacts: rows.map(c => contactView(c, applied.get(c.email))), matches };
 }
@@ -185,7 +185,7 @@ export async function matchLine(db, eventId) {
   const e = eventId ? await eventById(db, eventId) : null;
   if (!e) return null;
   const ms = await matchSettings(db, e);
-  return { e, ms, text: `Lobi Stars FC vs ${ms.opponent}, ${ms.competition}${ms.matchday ? `, Matchday ${ms.matchday}` : ''}, ${matchDay(e.event_date)}, KO ${ms.kickoff}, ${ms.venue}`, link: `${SITE}/media/accreditation/?match=${encodeURIComponent(matchSlug(e))}` };
+  return { e, ms, text: `Lobi Stars FC VS ${ms.opponent}, ${ms.competition}${ms.matchday ? `, Matchday ${ms.matchday}` : ''}, ${matchDay(e.event_date)}, KO ${ms.kickoff}, ${ms.venue}`, link: `${SITE}/media/accreditation/?match=${encodeURIComponent(matchSlug(e))}` };
 }
 const button = (href, label) => `<p style="margin:22px 0"><a href="${esc(href)}" style="display:inline-block;background:#D62839;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:8px">${esc(label)}</a></p>`;
 /** The finished email for one person (msg: {type, subject, body, extra}). */

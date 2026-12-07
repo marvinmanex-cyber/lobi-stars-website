@@ -10,7 +10,7 @@ const WA_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
 const localInput = (iso?: string | null) => iso ? new Date(Date.parse(iso) + 3600e3).toISOString().slice(0, 16) : '';
 const fromLocal = (v: string) => v ? new Date(`${v}:00+01:00`).toISOString() : null;
 
-register({ path: 'matchday', label: 'Matchday Desk', icon: '⚽', async render(main, parts) {
+register({ path: 'matchday', label: 'Matchday Desk', icon: '', async render(main, parts) {
   // The website live-score desk was removed (1 Nov 2026): live updates go to the WhatsApp channel.
   if (parts[0] === 'live') { go('/matchday', true); return; }
   if (parts[0]) return lineupEditor(main, parts[0]);

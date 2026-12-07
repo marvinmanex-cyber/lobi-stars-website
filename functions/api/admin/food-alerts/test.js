@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
   if (denied) return denied;
   await ensureAlertsSchema(env.DB);
   await env.DB.prepare(`INSERT INTO food_alerts (kind, order_id, ref, title, body, created_at) VALUES ('test', ?, 'TEST', ?, ?, ?)`)
-    .bind(`test-${Date.now()}`, '🔔 Test alert', `Sent by ${admin.name}. If you can see and hear this, food alerts are working.`, new Date().toISOString()).run();
+    .bind(`test-${Date.now()}`, 'Test alert', `Sent by ${admin.name}. If you can see and hear this, food alerts are working.`, new Date().toISOString()).run();
   const sent = pushReady(env) ? await sendPushes(env, 'paid') : 0;
   return Response.json({ ok: true, pushSent: sent, pushReady: pushReady(env) });
 }

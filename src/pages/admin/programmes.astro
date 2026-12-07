@@ -18,7 +18,7 @@ import ShareHub from '../../components/admin/ShareHub.astro';
       <div class="mp-tools"><a class="btn-o" href="/programme/" target="_blank" rel="noopener">View /programme ↗</a><button type="button" class="btn-p" id="newBtn">+ New programme</button></div>
     </header>
     <p class="mp-lede">A 4-page programme for each match. Registered fans read it online or download the PDF from <b>lobistarsfc.com/programme</b> (sign-in with an emailed code, no password).</p>
-    <p class="mp-warn" id="storageWarn" hidden>⚠️ <b>File storage is not connected yet.</b> Programmes can be created, but PDFs can't be uploaded until the R2 bucket <code>lobistars-programmes</code> is added (DEPLOYMENT.md, "Match Day Programme"). Until then /programme shows the older single-image programme from Fixtures &amp; Results.</p>
+    <p class="mp-warn" id="storageWarn" hidden><b>File storage is not connected yet.</b> Programmes can be created, but PDFs can't be uploaded until the R2 bucket <code>lobistars-programmes</code> is added (DEPLOYMENT.md, "Match Day Programme"). Until then /programme shows the older single-image programme from Fixtures &amp; Results.</p>
     <p class="mp-toast" id="msg" role="status" aria-live="polite" hidden></p>
 
     <section class="mp-cards" id="cards" aria-label="Totals"></section>
@@ -65,7 +65,7 @@ import ShareHub from '../../components/admin/ShareHub.astro';
     <div class="wz-body">
       <form class="wz-pane" data-pane="1" id="f1" novalidate>
         <label class="mp-lbl">Fill in from a fixture (optional)<select id="fixtureSel"><option value="">Choose a fixture…</option></select></label>
-        <label class="mp-lbl">Match title<input name="title" required maxlength="120" placeholder="Lobi Stars FC vs Bichi First FC" /></label>
+        <label class="mp-lbl">Match title<input name="title" required maxlength="120" placeholder="Lobi Stars FC VS Bichi First FC" /></label>
         <div class="wz-2">
           <label class="mp-lbl">Opponent<input name="opponent" maxlength="80" /></label>
           <label class="mp-lbl">Competition<input name="competition" maxlength="80" placeholder="NNL Matchday 7" /></label>
@@ -261,7 +261,7 @@ import ShareHub from '../../components/admin/ShareHub.astro';
         .map(([c, n, l]) => el('div', { class: 'mp-stat', style: `--c:${c}` }, el('b', { text: Number(n || 0).toLocaleString('en-NG') }), el('span', { text: l }))));
       $('fans').replaceChildren(el('div', { class: 'mp-kv' },
         ...[[t.fans, 'Fan accounts'], [t.programmeReaders, 'Signed in for the programme'], [t.optedIn, 'Opted in to club news']].map(([n, l]) => el('div', {}, el('b', { text: Number(n || 0).toLocaleString('en-NG') }), el('span', { text: l })))));
-      if (!all.length) { $('list').replaceChildren(el('div', { class: 'empty-state' }, el('b', { text: '📖' }), 'No programmes yet. Press "+ New programme".')); }
+      if (!all.length) { $('list').replaceChildren(el('div', { class: 'empty-state' }, 'No programmes yet. Press "+ New programme".')); }
       else {
         const rows = all.map(p => {
           const [cls, label] = badge(p);
@@ -409,11 +409,11 @@ import ShareHub from '../../components/admin/ShareHub.astro';
     try {
       const d = await api('/api/admin/events');
       const soon = (d.events || []).filter((e: any) => new Date(e.event_date).getTime() > Date.now() - 864e5).sort((a: any, b: any) => +new Date(a.event_date) - +new Date(b.event_date));
-      soon.forEach((e: any) => $('fixtureSel').add(new Option(`${e.home_team} vs ${e.away_team} (${wat(e.event_date)})`, e.id)));
+      soon.forEach((e: any) => $('fixtureSel').add(new Option(`${e.home_team} VS ${e.away_team} (${wat(e.event_date)})`, e.id)));
       $('fixtureSel').onchange = () => {
         const e = soon.find((x: any) => x.id === $('fixtureSel').value); if (!e) return;
         const f = $('f1').elements, short = (s: string) => String(s || '').replace(/\s+F\.?C\.?$/i, '');
-        f.title.value = `${short(e.home_team)} vs ${short(e.away_team)}`;
+        f.title.value = `${short(e.home_team)} VS ${short(e.away_team)}`;
         f.opponent.value = /lobi stars/i.test(e.home_team) ? e.away_team : e.home_team;
         f.competition.value = e.competition || ''; f.venue.value = e.venue || ''; f.kickoff.value = isoToWat(e.event_date);
       };
@@ -464,7 +464,7 @@ import ShareHub from '../../components/admin/ShareHub.astro';
       rendered = { ...rendered, pages, pdf: file };
       const total = file.size + rendered.cover.blob.size + pages.reduce((s, p) => s + p.blob.size, 0);
       $('prev').replaceChildren(...pages.map((p, i) => el('figure', {}, el('img', { src: URL.createObjectURL(p.blob), alt: `Page ${i + 1}` }), el('figcaption', { text: `Page ${i + 1} · ${mb(p.blob.size)}` }))));
-      say(`✅ 4 pages. PDF ${mb(file.size)}, page images and cover ${mb(total - file.size)}, ${mb(total)} in total.${warns.length ? ' ⚠️ ' + warns.join(' ') : ''}`, warns.length ? 'warn' : '');
+      say(`4 pages. PDF ${mb(file.size)}, page images and cover ${mb(total - file.size)}, ${mb(total)} in total.${warns.length ? ' ' + warns.join(' ') : ''}`, warns.length ? 'warn' : '');
       showStep(2);
     } catch (e: any) {
       console.error('[programme] pdf', e);

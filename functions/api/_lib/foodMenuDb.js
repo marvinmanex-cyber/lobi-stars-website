@@ -25,8 +25,8 @@ import { listMatches, toSummary } from './matchCentre.js';
 
 const SEED_CATEGORIES = [['meals', 'Meals'], ['snacks', 'Snacks'], ['drinks', 'Drinks']];
 const SEED_ITEMS = {
-  suya: ['meals', '🍢'], pepper: ['meals', '🍲'], chicken: ['meals', '🍗'], plantain: ['snacks', '🍌'],
-  puff: ['snacks', '🍩'], pie: ['snacks', '🥧'], water: ['drinks', '💧'], malt: ['drinks', '🥤'],
+  suya: ['meals', ''], pepper: ['meals', ''], chicken: ['meals', ''], plantain: ['snacks', ''],
+  puff: ['snacks', ''], pie: ['snacks', ''], water: ['drinks', ''], malt: ['drinks', ''],
 };
 
 let ready = false;
@@ -56,7 +56,7 @@ export async function ensureMenuSchema(db) {
     const now = new Date().toISOString();
     const stmts = SEED_CATEGORIES.map(([id, name], i) => db.prepare(`INSERT OR IGNORE INTO food_categories (id, name, sort) VALUES (?, ?, ?)`).bind(id, name, i));
     Object.entries(FOOD_MENU).forEach(([id, m], i) => {
-      const [cat, emoji] = SEED_ITEMS[id] || ['meals', '🍽️'];
+      const [cat, emoji] = SEED_ITEMS[id] || ['meals', ''];
       stmts.push(db.prepare(`INSERT OR IGNORE INTO food_items (id, name, price_kobo, category_id, emoji, sort, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
         .bind(id, m.name, m.priceKobo, cat, emoji, i, now, now));
     });
@@ -149,10 +149,10 @@ export async function orderingState(env, settings, venueId = 'venue-main') {
       const w = win(m);
       return now >= w.opens && (m.status === 'live' || m.status === 'half-time' || now < w.closes);
     });
-    if (on) return { open: true, reason: 'matchday', match: `${on.home_team} vs ${on.away_team}`, closesAt: new Date(win(on).closes).toISOString() };
+    if (on) return { open: true, reason: 'matchday', match: `${on.home_team} VS ${on.away_team}`, closesAt: new Date(win(on).closes).toISOString() };
     const next = matches.filter(m => win(m).opens > now).sort((a, b) => Date.parse(a.event_date) - Date.parse(b.event_date))[0];
     return next
-      ? { open: false, reason: 'not matchday', match: `${next.home_team} vs ${next.away_team}`, opensAt: new Date(win(next).opens).toISOString() }
+      ? { open: false, reason: 'not matchday', match: `${next.home_team} VS ${next.away_team}`, opensAt: new Date(win(next).opens).toISOString() }
       : { open: false, reason: 'not matchday' };
   } catch { return { open: false, reason: 'not matchday' }; }
 }

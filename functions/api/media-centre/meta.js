@@ -15,7 +15,7 @@ export async function onRequestGet({ env }) {
   const from = new Date(Date.now() - 60 * 86400e3).toISOString(), to = new Date(Date.now() + 120 * 86400e3).toISOString();
   const events = (await env.DB.prepare(`SELECT * FROM events WHERE active = 1 AND event_date >= ? AND event_date <= ? ORDER BY event_date`).bind(from, to).all().catch(() => ({ results: [] }))).results
     .filter(e => /lobi stars/i.test(`${e.home_team} ${e.away_team}`))
-    .map(e => ({ id: e.id, slug: matchSlug(e), label: `${e.home_team} v ${e.away_team}`, home: e.home_team, away: e.away_team, date: e.event_date,
+    .map(e => ({ id: e.id, slug: matchSlug(e), label: `${e.home_team} VS ${e.away_team}`, home: e.home_team, away: e.away_team, date: e.event_date,
       day: new Date(Date.parse(e.event_date) + 3600e3).toISOString().slice(0, 10), venue: e.venue || '', isHome: isHomeGame(e), competition: e.competition || '' }));
   return json({
     categories: cats.map(c => c.name),

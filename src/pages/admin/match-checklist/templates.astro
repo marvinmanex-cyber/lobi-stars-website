@@ -198,7 +198,7 @@ import ChecklistTabs from '../../../components/admin/ChecklistTabs.astro';
     try {
       const d = await api({ action: 'test_link', task: formTask() });
       out.innerHTML = `With ${esc(d.match)}: <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.url)}</a>`;
-    } catch (e) { out.textContent = '⚠ ' + e.message; }
+    } catch (e) { out.textContent = e.message; }
   });
   $('form').addEventListener('submit', async e => {
     e.preventDefault();

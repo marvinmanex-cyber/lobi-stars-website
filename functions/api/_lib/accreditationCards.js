@@ -120,7 +120,7 @@ export async function saveMatchSettings(db, user, e, v, request) {
     .bind(e.id, oneLine(v.opponent, 80) || old.opponent, v.opponentLogoId || old.opponentLogoId, oneLine(v.competition, 80) || old.competition, oneLine(v.matchday, 10), oneLine(v.kickoff, 20) || null,
       oneLine(v.venue, 120) || old.venue, time, v.accept === false ? 0 : 1, THEMES[v.theme] ? v.theme : old.theme, colour(v.customMain), colour(v.customBand), colour(v.customAlert),
       name || null, oneLine(v.approverTitle, 60) || 'Media Officer', sig || null, nowIso(), user.fullName).run();
-  await mcLog(db, mediaActor(user), 'card_settings', { section: 'accreditation', itemType: 'match', itemId: e.id, itemTitle: `Lobi Stars FC vs ${oneLine(v.opponent, 80) || old.opponent}`, details: `Design ${THEMES[v.theme]?.name || old.theme}; approver ${name || '(none)'}`, request });
+  await mcLog(db, mediaActor(user), 'card_settings', { section: 'accreditation', itemType: 'match', itemId: e.id, itemTitle: `Lobi Stars FC VS ${oneLine(v.opponent, 80) || old.opponent}`, details: `Design ${THEMES[v.theme]?.name || old.theme}; approver ${name || '(none)'}`, request });
   return { ok: true };
 }
 
@@ -163,7 +163,7 @@ export function cardHtml(r, e, ms) {
     <header class="b-head"><img src="${LOBI_CREST}" alt="" /><b>LOBI STARS FC</b><span>MEDIA<br>ACCREDITATION</span></header>
     <div class="b-sec"><h3>HOLDER DETAILS</h3>
       <dl class="b-dl"><dt>Name</dt><dd>${esc(r.full_name)}</dd><dt>Accreditation no.</dt><dd>${esc(r.number || '—')}</dd>
-        <dt>Match</dt><dd>Lobi Stars FC vs ${esc(ms.opponent)}, ${esc(shortDate(e.event_date))}</dd><dt>Special needs</dt><dd>${esc(r.needs || 'None stated')}</dd></dl></div>
+        <dt>Match</dt><dd>Lobi Stars FC VS ${esc(ms.opponent)}, ${esc(shortDate(e.event_date))}</dd><dt>Special needs</dt><dd>${esc(r.needs || 'None stated')}</dd></dl></div>
     <div class="b-sec"><h3>ACCESS ZONE KEY</h3><ol class="b-key">${ZONES.map(z => `<li><span>${z.n}</span>${esc(z.name)}</li>`).join('')}</ol></div>
     <div class="b-sec b-last"><h3>CONDITIONS OF USE</h3><ol class="b-cond"><li>Wear this card visibly at all times inside the stadium.</li><li>Valid only for the match on the front. Not transferable.</li><li>Entry is limited to the zones marked on the front.</li><li>Follow directions from stewards, security and media officers.</li><li>Misuse or lending this card leads to its withdrawal.</li></ol></div>
     <div class="b-found"><small>IF FOUND, PLEASE RETURN TO</small><b>Media Department, Lobi Stars FC</b><span>lobistarsfc.com/media</span></div>
@@ -238,7 +238,7 @@ export function approvalEmail(r, e, ms) {
 <tr><td style="background:${c.main};padding:18px 24px;border-bottom:5px solid ${c.band}"><img src="${SITE}/images/lobi-stars-badge.png" width="52" height="52" alt="Lobi Stars FC" style="vertical-align:middle;border:0"> <span style="color:#fff;font-size:19px;font-weight:bold;vertical-align:middle;margin-left:8px">LOBI STARS FC</span><br><span style="color:${c.band};font-size:13px;letter-spacing:2px;font-weight:bold">MEDIA ACCREDITATION</span></td></tr>
 <tr><td style="padding:24px 26px">
 <p style="margin:0 0 14px;font-size:16px">Dear ${esc(first)},</p>
-<p style="margin:0 0 16px;font-size:16px;line-height:1.5">Your media accreditation for <b>Lobi Stars FC vs ${esc(ms.opponent)}</b> has been approved.</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.5">Your media accreditation for <b>Lobi Stars FC VS ${esc(ms.opponent)}</b> has been approved.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F4F9;border-left:5px solid ${c.main};border-radius:8px;padding:10px 16px;margin:0 0 18px">
 ${row('Competition', `${ms.competition}${ms.matchday ? `, Matchday ${ms.matchday}` : ''}`)}${row('Date and kick-off', `${day}, ${ms.kickoff}`)}${row('Venue', ms.venue)}${row('Role', role.name)}${row('Accreditation no.', r.number)}</table>
 <h2 style="margin:0 0 8px;font-size:18px;color:${c.main}">Collecting your card</h2>
@@ -247,7 +247,7 @@ ${row('Competition', `${ms.competition}${ms.matchday ? `, Matchday ${ms.matchday
 <p style="margin:0 0 18px;font-size:15px;line-height:1.55">For any questions, reply to this email or write to <a href="mailto:media@lobistarsfc.com" style="color:${c.main}">media@lobistarsfc.com</a>.</p>
 <p style="margin:0;font-size:15px;line-height:1.5">Regards,<br><b>${esc(ms.approverName)}</b><br>${esc(ms.approverTitle)}, Lobi Stars FC</p>
 </td></tr><tr><td style="background:${c.alert};color:#fff;text-align:center;font-size:12px;letter-spacing:1px;padding:10px">LOBI STARS FC · MEDIA DEPARTMENT · LOBISTARSFC.COM</td></tr></table></td></tr></table></body></html>`;
-  const subject = `Media accreditation approved: Lobi Stars FC vs ${ms.opponent}, ${lagos(e.event_date, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  const subject = `Media accreditation approved: Lobi Stars FC VS ${ms.opponent}, ${lagos(e.event_date, { day: 'numeric', month: 'short', year: 'numeric' })}`;
   return { subject, html, text: html.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<br>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s+/g, '\n').trim() };
 }
 /** Sends the approval email to one approved applicant (records the time). */

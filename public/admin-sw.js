@@ -20,7 +20,7 @@ self.addEventListener('push', event => {
     let data = null;
     try { data = event.data ? event.data.json() : null; } catch { data = null; }
     if (data && data.kind === 'kitchen') {
-      await self.registration.showNotification(data.title || '🍽️ New paid order', {
+      await self.registration.showNotification(data.title || 'New paid order', {
         body: data.body || '', tag: data.ref ? `kitchen-${data.ref}` : 'kitchen', renotify: true,
         requireInteraction: data.attempt !== 'test', vibrate: [300, 100, 300, 100, 300],
         icon: ICON, badge: ICON, data: { url: data.url || '/admin/kitchen/' },
@@ -28,7 +28,7 @@ self.addEventListener('push', event => {
       await tellWindows({ type: 'kitchen-push', ref: data.ref || null, attempt: data.attempt || '' });
       return;
     }
-    let title = '🍽️ New food order', body = 'Open the live order board.', tag = 'food', urgent = true;
+    let title = 'New food order', body = 'Open the live order board.', tag = 'food', urgent = true;
     try {
       const r = await fetch('/api/admin/food-alerts?latest=1', { credentials: 'include', cache: 'no-store' });
       const d = await r.json();

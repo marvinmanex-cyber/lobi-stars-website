@@ -15,8 +15,8 @@ import Layout from '../../layouts/Layout.astro';
       <span class="kt-dot" id="dot" role="status"><i aria-hidden="true"></i><span>Connecting…</span></span>
       <div class="kt-btns">
         <a class="kt-tb kt-back" href="/admin/dashboard/" title="Leave the Kitchen Screen">← Admin</a>
-        <button type="button" class="kt-tb" id="alertsBtn" aria-pressed="false">🔔 Alerts OFF</button>
-        <button type="button" class="kt-tb" id="muteBtn" aria-pressed="false">🔇 Mute 1 min</button>
+        <button type="button" class="kt-tb" id="alertsBtn" aria-pressed="false">Alerts OFF</button>
+        <button type="button" class="kt-tb" id="muteBtn" aria-pressed="false">Mute 1 min</button>
       </div>
     </header>
 
@@ -27,13 +27,13 @@ import Layout from '../../layouts/Layout.astro';
       <input class="kt-inp" id="devName" maxlength="60" placeholder="Kitchen tablet" />
       <button type="button" class="kt-big" id="turnOn">Turn on kitchen alerts</button>
       <p class="kt-help" id="setupHelp" hidden></p>
-      <p class="kt-help" id="iosNote" hidden>📱 <b>iPhone / iPad:</b> add this page to your Home Screen first (Share → Add to Home Screen), then open it from there and tap the button again.</p>
+      <p class="kt-help" id="iosNote" hidden><b>iPhone / iPad:</b> add this page to your Home Screen first (Share → Add to Home Screen), then open it from there and tap the button again.</p>
     </section>
 
-    <button type="button" class="kt-sound" id="soundTap" hidden>🔈 Tap here to turn the order sound on</button>
+    <button type="button" class="kt-sound" id="soundTap" hidden>Tap here to turn the order sound on</button>
     <p class="kt-msg" id="msg" role="alert" hidden></p>
 
-    <section class="kt-coming" id="coming" hidden aria-live="polite"><h2>⏳ Coming in, NOT PAID yet: don't cook yet <span id="nComing">0</span></h2><div class="kt-coming-list" id="listComing"></div></section>
+    <section class="kt-coming" id="coming" hidden aria-live="polite"><h2>Coming in, NOT PAID yet: don't cook yet <span id="nComing">0</span></h2><div class="kt-coming-list" id="listComing"></div></section>
 
     <main class="kt-cols" id="cols">
       <section class="kt-col kt-new" id="colNew" aria-labelledby="hNew"><h2 id="hNew">NEW <span id="nNew">0</span></h2><div class="kt-list" id="listNew"></div></section>
@@ -162,7 +162,7 @@ import Layout from '../../layouts/Layout.astro';
   $('iosNote').hidden = !(ios && !standalone);
   $('devName').value = store.get('ls_kitchen_device') || '';
   function drawAlerts() {
-    $('alertsBtn').textContent = alertsOn ? '🔔 Alerts ON' : '🔕 Alerts OFF';
+    $('alertsBtn').textContent = alertsOn ? 'Alerts ON' : 'Alerts OFF';
     $('alertsBtn').setAttribute('aria-pressed', String(alertsOn));
     $('setup').hidden = alertsOn;
   }
@@ -205,7 +205,7 @@ import Layout from '../../layouts/Layout.astro';
   function drawMute() {
     const m = mutedUntil > Date.now();
     $('muteBtn').setAttribute('aria-pressed', String(m));
-    $('muteBtn').textContent = m ? `🔇 Muted ${Math.ceil((mutedUntil - Date.now()) / 1000)} s` : '🔇 Mute 1 min';
+    $('muteBtn').textContent = m ? `Muted ${Math.ceil((mutedUntil - Date.now()) / 1000)} s` : 'Mute 1 min';
   }
   setInterval(drawMute, 1000);
   $('soundTap').addEventListener('click', () => { unlockAudio(); keepAwake(); alarmCheck(); });
@@ -226,11 +226,11 @@ import Layout from '../../layouts/Layout.astro';
       age.dataset.paid = o.paidAt; top.append(age);
     } else top.append(el('span', 'kt-age', '✓ Ready'));
     c.append(top, el('p', 'kt-where', o.where));
-    if (o.firstName) c.append(el('p', 'kt-who', `👤 ${o.firstName}`));
+    if (o.firstName) c.append(el('p', 'kt-who', `${o.firstName}`));
     const ul = el('ul', 'kt-items');
     for (const i of o.items) { const li = el('li'); li.append(el('b', '', `${i.qty}×`), el('span', '', i.name)); ul.append(li); }
     c.append(ul);
-    if (o.notes) c.append(el('p', 'kt-note', `📝 ${o.notes}`));
+    if (o.notes) c.append(el('p', 'kt-note', `${o.notes}`));
     const nx = NEXT[o.status];
     if (nx) {
       const b = el('button', 'kt-act', o.status === 'PREPARING' && o.fulfilment === 'pickup' ? 'MARK READY FOR PICKUP' : nx[0]);

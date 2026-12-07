@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env, params, waitUntil }) {
     if (err) return Response.json({ error: err }, { status: 409 });
     await logAdminAction(env.DB, admin, 'kitchen_order', `${order.ref}: ${move[0]} → ${move[1]}`);
     if (params.action === 'accept') {
-      const job = clearTelegramButtons(env, env.DB, order.id, `✅ ${escHtml(order.ref)} accepted by ${escHtml(admin.name)} on the Kitchen Screen`);
+      const job = clearTelegramButtons(env, env.DB, order.id, `${escHtml(order.ref)} accepted by ${escHtml(admin.name)} on the Kitchen Screen`);
       if (waitUntil) waitUntil(job); else await job;
     }
     return Response.json({ ok: true, status: move[1] }, { headers: { 'Cache-Control': 'no-store' } });

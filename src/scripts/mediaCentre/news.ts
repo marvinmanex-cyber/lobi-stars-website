@@ -12,7 +12,7 @@ const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ
 const localInput = (iso?: string | null) => iso ? new Date(Date.parse(iso) + 3600e3).toISOString().slice(0, 16) : '';
 const fromLocal = (v: string) => v ? new Date(`${v}:00+01:00`).toISOString() : null;
 
-register({ path: 'news', label: 'Latest News', icon: '📰', async render(main, parts) {
+register({ path: 'news', label: 'Latest News', icon: '', async render(main, parts) {
   if (parts[0]) return editor(main, parts[0]);
   await listScreen(main, { kind: 'news', title: 'Latest News', newLabel: 'New story',
     intro: '<p class="mc-muted">Write a story and send it for approval; once approved it appears on the website\'s News page, the homepage and any tagged player or match pages.</p>',
@@ -37,7 +37,7 @@ async function editor(main: HTMLElement, id: string) {
       <div class="mc-grid two"><div class="mc-field"><label for="caption">Photo caption</label><input id="caption" maxlength="200" value="${esc(d.caption || '')}" ${ro} placeholder="Who or what is in the photo" /></div>
       <div class="mc-field"><label for="credit">Photo credit</label><input id="credit" maxlength="100" value="${esc(d.credit || '')}" ${ro} placeholder="e.g. Lobi Stars Media" /></div></div>
       <div class="mc-field"><span class="mc-label">Story</span>
-        ${editable ? `<div class="mc-tb" role="toolbar" aria-label="Formatting"><button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button><button type="button" data-cmd="h2">H2</button><button type="button" data-cmd="h3">H3</button><button type="button" data-cmd="p">¶</button><button type="button" data-cmd="quote" aria-label="Quote">❝</button><button type="button" data-cmd="ul" aria-label="Bullet list">• List</button><button type="button" data-cmd="ol" aria-label="Numbered list">1. List</button><button type="button" data-cmd="link" aria-label="Link">🔗</button><button type="button" data-cmd="img" aria-label="Picture">🖼</button><button type="button" data-cmd="lib">Library</button></div>` : ''}
+        ${editable ? `<div class="mc-tb" role="toolbar" aria-label="Formatting"><button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button><button type="button" data-cmd="h2">H2</button><button type="button" data-cmd="h3">H3</button><button type="button" data-cmd="p">¶</button><button type="button" data-cmd="quote" aria-label="Quote">❝</button><button type="button" data-cmd="ul" aria-label="Bullet list">• List</button><button type="button" data-cmd="ol" aria-label="Numbered list">1. List</button><button type="button" data-cmd="link" aria-label="Link">Link</button><button type="button" data-cmd="img" aria-label="Picture">Picture</button><button type="button" data-cmd="lib">Library</button></div>` : ''}
         <div class="mc-rte" id="body" contenteditable="${editable}" role="textbox" aria-multiline="true" aria-label="Story text">${cleanHtml(d.body || '') || '<p><br></p>'}</div><span class="mc-hint" id="wc"></span></div>
       <div class="mc-field"><span class="mc-label">Photo gallery <small>(optional)</small></span><div class="mc-gal" id="gal"></div>${editable ? '<button class="mc-btn mc-btn-o mc-btn-sm" type="button" id="galBtn">Add photos</button>' : ''}</div>
       <div class="mc-field"><label for="video">Video link <small>(optional: YouTube or Facebook)</small></label><input id="video" type="url" value="${esc(d.video || '')}" ${ro} placeholder="https://www.youtube.com/watch?v=…" /></div>

@@ -45,7 +45,7 @@ export function followLive({ m, stream, comm, channels, onCommentaryTab, comment
   const box = document.createElement('div');
   box.className = 'fl';
   box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', `Follow ${m.home_team} vs ${m.away_team} live`);
+  box.setAttribute('aria-label', `Follow ${m.home_team} VS ${m.away_team} live`);
 
   const add = (o: { kind: 'listen' | 'youtube' | 'facebook'; title: string; sub: string; href?: string | null; external?: boolean; onClick?: () => void; isLive?: boolean; track?: [string, string] }) => {
     const el = o.href ? document.createElement('a') : document.createElement('button');

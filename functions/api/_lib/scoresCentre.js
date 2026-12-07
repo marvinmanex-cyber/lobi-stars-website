@@ -301,7 +301,7 @@ export async function history(env, fixtureId) {
   const { results: ev } = await db.prepare(`SELECT * FROM sc_events WHERE fixture_id = ? ORDER BY id DESC LIMIT 40`).bind(f.id).all();
   const mine = ds.filter(d => d.kind === 'VERIFIED' && String(d.created_by).endsWith(TAG));
   return {
-    match: `${f.home} v ${f.away}`,
+    match: `${f.home} VS ${f.away}`,
     changes: ds.map(d => ({ id: d.id, kind: d.kind, home: d.home_goals, away: d.away_goals, status: d.status, by: untag(d.created_by), at: d.created_at, active: !!d.active, centre: String(d.created_by).endsWith(TAG), reason: d.reason })),
     events: ev.map(e => ({ id: e.id, kind: e.kind, side: e.side, player: e.player, minute: e.minute, by: e.created_by, at: e.created_at, removedBy: e.removed_by, removedAt: e.removed_at })),
     canUndo: mine.some(d => d.active),
@@ -320,7 +320,7 @@ export async function undoLast(env, s, fixtureId) {
   await db.prepare(`UPDATE score_decisions SET active = 0 WHERE id = ?`).bind(last.id).run();
   if (before) await db.prepare(`UPDATE score_decisions SET active = 1 WHERE id = ?`).bind(before.id).run();
   const words = d => (d.home_goals == null ? String(d.status).replace('_', ' ').toLowerCase() : `${d.home_goals}–${d.away_goals} (${String(d.status).replace('_', ' ').toLowerCase()})`);
-  await logLeague(db, actorOf(s), 'score.undo', 'fixture', f.id, null, { result: `${f.home} v ${f.away}: ${s.name} undid ${words(last)}${before ? `, back to ${words(before)}` : '; the match follows its other score sources'}` });
+  await logLeague(db, actorOf(s), 'score.undo', 'fixture', f.id, null, { result: `${f.home} VS ${f.away}: ${s.name} undid ${words(last)}${before ? `, back to ${words(before)}` : '; the match follows its other score sources'}` });
   const settled = await settleFixture(env, f.id);
   return { ok: true, state: settled?.state };
 }
@@ -331,7 +331,7 @@ export async function clearScore(env, s, fixtureId) {
   if (!f) return { error: 'Match not found.' };
   const r = await db.prepare(`UPDATE score_decisions SET active = 0 WHERE fixture_id = ? AND kind = 'VERIFIED' AND active = 1 AND created_by LIKE ?`).bind(f.id, `%${TAG}`).run();
   if (!r.meta?.changes) return { error: 'There is no score from the Scores Update Centre on this match.' };
-  await logLeague(db, actorOf(s), 'score.withdrawn', 'fixture', f.id, null, { result: `Verified result for ${f.home} v ${f.away} withdrawn by ${s.name}: Cleared in the Scores Update Centre` });
+  await logLeague(db, actorOf(s), 'score.withdrawn', 'fixture', f.id, null, { result: `Verified result for ${f.home} VS ${f.away} withdrawn by ${s.name}: Cleared in the Scores Update Centre` });
   const settled = await settleFixture(env, f.id);
   return { ok: true, state: settled?.state };
 }
@@ -390,7 +390,7 @@ export async function addEvent(env, s, b) {
   const r = await db.prepare(`INSERT INTO sc_events (fixture_id, kind, side, player, player_slug, minute, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(f.id, b.kind, b.side, player || null, slug, minute || null, s.name, nowIso()).run();
   const stats = slug ? await syncPlayerStats(db, f.id, slug) : null;
   const team = b.side === 'home' ? f.home : f.away;
-  await logLeague(db, actorOf(s), 'scores-centre.event', 'fixture', f.id, null, { result: `${EVENT_KINDS[b.kind]}${minute ? ` ${minute}'` : ''}: ${player || 'player not named'} (${team}), ${f.home} v ${f.away} · ${s.name}` });
+  await logLeague(db, actorOf(s), 'scores-centre.event', 'fixture', f.id, null, { result: `${EVENT_KINDS[b.kind]}${minute ? ` ${minute}'` : ''}: ${player || 'player not named'} (${team}), ${f.home} VS ${f.away} · ${s.name}` });
   return { ok: true, id: r.meta?.last_row_id, stats };
 }
 export async function removeEvent(env, s, id) {
@@ -400,7 +400,7 @@ export async function removeEvent(env, s, id) {
   if (!e) return { error: 'That entry is no longer there.' };
   await db.prepare(`UPDATE sc_events SET removed_by = ?, removed_at = ? WHERE id = ?`).bind(s.name, nowIso(), e.id).run();
   const f = await fixtureLabel(db, e.fixture_id);
-  await logLeague(db, actorOf(s), 'scores-centre.event', 'fixture', e.fixture_id, e, { result: `Removed: ${EVENT_KINDS[e.kind]}${e.minute ? ` ${e.minute}'` : ''} ${e.player || ''} (${f?.home} v ${f?.away}) · ${s.name}` });
+  await logLeague(db, actorOf(s), 'scores-centre.event', 'fixture', e.fixture_id, e, { result: `Removed: ${EVENT_KINDS[e.kind]}${e.minute ? ` ${e.minute}'` : ''} ${e.player || ''} (${f?.home} VS ${f?.away}) · ${s.name}` });
   const stats = e.player_slug ? await syncPlayerStats(db, e.fixture_id, e.player_slug) : null;
   return { ok: true, stats };
 }
@@ -411,7 +411,7 @@ export async function saveNote(env, s, b) {
   if (!f) return { error: 'Match not found.' };
   const note = cleanText(b.note, 200);
   await upsertMatch(db, f.id, { note: note || null, note_by: note ? s.name : null, note_at: note ? nowIso() : null });
-  await logLeague(db, actorOf(s), 'scores-centre.event', 'fixture', f.id, null, { result: `${note ? `Note: "${note}"` : 'Note removed'} (${f.home} v ${f.away}) · ${s.name}` });
+  await logLeague(db, actorOf(s), 'scores-centre.event', 'fixture', f.id, null, { result: `${note ? `Note: "${note}"` : 'Note removed'} (${f.home} VS ${f.away}) · ${s.name}` });
   return { ok: true };
 }
 /** The clock: 'kickoff' (it kicked off now), 'second-half' (the second half started now) or 'reset'. */

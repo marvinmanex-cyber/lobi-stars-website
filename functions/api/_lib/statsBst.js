@@ -141,7 +141,7 @@ export async function createAnalysis(db, user, matchId, { request = null } = {})
   const id = newId('bst'), at = nowIso();
   await db.prepare(`INSERT INTO sx_bst_analyses (id, match_id, status, prepared_by, created_by, updated_by, created_at, updated_at) VALUES (?, ?, 'draft', ?, ?, ?, ?, ?)`)
     .bind(id, m.id, user.fullName, byName(user), byName(user), at, at).run();
-  await sxLog(db, statsActor(user), 'bst_create', { itemType: 'bst', itemId: id, itemTitle: `${m.home_team} v ${m.away_team}`, request });
+  await sxLog(db, statsActor(user), 'bst_create', { itemType: 'bst', itemId: id, itemTitle: `${m.home_team} VS ${m.away_team}`, request });
   return { ok: true, id };
 }
 
@@ -313,7 +313,7 @@ export async function finalise(db, user, id, { request = null } = {}) {
   if (!d.checks.ok) return { error: 'Fix the problems first.', checks: d.checks };
   const at = nowIso();
   await db.prepare(`UPDATE sx_bst_analyses SET status = 'final', finalised_by = ?, finalised_at = ?, version = version + 1, updated_by = ?, updated_at = ? WHERE id = ?`).bind(user.fullName, at, byName(user), at, id).run();
-  await sxLog(db, statsActor(user), 'bst_final', { itemType: 'bst', itemId: id, itemTitle: `${d.match.home} v ${d.match.away}`, request });
+  await sxLog(db, statsActor(user), 'bst_final', { itemType: 'bst', itemId: id, itemTitle: `${d.match.home} VS ${d.match.away}`, request });
   return { ok: true };
 }
 export async function reopenAnalysis(db, user, id, { request = null } = {}) {
@@ -349,7 +349,7 @@ export function bstSheets(d, { includeOpponent = false } = {}) {
   const gridRows = sides.flatMap(s => METRICS.map(mt => [name(s), mt.label, ...d.cols.flatMap(c => c.blocks.map(b => d.grid[s][mt.key][c.period][b])), ...d.cols.map(c => d.totals[s][mt.key][c.period]), d.totals[s][mt.key].full]));
   const totalRows = sides.flatMap(s => METRICS.map(mt => [name(s), mt.label, ...d.cols.map(c => d.totals[s][mt.key][c.period]), d.totals[s][mt.key].full]));
   const lu = d.lineups.filter(l => sides.includes((l.side === (m.lobiHome ? 'home' : 'away')) ? 'lobi' : 'opponent'));
-  const info = [['Match', `${m.home} v ${m.away}`], ['Score', `${m.homeScore}–${m.awayScore}`], ['Date', String(m.date).slice(0, 10)], ['Kick-off', m.kickoff || ''], ['Venue', m.venue || ''], ['Competition', m.competition],
+  const info = [['Match', `${m.home} VS ${m.away}`], ['Score', `${m.homeScore}–${m.awayScore}`], ['Date', String(m.date).slice(0, 10)], ['Kick-off', m.kickoff || ''], ['Venue', m.venue || ''], ['Competition', m.competition],
     ['Season', m.season], ['Starting formation (Lobi Stars)', m.lobiHome ? m.formationHome || '' : m.formationAway || ''], ['Finishing formation (Lobi Stars)', m.lobiHome ? m.formationHomeFinish || '' : m.formationAwayFinish || ''],
     ['Status', d.analysis.status === 'final' ? 'Final' : 'Draft'], ['Prepared by', d.analysis.preparedBy || ''], ['Game overview', d.analysis.overview], [], ['Line-up', ''],
     ...lu.map(l => [`${l.side === (m.lobiHome ? 'home' : 'away') ? lobi : opp} ${l.starter ? 'starter' : 'reserve'}`, `${l.number ?? ''} ${l.name}${l.position ? ` (${l.position})` : ''}`])];

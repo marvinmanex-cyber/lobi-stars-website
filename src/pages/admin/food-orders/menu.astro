@@ -47,7 +47,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       </form>
 
       <form class="panel fm-set fm-wa" id="waSettings">
-        <h2 class="fm-wa-h">💬 Order on WhatsApp</h2>
+        <h2 class="fm-wa-h">Order on WhatsApp</h2>
         <p class="muted">Fans choose their food on the food page and press <b>Order on WhatsApp</b>: the order is saved and WhatsApp opens with the order message to the club number. Staff confirm it, take payment (bank transfer or cash) and mark it paid on the live order board.</p>
         <label class="fm-wa-on"><input type="checkbox" id="waEnabled" /> <b>Show the "Order on WhatsApp" button</b></label>
         <div class="form-row">
@@ -97,7 +97,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
               <p class="muted fm-small">Drag the picture to position it.</p>
             </div>
             <div class="fm-cur" id="cur" hidden><span id="curInfo"></span> <button type="button" class="fm-link" id="removePhoto">Remove photo</button></div>
-            <div class="form-grp fm-emoji"><label class="form-lbl" for="fEmoji">Emoji (shown if there is no photo)</label><input class="form-inp" id="fEmoji" maxlength="4" placeholder="Optional, e.g. 🍲" /></div>
+            <div class="form-grp fm-emoji"><label class="form-lbl" for="fEmoji">Emoji (shown if there is no photo)</label><input class="form-inp" id="fEmoji" maxlength="4" placeholder="Optional, e.g." /></div>
           </div>
           <div class="form-row">
             <div class="form-grp"><label class="form-lbl" for="fMax">Most per order (optional)</label><input class="form-inp" id="fMax" type="number" min="1" max="50" /></div>
@@ -231,7 +231,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
 
   // ── Items list ──
   function row(i, archived) {
-    const thumb = i.photo ? `<img class="fm-thumb" src="${esc(i.photo)}" alt="" width="56" height="42">` : `<span class="fm-thumb" aria-hidden="true">${esc(i.emoji || '🍽️')}</span>`;
+    const thumb = i.photo ? `<img class="fm-thumb" src="${esc(i.photo)}" alt="" width="56" height="42">` : `<span class="fm-thumb" aria-hidden="true">${esc(i.emoji || '')}</span>`;
     const flags = [!i.available && 'hidden from menu', i.adult && '18+', i.stock != null && `${i.stock} left`, i.maxPerOrder && `max ${i.maxPerOrder} per order`].filter(Boolean).join(' · ');
     if (archived) return `<li class="fm-row off" data-id="${esc(i.id)}"><span></span>${thumb}<div class="fm-name">${esc(i.name)}<small>${esc(catName(i.category))} · ${naira(i.price)}</small></div><span></span><span></span><div class="fm-btns"><button data-act="restore">Restore</button></div></li>`;
     return `<li class="fm-row${!i.available ? ' off' : ''}" draggable="true" data-id="${esc(i.id)}">
@@ -244,7 +244,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
   }
   function render() {
     const live = S.items.filter(i => !i.archived), arch = S.items.filter(i => i.archived);
-    $('list').innerHTML = live.length ? live.map(i => row(i)).join('') : '<li class="empty-state"><b>🍽️</b><p>No menu items yet. Add the first one.</p></li>';
+    $('list').innerHTML = live.length ? live.map(i => row(i)).join('') : '<li class="empty-state"><p>No menu items yet. Add the first one.</p></li>';
     $('archList').innerHTML = arch.map(i => row(i, true)).join('');
     $('archWrap').hidden = !arch.length; $('archN').textContent = arch.length;
     $('cats').innerHTML = S.categories.map((c, n) => `<li class="fm-cat" data-id="${esc(c.id)}"><input value="${esc(c.name)}" aria-label="Category name"><span>${c.count} item${c.count === 1 ? '' : 's'}</span>
@@ -252,7 +252,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       <button data-c="save">Rename</button><button data-c="del" ${c.count ? 'disabled title="Only empty categories can be deleted"' : ''}>Delete</button></li>`).join('');
     $('fCat').innerHTML = S.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
     const o = S.ordering || {};
-    $('orderingState').innerHTML = o.open ? `🟢 Ordering is <b>open</b>${o.match ? ` (${esc(o.match)})` : ''}.` : '🔴 Ordering is <b>closed</b>: fans see "In-seat ordering opens on matchday".';
+    $('orderingState').innerHTML = o.open ? `Ordering is <b>open</b>${o.match ? ` (${esc(o.match)})` : ''}.` : 'Ordering is <b>closed</b>: fans see "In-seat ordering opens on matchday".';
     const st = S.settings;
     if (!$('settings').contains(document.activeElement)) {
       $('settings').querySelectorAll('[name=mode]').forEach(r => { r.checked = r.value === st.orderingMode; });
@@ -350,7 +350,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     const name = $('fName').value.trim() || 'Item name', price = Number($('fPrice').value) || 0, desc = $('fDesc').value.trim();
     const sold = $('fSold').checked, adult = $('fAdult').checked;
     $('preview').className = 'pv' + (sold ? ' sold' : '');
-    $('preview').innerHTML = `<div class="pv-photo">${photoUrl ? `<img src="${esc(photoUrl)}" alt="">` : `<span>${esc($('fEmoji').value || '🍽️')}</span>`}${sold ? '<span class="pv-tag">Not ready</span>' : adult ? '<span class="pv-tag">18+</span>' : ''}</div>` +
+    $('preview').innerHTML = `<div class="pv-photo">${photoUrl ? `<img src="${esc(photoUrl)}" alt="">` : `<span>${esc($('fEmoji').value || '')}</span>`}${sold ? '<span class="pv-tag">Not ready</span>' : adult ? '<span class="pv-tag">18+</span>' : ''}</div>` +
       `<div class="pv-body"><div class="pv-name">${esc(name)}</div>${desc ? `<p class="pv-desc">${esc(desc)}</p>` : ''}<div class="pv-price">${naira(price)}</div>${adult ? '<span class="pv-age">18+ | Drink Responsibly</span>' : ''}</div>`;
     $('cur').hidden = !photoUrl; $('curInfo').textContent = photoUrl ? '✓ Photo added.' : '';
   }

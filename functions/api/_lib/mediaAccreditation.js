@@ -85,7 +85,7 @@ export async function setReopened(env, request, user, eventId, open) {
     details: open ? 'Applications opened again during the closed period' : 'Applications closed again', request });
   return { ok: true };
 }
-export const matchLabel = e => `${e.home_team} v ${e.away_team}`;
+export const matchLabel = e => `${e.home_team} VS ${e.away_team}`;
 /** Upcoming Lobi Stars HOME matches, with whether applications are still open. */
 export async function openMatches(db, settings) {
   await ensureAccreditationSchema(db);
@@ -365,7 +365,7 @@ export async function verifyView(db, token) {
   if (!r) return { status: st };
   const ms = e ? await matchSettings(db, e) : null;
   return { status: st, number: r.number, fullName: r.full_name, organisation: r.organisation, role: roleInfo(r.role).name, category: roleInfo(r.role).code, zones: st.key === 'approved' ? zonesOf(r) : [],
-    hasPhoto: !!r.photo_id, match: ms ? `Lobi Stars FC vs ${ms.opponent}` : '', day: e ? matchDay(e.event_date) : '', kickOff: ms ? ms.kickoff : '', venue: ms ? ms.venue : '' };
+    hasPhoto: !!r.photo_id, match: ms ? `Lobi Stars FC VS ${ms.opponent}` : '', day: e ? matchDay(e.event_date) : '', kickOff: ms ? ms.kickoff : '', venue: ms ? ms.venue : '' };
 }
 
 // ── The card (ID-1 size, 54 × 85.6 mm, portrait) ──

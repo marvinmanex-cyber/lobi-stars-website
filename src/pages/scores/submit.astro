@@ -93,7 +93,7 @@ const siteKey = settings.turnstileSiteKey;
       const d = await post({ action: 'open' });
       fixtures = d.fixtures || [];
       $('who').textContent = `Hello ${d.submitter.name} (${d.submitter.club}).`;
-      $('fx').replaceChildren(...(fixtures.length ? fixtures.map(f => new Option(`${f.home} v ${f.away} · ${kick(f.kickoff_at)}`, f.id)) : [new Option('No conference matches today', '')]));
+      $('fx').replaceChildren(...(fixtures.length ? fixtures.map(f => new Option(`${f.home} VS ${f.away} · ${kick(f.kickoff_at)}`, f.id)) : [new Option('No conference matches today', '')]));
       pick();
       $('pinBox').hidden = true; $('formBox').hidden = false; $('msg').hidden = true;
     } catch (e) {

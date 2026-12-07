@@ -1,7 +1,7 @@
 // Food order alerts for staff.
 //
-//   🟡 New order – awaiting payment   (when a fan places an order)
-//   🟢 PAID – start preparing          (when the payment is confirmed, once)
+//   New order – awaiting payment   (when a fan places an order)
+//   PAID – start preparing          (when the payment is confirmed, once)
 //
 // Channels (switched on/off in Admin -> In-Seat Food -> Orders -> Alert settings):
 //   - in the admin: bell, pop-up and sound (each admin page asks for new alerts);
@@ -46,10 +46,10 @@ const naira = k => '₦' + (k / 100).toLocaleString('en-NG');
 const itemsText = o => { try { return JSON.parse(o.items_json).map(i => `${i.qty}× ${i.name}`).join(', '); } catch { return ''; } };
 export function alertText(kind, o) {
   const where = o.fulfilment === 'pickup' ? `Pickup: ${o.pickup_point || ''}` : `Seat ${o.seat}${o.stand ? `, ${o.stand}` : ''}`;
-  if (kind === 'whatsapp') return { title: `💬 New WhatsApp order – confirm it: ${o.ref}`, body: `${o.customer_name || 'Fan'}, ${where}, ${itemsText(o)}, ${naira(o.total_kobo)}` };
+  if (kind === 'whatsapp') return { title: `New WhatsApp order – confirm it: ${o.ref}`, body: `${o.customer_name || 'Fan'}, ${where}, ${itemsText(o)}, ${naira(o.total_kobo)}` };
   return kind === 'paid'
-    ? { title: `🟢 PAID – start preparing: ${o.ref}`, body: `${o.customer_name || 'Fan'}, ${where}, ${itemsText(o)}, ${naira(o.total_kobo)}` }
-    : { title: `🟡 New order – awaiting payment: ${o.ref}`, body: `${o.customer_name || 'Fan'}, ${where}, ${naira(o.total_kobo)}` };
+    ? { title: `PAID – start preparing: ${o.ref}`, body: `${o.customer_name || 'Fan'}, ${where}, ${itemsText(o)}, ${naira(o.total_kobo)}` }
+    : { title: `New order – awaiting payment: ${o.ref}`, body: `${o.customer_name || 'Fan'}, ${where}, ${naira(o.total_kobo)}` };
 }
 
 /**

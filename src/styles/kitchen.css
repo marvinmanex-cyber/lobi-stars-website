@@ -203,7 +203,7 @@
 .kx-again-card b { display: block; font: 700 italic 18px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; color: var(--kx-gold); }
 .kx-again-card span { color: var(--kx-muted); font-size: 15px; }
 .kx-again-card .kx-btn { margin-left: auto; min-height: 46px; padding: 0 18px; width: auto; }
-.kx-cat--popular h2::before { content: '🔥 '; }
+.kx-cat--popular h2::before { content: ''; }
 .kx-cat--popular .kx-card { border-color: rgba(255, 194, 26, .45); }
 .kx-radios--3 { grid-template-columns: 1fr 1fr 1fr; }
 @media (max-width: 420px) { .kx-radios--3 { grid-template-columns: 1fr; } }

@@ -58,7 +58,7 @@ export async function onRequestGet({ request, env }) {
   const { results: tasks } = tpl ? await env.DB.prepare(`SELECT * FROM checklist_template_tasks WHERE template_id = ? ORDER BY CASE phase WHEN 'before' THEN 0 WHEN 'during' THEN 1 ELSE 2 END, sort_order, id`).bind(tpl.id).all() : { results: [] };
   for (const t of tasks) { t.dueLabel = offsetLabel(t.due_offset_minutes); t.remindLabel = t.remind_from_offset_minutes === null ? null : offsetLabel(t.remind_from_offset_minutes); }
   const next = await nextMatchContext(env);
-  return json({ template: tpl, templates, tasks, targets: LINK_TARGETS, placeholders: PLACEHOLDERS, nextMatch: next ? `${next.match.home} vs ${next.match.away}` : null });
+  return json({ template: tpl, templates, tasks, targets: LINK_TARGETS, placeholders: PLACEHOLDERS, nextMatch: next ? `${next.match.home} VS ${next.match.away}` : null });
 }
 const VENUE_NAME = { home: 'Home matches', away: 'Away matches', both: 'All matches (shared)' };
 
@@ -103,8 +103,8 @@ export async function onRequestPost({ request, env }) {
     const next = await nextMatchContext(env);
     if (!next) return json({ error: 'There is no upcoming match to test with.' }, 409);
     const link = buildTaskLink({ id: 0, ...v.value }, next.ctx);
-    if (!link || link.broken) return json({ error: `This link can't be built for ${next.match.home} vs ${next.match.away}${link?.missing?.length ? `: no ${link.missing.join(', ')}` : ''}.` }, 400);
-    return json({ ok: true, url: link.url.replace(/([?&])from=checklist&task=0/, '$1from=checklist'), match: `${next.match.home} vs ${next.match.away}`, filled: fillPlaceholders(v.value.link_route || v.value.link_url, next.ctx).url });
+    if (!link || link.broken) return json({ error: `This link can't be built for ${next.match.home} VS ${next.match.away}${link?.missing?.length ? `: no ${link.missing.join(', ')}` : ''}.` }, 400);
+    return json({ ok: true, url: link.url.replace(/([?&])from=checklist&task=0/, '$1from=checklist'), match: `${next.match.home} VS ${next.match.away}`, filled: fillPlaceholders(v.value.link_route || v.value.link_url, next.ctx).url });
   }
   if (b.action === 'save') {
     const v = cleanTask(b.task);

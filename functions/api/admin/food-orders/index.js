@@ -21,7 +21,7 @@ const waReplies = (o, settings) => settings ? {
 const view = (o, settings) => ({
   id: o.id, ref: o.ref, name: o.customer_name || '', seat: o.seat, stand: o.stand || '', phone: o.phone, email: o.email,
   notes: o.notes || '', items: json(o.items_json), totalKobo: o.total_kobo, status: o.order_status, payment: o.payment_status,
-  eventId: o.event_id, match: o.home_team ? `${o.home_team} vs ${o.away_team}` : '',
+  eventId: o.event_id, match: o.home_team ? `${o.home_team} VS ${o.away_team}` : '',
   createdAt: o.created_iso, expiresAt: o.expires_at, paidAt: o.paid_iso, paidLate: !!o.paid_late, paystackRef: o.paid_reference || o.paystack_reference,
   preparingAt: o.preparing_at, outAt: o.out_at, deliveredAt: o.delivered_at, cancelledAt: o.cancelled_at, statusBy: o.status_by, statusAt: o.status_at,
   channel: o.channel || 'paystack', fulfilment: o.fulfilment || 'seat', pickupPoint: o.pickup_point || '', where: whereText(o), confirmedAt: o.confirmed_at,
@@ -88,7 +88,7 @@ export async function onRequestGet({ request, env }) {
     const { results: stands } = await db.prepare(`SELECT DISTINCT stand FROM food_orders WHERE stand IS NOT NULL AND stand != '' ORDER BY stand LIMIT 60`).all();
     return Response.json({
       statuses: STATUS, orders: results.map(o => view(o, replySettings)), total, page, pages: Math.max(1, Math.ceil(total / size)), canExport: admin.canExport,
-      matches: matches.map(m => ({ id: m.id, label: `${m.home_team} vs ${m.away_team} (${new Date(m.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Africa/Lagos' })})` })),
+      matches: matches.map(m => ({ id: m.id, label: `${m.home_team} VS ${m.away_team} (${new Date(m.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Africa/Lagos' })})` })),
       stands: stands.map(s => s.stand),
     }, { headers: noStore });
   }
@@ -193,7 +193,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const later = (async () => {
     const k = await import('../../_lib/kitchenNotify.js');
     if (b.status === 'PAID' && order.order_status !== 'PAID') await k.kitchenOnPaid(env, order.id);
-    if (['ACCEPTED', 'PREPARING'].includes(b.status) && order.order_status === 'PAID') await k.clearTelegramButtons(env, env.DB, order.id, `✅ ${k.escHtml(order.ref)} accepted by ${k.escHtml(admin.name)}`);
+    if (['ACCEPTED', 'PREPARING'].includes(b.status) && order.order_status === 'PAID') await k.clearTelegramButtons(env, env.DB, order.id, `${k.escHtml(order.ref)} accepted by ${k.escHtml(admin.name)}`);
   })().catch(err => console.error('[food] kitchen', err));
   if (waitUntil) waitUntil(later); else await later;
   return Response.json({ ok: true }, { headers: noStore });

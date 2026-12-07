@@ -99,7 +99,7 @@ import LeagueKit from '../../../components/admin/league/LeagueKit.astro';
     }
     function stacked(m) {
       var max = m._max || 1;
-      return '<div class="ts-bar"><span class="t" title="' + esc(m.name) + '">' + esc(m.name.replace('Lobi Stars FC vs ', 'v ')) + '</span><span class="track">' +
+      return '<div class="ts-bar"><span class="t" title="' + esc(m.name) + '">' + esc(m.name.replace(/^Lobi Stars FC vs?\.? /i, 'VS ')) + '</span><span class="track">' +
         m.tiers.map(function (t) { return '<i style="width:' + ((t.kobo || 0) / max * 100) + '%;background:' + COL[t.tier] + '" title="' + esc(t.label) + ': ' + naira(t.kobo) + '"></i>'; }).join('') + '</span><span class="v">' + naira(m.kobo) + '</span></div>';
     }
 

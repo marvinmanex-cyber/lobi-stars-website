@@ -1,6 +1,6 @@
 // The homepage "Match Day Programme" strip (src/components/programme/ProgrammeBanner.astro):
 //   MATCH DAY PROGRAMME
-//   Lobi Stars FC vs <next opponent>  HOME|AWAY        Read free →
+//   Lobi Stars FC VS <next opponent>  HOME|AWAY        Read free →
 // The match is THE next Lobi Stars match (nextLobiMatch, the same one as the
 // homepage Upcoming Matches card), and the opponent is that fixture's other
 // club, never a typed programme title. Built on the server for each homepage
@@ -39,7 +39,7 @@ export async function programmeStripData(env, matches, now = new Date()) {
  */
 export function programmeStripHtml(d) {
   if (!d) return '';
-  const match = `Lobi Stars FC vs ${esc(d.opponent)}`;
+  const match = `Lobi Stars FC VS ${esc(d.opponent)}`;
   const text = `<span class="pgb-txt"><span class="pgb-k">Match Day Programme</span><span class="pgb-t">${match} <span class="pgb-ha">${d.home ? 'Home' : 'Away'}</span></span></span>`;
   const key = esc(d.programmeSlug || `soon-${d.kickoff}`);
   const main = `<a class="pgb-link" href="/programme/?src=homepage" aria-label="Read the match day programme: ${match}">${text}<span class="pgb-go">Read free &rarr;</span></a>`;

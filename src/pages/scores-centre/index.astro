@@ -251,7 +251,7 @@
       <header class="top">
         <img src="/images/lobi-stars-badge.webp" alt="" width="46" height="46" />
         <div class="t"><b>Scores <span>Update</span> Centre</b><span id="comp">NNL Conference D</span></div>
-        <div class="me"><span class="awake" id="awake" hidden title="The screen stays on while this page is open">☀ Screen on</span><span class="who"><i id="ini" aria-hidden="true"></i><span id="me"></span></span><button type="button" class="inst" id="install" hidden>Install app</button><button type="button" id="out">Sign out</button></div>
+        <div class="me"><span class="awake" id="awake" hidden title="The screen stays on while this page is open">Screen on</span><span class="who"><i id="ini" aria-hidden="true"></i><span id="me"></span></span><button type="button" class="inst" id="install" hidden>Install app</button><button type="button" id="out">Sign out</button></div>
       </header>
       <div class="stats" id="stats" aria-live="polite"></div>
     </div>
@@ -287,7 +287,7 @@
     var csrf = '', week = null, data = null, dirty = {}, openPanel = {}, hist = {}, busy = false, skew = 0, kinds = {}, roster = [];
     var LABEL = { SCHEDULED: 'Not started', LIVE: 'Live', HALF_TIME: 'Half-time', FULL_TIME: 'Full time', POSTPONED: 'Postponed', ABANDONED: 'Abandoned', CANCELLED: 'Cancelled' };
     var ORDER = ['SCHEDULED', 'LIVE', 'HALF_TIME', 'FULL_TIME', 'POSTPONED', 'ABANDONED', 'CANCELLED'];
-    var ICON = { goal: '⚽', pen: '⚽ (pen)', og: '⚽ (og)', red: '🟥' };
+    var ICON = { goal: 'Goal', pen: 'Penalty', og: 'Own goal', red: 'Red card' };
     var QKEY = 'sc_queue';
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var lagos = function (iso, opts) { try { return new Date(iso).toLocaleString('en-GB', Object.assign({ timeZone: 'Africa/Lagos' }, opts)); } catch (e) { return ''; } };
@@ -431,10 +431,10 @@
         var stepper = function (which, v) { return '<div class="step"><button type="button" data-inc="' + which + '" aria-label="Add a goal for ' + esc(teamName(m, which).name) + '">+</button><output>' + num(v) + '</output><button type="button" data-dec="' + which + '" aria-label="Take a goal away from ' + esc(teamName(m, which).name) + '">−</button></div>'; };
         var ck = clock(m, c.status);
         var badge = ck ? '<span class="clock' + (c.status === 'LIVE' ? ' on' : '') + '" data-clock="' + m.id + '">' + (c.status === 'LIVE' ? '<i class="live-dot"></i>' : '') + ck + '</span>' : '';
-        var sync = wait ? '<span class="sync wait">⏳ Waiting for network</span>' : isDirty ? '<span class="sync dirty">Not saved yet</span>' : m.updatedAt && now() - Date.parse(m.updatedAt) < 90000 ? '<span class="sync ok">Saved ✓</span>' : '';
-        var cover = m.covering ? '<span class="cover' + (m.coveringMe ? ' me' : '') + '">👤 ' + (m.coveringMe ? 'You are covering this' : 'Covered by ' + esc(m.covering)) + '</span>' : '';
+        var sync = wait ? '<span class="sync wait">Waiting for network</span>' : isDirty ? '<span class="sync dirty">Not saved yet</span>' : m.updatedAt && now() - Date.parse(m.updatedAt) < 90000 ? '<span class="sync ok">Saved ✓</span>' : '';
+        var cover = m.covering ? '<span class="cover' + (m.coveringMe ? ' me' : '') + '">' + (m.coveringMe ? 'You are covering this' : 'Covered by ' + esc(m.covering)) + '</span>' : '';
         var evs = m.events.length ? '<ul class="evs">' + m.events.map(function (e) { return '<li class="' + e.side + '">' + ICON[e.kind] + ' ' + (e.minute ? esc(e.minute) + "' " : '') + esc(e.player || 'Not named') + ' <span class="small">(' + esc(teamName(m, e.side).short || teamName(m, e.side).name) + ')</span></li>'; }).join('') + '</ul>' : '';
-        var note = m.note ? '<p class="note">📝 ' + esc(m.note) + '</p>' : '';
+        var note = m.note ? '<p class="note">' + esc(m.note) + '</p>' : '';
         var counted = m.counted ? '<span class="ok">✓ In the table</span>' : '<span class="warn">Not in the table yet</span>';
         var by = m.updatedBy ? ' · last update by <b>' + esc(m.updatedBy) + '</b> at ' + lagos(m.updatedAt, { hour: '2-digit', minute: '2-digit' }) : '';
         return '<article class="match' + (isDirty ? ' dirty' : '') + ((m.home && m.home.isLobi) || (m.away && m.away.isLobi) ? ' lobi' : '') + '" data-id="' + m.id + '"><div class="sb">'
@@ -464,7 +464,7 @@
         + '<input name="player" maxlength="60" placeholder="Player (optional)" aria-label="Player" />'
         + '<input name="minute" maxlength="6" inputmode="numeric" placeholder="Min" aria-label="Minute" value="' + esc(minuteNow(m)) + '" />'
         + '<button type="submit" class="btn btn-ghost">Add</button></form>'
-        + '<p class="small">' + (lobiSide(m) ? (m.statsLinked ? '⚽ Lobi Stars goals and red cards go straight into the player\'s profile statistics. ' : '⚠ This match isn\'t linked to the club\'s match record yet, so player statistics can\'t be saved (link it in Live Match Control). ') : '') + 'For an own goal, choose the team that <b>gained</b> the goal and type the player\'s name.</p>'
+        + '<p class="small">' + (lobiSide(m) ? (m.statsLinked ? 'Lobi Stars goals and red cards go straight into the player\'s profile statistics. ' : 'This match isn\'t linked to the club\'s match record yet, so player statistics can\'t be saved (link it in Live Match Control). ') : '') + 'For an own goal, choose the team that <b>gained</b> the goal and type the player\'s name.</p>'
         + '<h3>Match note</h3><form class="evf" data-notef><input name="note" maxlength="200" placeholder="e.g. Kick-off delayed 30 min" value="' + esc(m.note) + '" aria-label="Match note" /><button type="submit" class="btn btn-ghost">Save note</button></form>'
         + '<h3>Clock</h3><div class="row-btns">'
         + '<button type="button" class="btn btn-ghost" data-clockact="kickoff">Kicked off now</button>'
@@ -495,7 +495,7 @@
     // ── Saving a score, with the checks ──
     async function save(m, btn) {
       var c = Object.assign({}, cur(m)), t = now();
-      var ko = Date.parse(m.kickedOffAt || m.kickoff), name = m.home.name + ' v ' + m.away.name;
+      var ko = Date.parse(m.kickedOffAt || m.kickoff), name = m.home.name + ' VS ' + m.away.name;
       if ((c.status === 'LIVE' || c.status === 'HALF_TIME') && ko && t - ko > 3 * 3600e3) {
         if (confirm(name + ' kicked off more than 3 hours ago, so it should be finished.\n\nOK: save it as Full time.\nCancel: keep it as ' + LABEL[c.status] + '.')) c.status = 'FULL_TIME';
       }
@@ -556,12 +556,12 @@
       else if (el.closest('[data-more]')) { openPanel[m.id] = !openPanel[m.id]; return drawMatches(); }
       else if (el.closest('[data-hist]')) { try { hist[m.id] = await api('history?fixtureId=' + m.id); drawMatches(); } catch (err) { toast(err.message, true); } return; }
       else if (el.closest('[data-undolast]')) {
-        if (!confirm('Undo the last change made here on ' + m.home.name + ' v ' + m.away.name + '?')) return;
+        if (!confirm('Undo the last change made here on ' + m.home.name + ' VS ' + m.away.name + '?')) return;
         try { await api('undo', { fixtureId: m.id }); toast('Undone. The table is updated.'); hist[m.id] = null; delete hist[m.id]; await load(); openPanel[m.id] = true; hist[m.id] = await api('history?fixtureId=' + m.id); drawMatches(); } catch (err) { toast(err.message, true); }
         return;
       }
       else if (el.closest('[data-clear]')) {
-        if (!confirm('Remove every score set here for ' + m.home.name + ' v ' + m.away.name + '? The match then follows its other score sources (for example Live Match Control).')) return;
+        if (!confirm('Remove every score set here for ' + m.home.name + ' VS ' + m.away.name + '? The match then follows its other score sources (for example Live Match Control).')) return;
         try { await api('clear', { fixtureId: m.id }); toast('Removed. The table is updated.'); delete hist[m.id]; await load(); } catch (err) { toast(err.message, true); }
         return;
       }

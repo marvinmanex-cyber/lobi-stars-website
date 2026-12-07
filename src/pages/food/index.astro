@@ -26,7 +26,7 @@ import CheckoutRewards from '../../components/rewards/CheckoutRewards.astro';
   </div>
 
   <div class="page-content wrap">
-    <p class="fd-closed" id="closed" hidden>🍽️ <strong>In-seat ordering opens on matchday.</strong> Come back when Lobi Stars are playing at home.</p>
+    <p class="fd-closed" id="closed" hidden><strong>In-seat ordering opens on matchday.</strong> Come back when Lobi Stars are playing at home.</p>
     <div class="fd-grid" id="shop">
       <section aria-labelledby="menu-title">
         <h2 class="fd-h2" id="menu-title">Menu</h2>
@@ -69,7 +69,7 @@ import CheckoutRewards from '../../components/rewards/CheckoutRewards.astro';
       </form>
 
       <section class="panel fd-done" id="waDone" tabindex="-1" aria-labelledby="waDoneTitle" hidden>
-        <p class="fd-done-tick" aria-hidden="true">✅</p>
+        <p class="fd-done-tick" aria-hidden="true"></p>
         <h2 class="fd-h2" id="waDoneTitle">Order saved</h2>
         <p class="fd-done-ref">Reference <b id="waRef"></b> · Total <b id="waTotal"></b></p>
         <p class="fd-pay" id="waPay" hidden></p>
@@ -180,7 +180,7 @@ import CheckoutRewards from '../../components/rewards/CheckoutRewards.astro';
     $('foodMenu').innerHTML = cats.length ? cats.map(c => `<h3 class="fd-cat">${esc(c.name)}</h3><ul class="fd-menu">` + c.items.map(f => {
       const q = qty[f.id] || 0;
       return `<li class="fd-item${q ? ' picked' : ''}${f.soldOut ? ' sold' : ''}">
-        <div class="fd-photo">${f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy" width="400" height="300">` : `<span aria-hidden="true">${esc(f.emoji || '🍽️')}</span>`}
+        <div class="fd-photo">${f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy" width="400" height="300">` : `<span aria-hidden="true">${esc(f.emoji || '')}</span>`}
           ${f.soldOut ? `<span class="fd-tag sold">${f.notReady ? 'Not ready' : 'Sold out'}</span>` : `${f.adult ? '<span class="fd-tag">18+</span>' : ''}<span class="fd-tag ready">Ready</span>`}</div>
         <div class="fd-body"><div class="fd-name">${esc(f.name)}</div>${f.description ? `<p class="fd-desc">${esc(f.description)}</p>` : '<p class="fd-desc"></p>'}
           <div class="fd-price">${naira(f.priceKobo)}</div>${f.adult ? '<span class="fd-age">18+ | Drink Responsibly</span>' : ''}
@@ -236,7 +236,7 @@ import CheckoutRewards from '../../components/rewards/CheckoutRewards.astro';
       for (const id of Object.keys(qty)) { const f = items.find(x => x.id === id); if (!f || f.soldOut) delete qty[id]; }
       saveCart();
       $('closed').hidden = d.open;
-      if (!d.open && d.reason === 'opening-soon') $('closed').innerHTML = '🍽️ <strong>MatchDay Kitchen is opening soon</strong>';
+      if (!d.open && d.reason === 'opening-soon') $('closed').innerHTML = '<strong>MatchDay Kitchen is opening soon</strong>';
       else if (!d.open && d.message) $('closed').textContent = d.message;
       $('shop').classList.toggle('is-closed', !d.open);
       if (d.stands?.length && $('foodStand').tagName === 'INPUT') {

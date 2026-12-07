@@ -118,8 +118,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     const goal = $('type').value === 'gotm';
     const div = document.createElement('div');
     div.className = 'aa-nom' + (goal ? '' : ' potm');
-    div.innerHTML = `<b></b><select aria-label="Player" data-f="player">${playerOptions(n.player_slug)}</select>` +
-      `<input data-f="label" maxlength="120" placeholder="${goal ? 'Description, e.g. vs Kano Pillars, 34\'' : 'Name (if not in the list)'}" value="${esc(n.label && (goal || !n.player_slug) ? n.label : '')}" aria-label="${goal ? 'Goal description' : 'Name'}">` +
+    div.innerHTML = `<select aria-label="Player" data-f="player">${playerOptions(n.player_slug)}</select>` +
+      `<input data-f="label" maxlength="120" placeholder="${goal ? 'Description, e.g. VS Kano Pillars, 34\'' : 'Name (if not in the list)'}" value="${esc(n.label && (goal || !n.player_slug) ? n.label : '')}" aria-label="${goal ? 'Goal description' : 'Name'}">` +
       (goal ? `<input data-f="youtube" placeholder="YouTube link or video id" value="${esc(n.youtube_id || '')}" aria-label="YouTube link">` : '') +
       `<button type="button" aria-label="Remove" data-rm>✕</button>`;
     $('noms').appendChild(div);
@@ -149,7 +149,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   function render() {
     $('sponsor').innerHTML = '<option value="">No sponsor</option>' + data.partners.map(p =>
       `<option value="${esc(p.slug)}">${esc(p.name)}${p.hasLogo ? '' : ' (no logo yet)'}</option>`).join('');
-    if (!data.awards.length) { $('list').innerHTML = '<div class="empty-state"><b>🏆</b><p>No awards yet. Create the first Goal or Player of the Month above.</p></div>'; return; }
+    if (!data.awards.length) { $('list').innerHTML = '<div class="empty-state"><p>No awards yet. Create the first Goal or Player of the Month above.</p></div>'; return; }
     $('list').innerHTML = data.awards.map(a => {
       const r = a.results; const sp = data.partners.find(p => p.slug === a.sponsor_slug);
       const rows = a.nominees.map(n => {

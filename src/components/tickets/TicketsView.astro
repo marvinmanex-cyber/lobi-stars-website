@@ -116,7 +116,7 @@ import { WEB_LOGOS as TEAM_LOGOS } from '../../../functions/api/_lib/teamLogos.j
       drawCrest(imgs[0], m.homeTeam, W / 2 - 150); drawCrest(imgs[1], m.awayTeam, W / 2 + 150);
       c.fillStyle = '#C9A227'; c.font = 'bold 30px Arial, sans-serif'; c.fillText('VS', W / 2, 222);
       c.fillStyle = '#fff'; c.font = 'bold 40px Arial, sans-serif';
-      var y = 340; wrapText(c, m.homeTeam + ' vs ' + m.awayTeam, W - 80).slice(0, 2).forEach(function (l) { c.fillText(l, W / 2, y); y += 48; });
+      var y = 340; wrapText(c, m.homeTeam + ' VS ' + m.awayTeam, W - 80).slice(0, 2).forEach(function (l) { c.fillText(l, W / 2, y); y += 48; });
       // Info bar.
       var by = 420, bx = 40, bw = W - 80, col = bw / 3, wp = whenParts(m.kickoff), vp = venueParts(m.venue);
       c.fillStyle = 'rgba(255,255,255,.92)'; roundRect(c, bx, by, bw, 150, 16); c.fill();
@@ -224,12 +224,12 @@ import { WEB_LOGOS as TEAM_LOGOS } from '../../../functions/api/_lib/teamLogos.j
       var list = [];
       data.matches.forEach(function (m) { m.tickets.forEach(function (t, i) { if (t.status !== 'void') list.push({ m: m, t: t, i: i, of: m.tickets.length }); }); });
       var ready = new Promise(function (res) { setTimeout(res, 300); }).then(function () { return Promise.all(list.map(function (x) { return ticketPicture(x.m, x.t, x.i, x.of).catch(function () { return null; }); })); });
-      var dl = el('button', { type: 'button', class: 'tv-get-btn tv-get-btn--phone' }, el('span', { class: 'tv-get-ic', 'aria-hidden': 'true', text: '⬇' }), el('span', {}, el('b', { text: 'Download to my phone' }), el('small', { text: list.length === 1 ? 'Your ticket as a picture' : 'All ' + list.length + ' tickets as pictures' })));
+      var dl = el('button', { type: 'button', class: 'tv-get-btn tv-get-btn--phone' }, el('span', {}, el('b', { text: 'Download to my phone' }), el('small', { text: list.length === 1 ? 'Your ticket as a picture' : 'All ' + list.length + ' tickets as pictures' })));
       dl.addEventListener('click', function () { savePictures(dl, list, ready); });
       // Free tickets: start the download by themselves (phones that need a tap, e.g. iPhone, get the button).
       if (opts && opts.autoSave && !/iP(hone|ad|od)/.test(navigator.userAgent)) ready.then(function () { savePictures(dl, list, ready); });
       var mailBox = el('span', {}, el('b', { text: 'Email my tickets' }), el('small', { text: data.email ? 'Send to ' + data.email : 'Send them to your email' }));
-      var mail = el('button', { type: 'button', class: 'tv-get-btn tv-get-btn--mail' }, el('span', { class: 'tv-get-ic', 'aria-hidden': 'true', text: '✉' }), mailBox);
+      var mail = el('button', { type: 'button', class: 'tv-get-btn tv-get-btn--mail' }, mailBox);
       var note = el('p', { class: 'tv-get-note', role: 'status' });
       if (/^LSBAS-/.test(data.reference || '')) {
         mail.addEventListener('click', function () {
@@ -251,7 +251,7 @@ import { WEB_LOGOS as TEAM_LOGOS } from '../../../functions/api/_lib/teamLogos.j
       m.tickets.forEach(function (t, i) { grid.append(ticketCard(data, m, t, i, m.tickets.length)); });
       var acts = el('div', { class: 'tv-acts' });
       if (m.fixtureId) acts.append(el('a', { href: '/api/league/add-to-calendar?fixture=' + m.fixtureId, target: '_blank', rel: 'noopener', text: 'Add to calendar' }));
-      parts.push(el('section', { class: 'tv-match' }, el('h2', { text: m.homeTeam + ' vs ' + m.awayTeam }), el('p', { class: 'tv-meta', text: when + ' · ' + m.venue + ' · ' + m.tickets.length + ' ticket' + (m.tickets.length === 1 ? '' : 's') + (m.discountKobo > 0 ? ' · you saved ' + naira(m.discountKobo) : '') }), grid, acts));
+      parts.push(el('section', { class: 'tv-match' }, el('h2', { text: m.homeTeam + ' VS ' + m.awayTeam }), el('p', { class: 'tv-meta', text: when + ' · ' + m.venue + ' · ' + m.tickets.length + ' ticket' + (m.tickets.length === 1 ? '' : 's') + (m.discountKobo > 0 ? ' · you saved ' + naira(m.discountKobo) : '') }), grid, acts));
     });
     if (!data.refunded && count > 1) parts.push(el('div', { class: 'tv-acts' }, el('a', { href: pdfUrl(data), text: 'Download all tickets (PDF)' })));
     // Who received the payment (named on every receipt when it is not the club itself).

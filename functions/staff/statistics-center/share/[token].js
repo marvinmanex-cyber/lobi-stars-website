@@ -46,5 +46,5 @@ export async function onRequestGet({ env, params }) {
     <div class="card scroll"><h2>Totals</h2>${totals}</div>
     ${key.length ? `<div class="card"><h2>Key moments</h2><table><tbody>${key.map(e => `<tr><td class="n">${e.minute}${e.stoppage ? `+${e.stoppage}` : ''}'</td><td>${esc({ goal: 'Goal', yellow_card: 'Yellow card', red_card: 'Red card', substitution: 'Substitution' }[e.type])}</td><td>${esc(e.side === 'home' ? m.home : m.away)}</td><td>${esc(e.type === 'substitution' ? `${e.relatedName || '?'} on for ${e.name || '?'}` : e.name || '')}</td><td>${clips.get(e.id) ? `<a href="${esc(clips.get(e.id))}" target="_blank" rel="noopener">Watch clip</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
     <div class="card"><h2>Match data collection (2-minute blocks)</h2>${blocks}</div>`;
-  return new Response(page(`${m.home} vs ${m.away}: analysis`, body), { headers: HEADERS });
+  return new Response(page(`${m.home} VS ${m.away}: analysis`, body), { headers: HEADERS });
 }

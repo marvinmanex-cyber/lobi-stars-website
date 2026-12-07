@@ -53,7 +53,7 @@ export async function createHelper(env, origin, { name, phone, kind, event, ends
   const expires = endsAt || endOfMatchDay(event.event_date);
   await db.prepare(`INSERT INTO matchday_helpers (id, name, phone, kind, event_id, username, pin_hash, link_hash, expires_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(id, name, phone || null, kind, event.id, username, await hashPassword(pin), await sha256Hex(token), expires, by.name).run();
-  await logAdminAction(db, by, 'helper_created', `${HELPER_ROLES[kind].label} ${name}${phone ? ` (${phone})` : ''} for ${event.home_team} v ${event.away_team}, until ${new Date(expires).toISOString()}`);
+  await logAdminAction(db, by, 'helper_created', `${HELPER_ROLES[kind].label} ${name}${phone ? ` (${phone})` : ''} for ${event.home_team} VS ${event.away_team}, until ${new Date(expires).toISOString()}`);
   return { id, username, pin, link: `${origin}/helper/?t=${token}`, expiresAt: new Date(expires).toISOString() };
 }
 

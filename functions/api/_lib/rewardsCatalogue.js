@@ -202,7 +202,7 @@ export async function redeem(env, memberId, itemId, opts = {}) {
     const t = c.ticket.tiers.find(x => x.tier === item.config.tier);
     if (!t) return { ok: false, status: 400, error: 'That stand is not sold for this match.' };
     if (t.remaining !== null && t.remaining < 1) return { ok: false, status: 409, error: 'That stand is sold out for this match.' };
-    Object.assign(details, { eventId: c.event.id, match: `${c.event.home_team} vs ${c.event.away_team}`, kickoff: c.event.event_date, tier: item.config.tier });
+    Object.assign(details, { eventId: c.event.id, match: `${c.event.home_team} VS ${c.event.away_team}`, kickoff: c.event.event_date, tier: item.config.tier });
   }
   if (item.type === 'experience' || item.type === 'physical') details.notes = String(opts.notes || '').replace(/<[^>]*>/g, '').trim().slice(0, 300);
   if (item.points >= s.redeemCodeThreshold) {

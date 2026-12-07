@@ -71,7 +71,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
       const d = await api();
       $('n').textContent = d.items.length || ''; $('n').hidden = !d.items.length;
       $('queue').innerHTML = d.items.length ? d.items.map((i: any) => `<div class="q"><span class="kind">${esc(i.kindLabel)}</span><div class="t"><b>${esc(i.title)}${i.correction ? '<span class="corr">Correction to live content</span>' : ''}</b><small>Sent by ${esc(i.submittedByName || i.createdByName)} · ${esc(when(i.submittedAt))}${i.scheduledAt ? ` · wants it published ${esc(when(i.scheduledAt))}` : ''}</small></div><button data-open="${esc(i.id)}">Open</button></div>`).join('')
-        : '<p class="muted">Nothing is waiting. 🎉</p>';
+        : '<p class="muted">Nothing is waiting.</p>';
       $('published').innerHTML = d.published.length ? d.published.map((p: any) => `<div class="q"><span class="kind">${esc(p.kind)}</span><div class="t"><b>${esc(p.title)}</b><small>${p.status === 'scheduled' ? `Scheduled for ${esc(when(p.scheduled_at))}` : `Published ${esc(when(p.published_at))}`}</small></div><button data-open="${esc(p.id)}">Open</button></div>`).join('') : '<p class="muted">Nothing yet.</p>';
     } catch (e: any) { msg(e.message, false); }
   }
@@ -80,7 +80,7 @@ import AdminNav from '../../../components/admin/AdminNav.astro';
     return `<div class="ed" id="ed">${fields.map((f: any) => {
       const v = item.data?.[f.key];
       // The story text: a formatting editor (the server cleans it again when saving).
-      if (f.type === 'html') return `<label>${esc(f.label.replace(/ \(HTML\)$/, ''))}</label><div class="tb" role="toolbar" aria-label="Formatting"><button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="h2">H2</button><button type="button" data-cmd="h3">H3</button><button type="button" data-cmd="p">¶</button><button type="button" data-cmd="blockquote">❝</button><button type="button" data-cmd="ul">• List</button><button type="button" data-cmd="ol">1. List</button><button type="button" data-cmd="link">🔗</button></div><div class="rte" contenteditable="true" data-k="${esc(f.key)}" data-t="html">${v || '<p><br></p>'}</div>`;
+      if (f.type === 'html') return `<label>${esc(f.label.replace(/ \(HTML\)$/, ''))}</label><div class="tb" role="toolbar" aria-label="Formatting"><button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="h2">H2</button><button type="button" data-cmd="h3">H3</button><button type="button" data-cmd="p">¶</button><button type="button" data-cmd="blockquote">❝</button><button type="button" data-cmd="ul">• List</button><button type="button" data-cmd="ol">1. List</button><button type="button" data-cmd="link">Link</button></div><div class="rte" contenteditable="true" data-k="${esc(f.key)}" data-t="html">${v || '<p><br></p>'}</div>`;
       if (f.type === 'textarea') return `<label>${esc(f.label)}</label><textarea data-k="${esc(f.key)}" data-t="text" rows="4">${esc(v ?? '')}</textarea>`;
       if (f.type === 'json') return `<label>${esc(f.label)} <small class="muted">(JSON)</small></label><textarea data-k="${esc(f.key)}" data-t="json" rows="4">${esc(JSON.stringify(v ?? null, null, 1))}</textarea>`;
       if (f.type === 'bool') return `<label><input type="checkbox" data-k="${esc(f.key)}" data-t="bool" ${v ? 'checked' : ''} style="width:auto" /> ${esc(f.label)}</label>`;

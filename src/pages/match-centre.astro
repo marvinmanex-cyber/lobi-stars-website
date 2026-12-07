@@ -93,6 +93,8 @@ import '../styles/fixture-card.css';
   .mc :global(.mc-tl li) { display: grid; grid-template-columns: 56px 34px 1fr; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--d4); }
   .mc :global(.mc-min) { font: 400 22px/1.1 'Bebas Neue', sans-serif; color: var(--red-text); }
   .mc :global(.mc-ico) { font-size: 20px; line-height: 1.2; }
+  .mc :global(.mc-ico--yellow) { color: #EAB308; }
+  .mc :global(.mc-ico--red) { color: #DC2626; }
   .mc :global(.mc-ev b) { display: block; font: 700 16px/1.3 'Barlow Condensed', sans-serif; }
   .mc :global(.mc-ev span) { color: var(--lt); font-size: 14px; }
   .mc :global(.mc-refresh) { color: var(--lt); font-size: 13px; margin-bottom: 14px; }
@@ -157,7 +159,7 @@ import '../styles/fixture-card.css';
   };
   const empty = (msg: string) => el('p', 'mc-empty', msg);
 
-  const ICONS: Record<string, string> = { goal: '⚽', 'own-goal': '⚽', penalty: '⚽', yellow: '🟨', red: '🟥', sub: '🔄', note: '📝' };
+  const ICONS: Record<string, string> = { goal: '●', 'own-goal': '●', penalty: '●', yellow: '▮', red: '▮', sub: '⇄', note: '•' };
   const TYPE_LABEL: Record<string, string> = { goal: 'Goal', 'own-goal': 'Own goal', penalty: 'Penalty goal', yellow: 'Yellow card', red: 'Red card', sub: 'Substitution', note: 'Update' };
   const STAT_LABEL: Record<string, string> = { possession: 'Possession (%)', shots: 'Shots', shotsOnTarget: 'Shots on target', corners: 'Corners', fouls: 'Fouls', yellowCards: 'Yellow cards', redCards: 'Red cards' };
 
@@ -178,7 +180,7 @@ import '../styles/fixture-card.css';
     mid.append(pill);
     board.append(team(m.home_team), mid, team(m.away_team));
 
-    const h1 = el('h1', 'sr-only', `${m.home_team} vs ${m.away_team}`);
+    const h1 = el('h1', 'sr-only', `${m.home_team} VS ${m.away_team}`);
     // Date, kick-off and venue as three separate details (shared with the match cards).
     const info = el('div', 'mc-info fx-on-dark');
     info.innerHTML = detailsHtml({ kickoff: m.event_date, venue: m.venue, tbc: m.status === 'postponed' }); // every value is escaped by the builder
@@ -201,7 +203,7 @@ import '../styles/fixture-card.css';
         fetch(`/api/matches/${encodeURIComponent(m.slug)}/motm`).then(r => r.json()).then(d => {
           const wins = (d.results?.rows || []).filter((r: { winner: boolean }) => r.winner);
           if (!wins.length) return;
-          motm.append(`⭐ ${wins.length > 1 ? 'Joint Man of the Match' : 'Man of the Match'}: `);
+          motm.append(`${wins.length > 1 ? 'Joint Man of the Match' : 'Man of the Match'}: `);
           wins.forEach((w: { slug: string; name: string }, i: number) => {
             if (i) motm.append(' & ');
             const a = el('a', '', w.name) as HTMLAnchorElement; a.href = `/squad/${w.slug}/`; motm.append(a);
@@ -212,7 +214,7 @@ import '../styles/fixture-card.css';
       }
     } else if (root.dataset.commentary && !['full-time', 'cancelled', 'postponed'].includes(m.status)) {
       // Away games: live commentary only (no stream, voting or predictions).
-      const cm = el('a', 'btn-p mc-live-btn', '🎧 Listen to live commentary') as HTMLAnchorElement;
+      const cm = el('a', 'btn-p mc-live-btn', 'Listen to live commentary') as HTMLAnchorElement;
       cm.href = root.dataset.commentary;
       cm.dataset.track = 'commentary_click'; cm.dataset.trackLabel = m.slug;
       cm.setAttribute('aria-label', 'Listen live on Lobi Stars FC Live');
@@ -244,7 +246,7 @@ import '../styles/fixture-card.css';
         actions.append(t);
       } else if (tk?.state === 'sold_out') actions.append(el('span', 'mc-tix-note', 'Tickets sold out'));
       else if (m.is_home && tk?.state === 'not_on_sale') actions.append(el('span', 'mc-tix-note', 'Tickets not on sale yet'));
-      const ics = el('button', 'btn-o', '📅 Add to calendar') as HTMLButtonElement;
+      const ics = el('button', 'btn-o', 'Add to calendar') as HTMLButtonElement;
       ics.type = 'button'; ics.addEventListener('click', () => downloadIcs(m));
       const g = el('a', 'btn-o', 'Google Calendar') as HTMLAnchorElement;
       g.href = googleCalUrl(m); g.target = '_blank'; g.rel = 'noopener';
@@ -340,7 +342,7 @@ import '../styles/fixture-card.css';
           const team = e.team === 'home' ? m.home_team : e.team === 'away' ? m.away_team : '';
           const ev = el('div', 'mc-ev');
           ev.append(el('b', '', [TYPE_LABEL[e.type], e.player].filter(Boolean).join(': ')), el('span', '', [team, e.detail].filter(Boolean).join(' · ')));
-          const ico = el('span', 'mc-ico', ICONS[e.type] || '•'); ico.setAttribute('aria-hidden', 'true');
+          const ico = el('span', `mc-ico mc-ico--${e.type}`, ICONS[e.type] || '•'); ico.setAttribute('aria-hidden', 'true');
           li.append(el('span', 'mc-min', e.minute ? `${e.minute}'` : ''), ico, ev);
           ol.append(li);
         });
@@ -376,7 +378,7 @@ import '../styles/fixture-card.css';
         m.gallery.forEach(g => {
           const li = el('li'); const fig = el('figure');
           const a = el('a') as HTMLAnchorElement; a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
-          const img = el('img') as HTMLImageElement; img.src = g.url; img.alt = g.caption || `${m.home_team} vs ${m.away_team} photo`; img.loading = 'lazy';
+          const img = el('img') as HTMLImageElement; img.src = g.url; img.alt = g.caption || `${m.home_team} VS ${m.away_team} photo`; img.loading = 'lazy';
           a.append(img); fig.append(a); if (g.caption) fig.append(el('figcaption', '', g.caption));
           li.append(fig); ul.append(li);
         });
@@ -429,7 +431,7 @@ import '../styles/fixture-card.css';
       p.append(a); body.append(p);
     }
     root.replaceChildren(header(m), body);
-    document.title = `${m.home_team} vs ${m.away_team} | Match Centre | Lobi Stars FC`;
+    document.title = `${m.home_team} VS ${m.away_team} | Match Centre | Lobi Stars FC`;
     if (m.status === 'live' || m.status === 'half-time') timers.push(window.setInterval(load, 30_000));
   }
 

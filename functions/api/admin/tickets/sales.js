@@ -30,7 +30,7 @@ export async function onRequestGet({ request, env }) {
     ]);
     // Per match, per stand.
     const per = new Map();
-    for (const m of matches.results) per.set(m.id, { id: m.id, name: `${m.home_team} vs ${m.away_team}`, date: m.event_date, tickets: 0, kobo: 0, buyers: 0, tiers: Object.fromEntries(TIERS.map(t => [t, { tickets: 0, kobo: 0 }])) });
+    for (const m of matches.results) per.set(m.id, { id: m.id, name: `${m.home_team} VS ${m.away_team}`, date: m.event_date, tickets: 0, kobo: 0, buyers: 0, tiers: Object.fromEntries(TIERS.map(t => [t, { tickets: 0, kobo: 0 }])) });
     for (const r of byMatchTier.results) {
       const m = per.get(r.event_id) || per.set(r.event_id, { id: r.event_id, name: 'Other / removed match', date: null, tickets: 0, kobo: 0, buyers: 0, tiers: Object.fromEntries(TIERS.map(t => [t, { tickets: 0, kobo: 0 }])) }).get(r.event_id);
       const t = m.tiers[r.tier] || (m.tiers[r.tier] = { tickets: 0, kobo: 0 });
@@ -49,7 +49,7 @@ export async function onRequestGet({ request, env }) {
       totals: { tickets, kobo, buyers, checkouts: started?.checkouts || 0, paidCheckouts: started?.paid || 0, payingNow: started?.paying_now || 0 },
       tiers, matches: list.map(m => ({ ...m, tiers: TIERS.map(t => ({ tier: t, label: TIER_LABELS[t], ...m.tiers[t] })) })),
       sources: sources.results, places: places.results, devices: devices.results, daily: daily.results.reverse(),
-      recent: recent.results.map(r => ({ id: r.id, at: r.at, match: r.home_team ? `${r.home_team} vs ${r.away_team}` : r.event_id, buyer: r.buyer_name, tier: TIER_LABELS[r.tier] || r.tier, qty: r.quantity, kobo: r.total_kobo, source: r.source || 'Before tracking', place: [r.city, r.region].filter(Boolean).join(', ') || '—', device: r.device || '—' })),
+      recent: recent.results.map(r => ({ id: r.id, at: r.at, match: r.home_team ? `${r.home_team} VS ${r.away_team}` : r.event_id, buyer: r.buyer_name, tier: TIER_LABELS[r.tier] || r.tier, qty: r.quantity, kobo: r.total_kobo, source: r.source || 'Before tracking', place: [r.city, r.region].filter(Boolean).join(', ') || '—', device: r.device || '—' })),
     });
   } catch (err) {
     console.error('[tickets admin] sales', err);

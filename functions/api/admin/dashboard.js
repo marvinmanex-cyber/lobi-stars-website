@@ -95,7 +95,7 @@ export async function onRequestGet({ request, env }) {
   if (can('matchday') || can('analytics')) {
     try {
       const c = await publicCommentaryState(env);
-      if (c.state === 'live' && c.fixture) out.listeners = { now: await liveListeners(db, c.fixture.id), match: `${c.fixture.home_team} vs ${c.fixture.away_team}` };
+      if (c.state === 'live' && c.fixture) out.listeners = { now: await liveListeners(db, c.fixture.id), match: `${c.fixture.home_team} VS ${c.fixture.away_team}` };
     } catch (err) { console.error('[dashboard] listeners', err); }
   }
 
@@ -108,18 +108,18 @@ export async function onRequestGet({ request, env }) {
        ORDER BY r.calculated_at DESC LIMIT 1`
     ).first();
     if (w) out.winner = {
-      match: `${w.home_team} vs ${w.away_team}`, score: `${w.home_score} – ${w.away_score}`, prize: w.prize_amount,
+      match: `${w.home_team} VS ${w.away_team}`, score: `${w.home_score} – ${w.away_score}`, prize: w.prize_amount,
       name: w.winner_member_id ? `${w.first_name || ''} ${w.last_name ? w.last_name.charAt(0) + '.' : ''}`.trim() : null,
       paid: !!w.prize_paid, href: `/admin/predictions/?id=${encodeURIComponent(w.event_id)}`,
     };
   }
 
   out.quick = [
-    can('content') && { label: 'New article', href: '/admin/#/collections/news/new', icon: '📝' },
-    can('matchday-content') && { label: 'Update score', href: out.nextMatch?.controlHref || '/admin/match-centre/', icon: '⚽' },
-    (can('fans') || can('inbox')) && { label: 'Reply to messages', href: '/admin/fans/?source=contact_form', icon: '✉️' },
-    can('fans') && admin.canExport && { label: 'Download contacts', href: '/admin/fans/#exports', icon: '⬇️' },
-    can('matchday') && { label: 'Add a match', href: '/admin/matches/', icon: '📅' },
+    can('content') && { label: 'New article', href: '/admin/#/collections/news/new', icon: '' },
+    can('matchday-content') && { label: 'Update score', href: out.nextMatch?.controlHref || '/admin/match-centre/', icon: '' },
+    (can('fans') || can('inbox')) && { label: 'Reply to messages', href: '/admin/fans/?source=contact_form', icon: '' },
+    can('fans') && admin.canExport && { label: 'Download contacts', href: '/admin/fans/#exports', icon: '' },
+    can('matchday') && { label: 'Add a match', href: '/admin/matches/', icon: '' },
   ].filter(Boolean);
   return Response.json(out, { headers: { 'Cache-Control': 'no-store' } });
 }

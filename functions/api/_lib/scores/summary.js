@@ -32,13 +32,13 @@ export async function maybeDailySummary(env, { now = Date.now(), settings = null
   const sum = await matchdaySummary(env, { now });
   if (!sum.matches.length) return null;
   if (!sum.done && now < sum.lastKickoff + 4 * 3600e3) return null;
-  const word = m => (m.home_goals != null ? `${m.home} ${m.home_goals}–${m.away_goals} ${m.away}` : `${m.home} v ${m.away}`);
+  const word = m => (m.home_goals != null ? `${m.home} ${m.home_goals}–${m.away_goals} ${m.away}` : `${m.home} VS ${m.away}`);
   const open = sum.matches.filter(m => !(COUNTED_STATES.includes(m.state) && FINAL.has(m.status)));
   const lines = [
     `Matchday summary for ${sum.day}: ${sum.matches.length} conference match${sum.matches.length === 1 ? '' : 'es'}, ${sum.matches.length - open.length} with a confirmed final result.`,
     ...sum.matches.map(m => `• ${word(m)}: ${STATE_LABEL[m.state] || m.state}${m.status ? ` (${String(m.status).replace('_', ' ').toLowerCase()})` : ''}, ${m.sources} source${m.sources === 1 ? '' : 's'}.`),
   ];
-  if (open.length) lines.push(`Still to sort out: ${open.map(m => `${m.home} v ${m.away} (${(STATE_LABEL[m.state] || m.state).toLowerCase()})`).join('; ')}. Open Matchday › Other Games.`);
+  if (open.length) lines.push(`Still to sort out: ${open.map(m => `${m.home} VS ${m.away} (${(STATE_LABEL[m.state] || m.state).toLowerCase()})`).join('; ')}. Open Matchday › Other Games.`);
   const league = await loadLeague(env).catch(() => null);
   if (league) {
     const t = standingsFor(league);

@@ -66,18 +66,18 @@ function draw() {
   const n = last.newOrders, w = last.whatsapp, c = last.cook, l = last.late, r = last.ready, f = last.failed, g = last.flags;
   const hint = session.perms?.confirm ? 'Tap to confirm or reject' : 'Waiting for a supervisor';
   const lines: string[] = [];
-  if (n.length) lines.push(`<div class="mk-alarm-new"><b>🔔 ${n.length === 1 ? 'NEW ORDER' : `${n.length} NEW ORDERS`}</b> ${n.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">${hint}</span></div>`);
-  if (w.length) lines.push(`<div class="mk-alarm-wa"><b>💬 ${w.length === 1 ? 'NEW WHATSAPP ORDER' : `${w.length} NEW WHATSAPP ORDERS`}</b> ${w.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">Not paid yet. ${hint}</span></div>`);
-  if (c.length) lines.push(`<div class="mk-alarm-cook"><b>🍳 START COOKING</b> ${c.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">Tap, then Start cooking</span></div>`);
-  if (r.length) lines.push(`<div class="mk-alarm-cook"><b>🛎️ READY FOR DELIVERY</b> ${r.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">Tap, then Take for delivery</span></div>`);
-  if (f.length) lines.push(`<div class="mk-alarm-cook"><b>⚠️ DELIVERY FAILED</b> ${f.slice(0, 4).map(p => `#${esc(p.no)}`).join(' · ')}<span class="mk-alarm-hint">Try again or cancel</span></div>`);
-  if (g.length) lines.push(`<div class="mk-alarm-cook"><b>⚠️ MISSING INGREDIENT</b> ${g.slice(0, 3).map(x => `#${esc(x.no)} <small>${esc(x.note)}</small>`).join(' · ')}<span class="mk-alarm-hint">Tap to open the order</span></div>`);
-  if (l.length) lines.push(`<div class="mk-alarm-late"><b>⏰ ${l.length === 1 ? 'LATE ORDER' : `${l.length} LATE ORDERS`}</b> ${l.slice(0, 4).map(p => `#${esc(p.no)} <small>${esc(p.status)}, ${p.minutes} min</small>`).join(' · ')}<span class="mk-alarm-hint">Not delivered yet</span></div>`);
+  if (n.length) lines.push(`<div class="mk-alarm-new"><b>${n.length === 1 ? 'NEW ORDER' : `${n.length} NEW ORDERS`}</b> ${n.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">${hint}</span></div>`);
+  if (w.length) lines.push(`<div class="mk-alarm-wa"><b>${w.length === 1 ? 'NEW WHATSAPP ORDER' : `${w.length} NEW WHATSAPP ORDERS`}</b> ${w.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">Not paid yet. ${hint}</span></div>`);
+  if (c.length) lines.push(`<div class="mk-alarm-cook"><b>START COOKING</b> ${c.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">Tap, then Start cooking</span></div>`);
+  if (r.length) lines.push(`<div class="mk-alarm-cook"><b>READY FOR DELIVERY</b> ${r.slice(0, 4).map(p => `#${esc(p.no)}${p.where ? ` <small>${esc(p.where)}</small>` : ''}`).join(' · ')}<span class="mk-alarm-hint">Tap, then Take for delivery</span></div>`);
+  if (f.length) lines.push(`<div class="mk-alarm-cook"><b>DELIVERY FAILED</b> ${f.slice(0, 4).map(p => `#${esc(p.no)}`).join(' · ')}<span class="mk-alarm-hint">Try again or cancel</span></div>`);
+  if (g.length) lines.push(`<div class="mk-alarm-cook"><b>MISSING INGREDIENT</b> ${g.slice(0, 3).map(x => `#${esc(x.no)} <small>${esc(x.note)}</small>`).join(' · ')}<span class="mk-alarm-hint">Tap to open the order</span></div>`);
+  if (l.length) lines.push(`<div class="mk-alarm-late"><b>${l.length === 1 ? 'LATE ORDER' : `${l.length} LATE ORDERS`}</b> ${l.slice(0, 4).map(p => `#${esc(p.no)} <small>${esc(p.status)}, ${p.minutes} min</small>`).join(' · ')}<span class="mk-alarm-hint">Not delivered yet</span></div>`);
   bar.innerHTML = lines.join('');
   bar.hidden = !lines.length;
   bar.classList.toggle('flash', !!lines.length);
   markSources();
-  document.title = n.length ? `🔔 (${n.length}) New order | MatchDay Kitchen` : w.length ? `💬 (${w.length}) New WhatsApp order | MatchDay Kitchen` : c.length ? `🍳 (${c.length}) Start cooking | MatchDay Kitchen` : l.length ? `⏰ Late order | MatchDay Kitchen` : TITLE;
+  document.title = n.length ? `(${n.length}) New order | MatchDay Kitchen` : w.length ? `(${w.length}) New WhatsApp order | MatchDay Kitchen` : c.length ? `(${c.length}) Start cooking | MatchDay Kitchen` : l.length ? `Late order | MatchDay Kitchen` : TITLE;
   // New orders: beep every 3 seconds until accepted.
   if (n.length && !newBeep) { beepNew(); newBeep = window.setInterval(beepNew, 3000); }
   if (!n.length && newBeep) { clearInterval(newBeep); newBeep = 0; }

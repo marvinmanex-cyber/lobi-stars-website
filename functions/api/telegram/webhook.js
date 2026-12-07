@@ -2,7 +2,7 @@ import { moveOrder } from '../_lib/foodOrders.js';
 import { ensureKitchenSchema, telegramApi, escHtml, clearTelegramButtons } from '../_lib/kitchenNotify.js';
 
 // POST /api/telegram/webhook -- Telegram calls this when someone in the kitchen
-// group presses "✅ Accept" under an order. Public address, but only Telegram
+// group presses "Accept" under an order. Public address, but only Telegram
 // knows the secret (X-Telegram-Bot-Api-Secret-Token = TELEGRAM_WEBHOOK_SECRET),
 // and only button presses from the kitchen group are used.
 // Always answers 200 quickly so Telegram doesn't retry.
@@ -33,13 +33,13 @@ export async function onRequestPost({ request, env, waitUntil }) {
       }
       const err = await moveOrder(env.DB, order, 'ACCEPTED', `Telegram: ${name}`);
       if (err) { await answer('Already accepted'); return; }
-      await answer('Accepted ✅');
+      await answer('Accepted');
       const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
       // Show who accepted it on the message and remove the button.
       const original = escHtml(cb.message?.text || '');
       await telegramApi(env, 'editMessageText', {
         chat_id: cb.message.chat.id, message_id: cb.message.message_id, parse_mode: 'HTML',
-        text: `${original}\n\n✅ <b>Accepted by ${escHtml(name)} at ${time}</b>`, reply_markup: { inline_keyboard: [] },
+        text: `${original}\n\n <b>Accepted by ${escHtml(name)} at ${time}</b>`, reply_markup: { inline_keyboard: [] },
       }).catch(() => {});
       await clearTelegramButtons(env, env.DB, order.id); // earlier repeat messages too
     } catch (e) {

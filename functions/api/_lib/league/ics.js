@@ -33,7 +33,7 @@ export function buildIcs(fixtures, { calendarName = 'Lobi Stars FC fixtures', si
     if (!f.kickoff_at) continue;
     const comp = f.competition?.short_name || '';
     const where = [comp, f.matchday ? `Matchday ${f.matchday}` : ''].filter(Boolean).join(', ');
-    const summary = `${f.home.name} vs ${f.away.name}${where ? ` (${where})` : ''}`;
+    const summary = `${f.home.name} VS ${f.away.name}${where ? ` (${where})` : ''}`;
     const cancelled = ['cancelled', 'abandoned', 'postponed'].includes(f.status);
     // SEQUENCE grows with every change so calendar apps replace the old copy.
     const seq = f.updated_at ? Math.max(0, Math.floor((Date.parse(f.updated_at.replace(' ', 'T') + (/Z$/.test(f.updated_at) ? '' : 'Z')) - Date.UTC(2026, 0, 1)) / 1000)) : 0;

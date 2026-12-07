@@ -21,10 +21,10 @@ export async function onRequestGet({ request, env, params }) {
   const win = t.win;
 
   if (new URL(request.url).searchParams.get('format') === 'csv') {
-    await logAdminAction(env.DB, admin, 'export_motm_csv', `${match.home_team} vs ${match.away_team}`);
+    await logAdminAction(env.DB, admin, 'export_motm_csv', `${match.home_team} VS ${match.away_team}`);
     const csv = buildCsv(['Rank', 'Player', 'Shirt Number', 'Position', 'Votes', '% of votes', 'Man of the Match'],
       board.rows.map((r, i) => [i + 1, r.name, r.number ?? '', r.position || '', r.votes, r.pct, r.winner ? 'Yes' : ''])
-        .concat([[], ['Total votes', board.total], ['Match', `${match.home_team} vs ${match.away_team}`], ['Status', match.status]]));
+        .concat([[], ['Total votes', board.total], ['Match', `${match.home_team} VS ${match.away_team}`], ['Status', match.status]]));
     return new Response(csv, {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store',

@@ -124,7 +124,7 @@ export async function coverageTest(env, type, { now = Date.now(), fetcher = fetc
   const { loadTeams, findTeamByName } = await import('./model.js');
   const teams = await loadTeams(env);
   const known = r.matches.filter(m => findTeamByName(teams, m.home) && findTeamByName(teams, m.away));
-  const unknown = r.matches.filter(m => !known.includes(m)).slice(0, 6).map(m => `${m.home} v ${m.away}`);
+  const unknown = r.matches.filter(m => !known.includes(m)).slice(0, 6).map(m => `${m.home} VS ${m.away}`);
   return { ok: known.length > 0, result: `${r.provider}: ${r.matches.length} match${r.matches.length === 1 ? '' : 'es'} on ${day(now)}, ${known.length} recognised as our conference teams.${unknown.length ? ` Not recognised: ${unknown.join('; ')} (link them in Unmatched Team Names).` : ''}` };
 }
 

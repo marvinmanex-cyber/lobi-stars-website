@@ -46,7 +46,7 @@ export function earnTickets(env, order, event) {
     if (!m) return false;
     const played = await matchPlayed(db, order.event_id);
     const payRef = String(order.paystack_reference || '').replace(/^(LSBAS-[A-Z0-9]+)-\d+$/, '$1');
-    const vs = event ? `${event.home_team} vs ${event.away_team}` : 'a home match';
+    const vs = event ? `${event.home_team} VS ${event.away_team}` : 'a home match';
     // No points on the part paid with Star Points: share this row's total in the same proportion.
     let paidKobo = order.total_kobo;
     if (order.basket_id) {
@@ -125,7 +125,7 @@ export function earnAttendance(env, ticketId) {
     if (!t) return false;
     const m = await memberByEmail(db, t.buyer_email);
     if (!m || !(s.attendance > 0)) return false;
-    const added = await addLedger(db, { memberId: m.id, type: 'EARN', points: s.attendance, source: 'attendance', sourceRef: `${m.id}:${t.event_id}`, description: `Attended ${t.home_team} vs ${t.away_team}`, eventId: t.event_id });
+    const added = await addLedger(db, { memberId: m.id, type: 'EARN', points: s.attendance, source: 'attendance', sourceRef: `${m.id}:${t.event_id}`, description: `Attended ${t.home_team} VS ${t.away_team}`, eventId: t.event_id });
     if (added && s.streakBonus > 0) await streakBonus(db, m.id, t, s);
     if (added) await checkTierUpgrade(env, m.id);
     return added;
@@ -160,14 +160,14 @@ async function earnEngagement(db, { memberId, source, ref, points, description, 
 export function earnVote(env, memberId, match) {
   return safe('vote', async () => {
     const s = await rewardsSettings(env.DB);
-    return earnEngagement(env.DB, { env, memberId, source: 'vote', ref: `${match.id}:${memberId}`, points: s.motmVote, description: `Man of the Match vote: ${match.home_team} vs ${match.away_team}`, eventId: match.id });
+    return earnEngagement(env.DB, { env, memberId, source: 'vote', ref: `${match.id}:${memberId}`, points: s.motmVote, description: `Man of the Match vote: ${match.home_team} VS ${match.away_team}`, eventId: match.id });
   });
 }
 
 export function earnPrediction(env, memberId, match) {
   return safe('prediction', async () => {
     const s = await rewardsSettings(env.DB);
-    return earnEngagement(env.DB, { env, memberId, source: 'prediction', ref: `submit:${match.id}:${memberId}`, points: s.prediction, description: `Predict & Win: ${match.home_team} vs ${match.away_team}`, eventId: match.id });
+    return earnEngagement(env.DB, { env, memberId, source: 'prediction', ref: `submit:${match.id}:${memberId}`, points: s.prediction, description: `Predict & Win: ${match.home_team} VS ${match.away_team}`, eventId: match.id });
   });
 }
 
@@ -261,7 +261,7 @@ async function releaseTicketPoints(env, memberId = null) {
   // One message per fan per match: "120 Star Points are ready".
   for (const g of got.values()) {
     await notify(env, g.member_id, { kind: 'points', ref: `ticket:${g.event_id}`, title: `${g.points.toLocaleString('en-NG')} Star Points are ready`,
-      body: `Your points from your ${g.home_team ? `${g.home_team} vs ${g.away_team} ` : ''}tickets are now in your balance.` });
+      body: `Your points from your ${g.home_team ? `${g.home_team} VS ${g.away_team} ` : ''}tickets are now in your balance.` });
   }
   return n;
 }
@@ -280,7 +280,7 @@ async function settlePredictions(db, memberId = null) {
     const exact = p.home_goals === p.home_score && p.away_goals === p.away_score;
     const correct = sign(p.home_goals - p.away_goals) === sign(p.home_score - p.away_score);
     const points = exact ? s.predictionExact : correct ? s.predictionCorrect : 0;
-    const vs = `${p.home_team} vs ${p.away_team}`;
+    const vs = `${p.home_team} VS ${p.away_team}`;
     if (points > 0) { if (await earnEngagement(db, { memberId: p.member_id, source: 'prediction', ref: `result:${p.event_id}:${p.member_id}`, points, description: `${exact ? 'Exact score' : 'Correct result'}: ${vs}`, eventId: p.event_id })) n++; }
   }
   return n;

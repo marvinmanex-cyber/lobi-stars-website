@@ -7,7 +7,7 @@ import { deskGate, lockDesk } from './desk';
 const locked = (main: HTMLElement, again: () => void, unread?: number) =>
   deskGate(main, 'Media Inbox', 'Emails sent to media@lobistarsfc.com can only be read and answered with the media desk code.', again, unread);
 
-register({ path: 'inbox', label: 'Media Inbox', icon: '📧', async render(main, parts) {
+register({ path: 'inbox', label: 'Media Inbox', icon: '', async render(main, parts) {
   const again = () => go(`/inbox${parts[0] ? `/${parts[0]}` : ''}`, true);
   if (!state.user.desk) { let n = 0; try { n = (await api('inbox?count=1', { quiet: true })).unread; } catch { /* */ } return locked(main, again, n); }
   try {

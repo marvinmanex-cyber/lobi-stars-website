@@ -48,7 +48,7 @@ export function reportHtml(r, match) {
   const when = match ? new Date(match.event_date).toLocaleString('en-GB', { timeZone: 'Africa/Lagos', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : r.day;
   return `<div style="font-family:Arial,sans-serif;color:#111827;max-width:720px;margin:0 auto">
     <div style="background:#07471A;color:#fff;padding:18px 20px;border-bottom:4px solid #FFC72C"><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#FFC72C">MatchDay Kitchen · Match-day food report</div>
-    <div style="font:700 24px Arial,sans-serif;margin-top:4px">${esc(match ? `${match.home_team} vs ${match.away_team}` : `Food report ${r.day}`)}</div><div style="font-size:14px;opacity:.9">${esc(when)}</div></div>
+    <div style="font:700 24px Arial,sans-serif;margin-top:4px">${esc(match ? `${match.home_team} VS ${match.away_team}` : `Food report ${r.day}`)}</div><div style="font-size:14px;opacity:.9">${esc(when)}</div></div>
     <table style="width:100%;border-collapse:separate;border-spacing:6px;margin:12px 0"><tr>${big(r.sales, 'food sales', '#0B7A2E')}${big(r.orders, 'paid orders', '#111827')}${big(r.average, 'average order', '#111827')}${big(r.late, 'late orders', '#C11A1F')}</tr></table>
     <p style="font-size:14px;margin:0 0 4px">${r.delivered} delivered${r.avgMinutes !== null ? `, on average in ${r.avgMinutes} minutes` : ''}. "Late" means delivered more than ${r.lateMinutes} minutes after payment (or after the kick-off or half-time it was ordered for). ${r.cancelled} cancelled or refunded. ${r.unpaid} placed but never paid.${r.notFinished ? ` <b>${r.notFinished} paid order${r.notFinished === 1 ? ' was' : 's were'} never marked delivered.</b>` : ''}</p>
     ${h('Top dishes')}${table(['Dish', 'Sold'], r.topDishes.map(d => [d.name, d.qty]))}
@@ -74,7 +74,7 @@ export async function sendReport(env, { match = undefined, by = 'Automatic', act
   const to = await reportEmails(env);
   if (!to.length) return { error: 'Nobody to send it to: add the email addresses first.' };
   if (!env.RESEND_API_KEY) return { error: 'Email is not set up on this website yet, so the report could not be sent.' };
-  await sendEmail(env, { to, subject: `Match-day food report: ${m ? `${m.home_team} vs ${m.away_team}` : data.day} (${data.sales}, ${data.orders} orders)`, html });
+  await sendEmail(env, { to, subject: `Match-day food report: ${m ? `${m.home_team} VS ${m.away_team}` : data.day} (${data.sales}, ${data.orders} orders)`, html });
   if (m) await putSetting(db, sentKey(m), nowIso(), by);
   await mkLog(db, actor || { kind: 'system', name: by, code: '' }, 'Sent the match-day food report', { kind: 'settings', details: to.join(', '), request });
   return { ok: true, to };

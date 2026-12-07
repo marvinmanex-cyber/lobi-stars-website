@@ -15,7 +15,7 @@ const PILL: Record<string, string> = { pending: 'submitted', info: 'returned', a
 const swatch = (c: any) => `<span class="mc-sw" aria-hidden="true"><i style="background:${esc(c.main)}"></i><i style="background:${esc(c.band)}"></i><i style="background:${esc(c.alert)}"></i></span>`;
 const fileUrl = (id: string | null) => (id ? `/api/media-file/${encodeURIComponent(id)}` : '');
 
-register({ path: 'accreditation', label: 'Accreditation', icon: '🎫', async render(main, parts) {
+register({ path: 'accreditation', label: 'Accreditation', icon: '', async render(main, parts) {
   if (parts[0] === 'contacts') { go('/press-list', true); return; }
   if (parts[0] && parts[1] === 'settings') return settingsScreen(main, parts[0]);
   if (parts[0] && parts[1] === 'review' && parts[2]) return reviewScreen(main, parts[0], parts[2]);
@@ -32,7 +32,7 @@ async function matchesScreen(main: HTMLElement) {
     <section class="mc-card"><div class="mc-scroll"><table class="mc-table"><thead><tr><th>Card</th><th>Match</th><th>Date</th><th>New</th><th>Approved</th><th>Status</th><th></th></tr></thead><tbody>
     ${d.matches.map((m: any) => { const o = open(m.id); return `<tr>
       <td>${swatch(m.colours)}<br /><small>${esc(m.theme)}</small></td>
-      <td><b>Lobi Stars FC vs ${esc(m.opponent)}</b><br /><small>${esc(m.competition)}${m.matchday ? ` · MD ${esc(m.matchday)}` : ''}</small>${m.approverSet ? '' : '<br /><small class="mc-warn-t">No approving officer yet</small>'}</td>
+      <td><b>Lobi Stars FC VS ${esc(m.opponent)}</b><br /><small>${esc(m.competition)}${m.matchday ? ` · MD ${esc(m.matchday)}` : ''}</small>${m.approverSet ? '' : '<br /><small class="mc-warn-t">No approving officer yet</small>'}</td>
       <td>${esc(m.day)}</td><td><span class="mc-pill submitted">${m.pending}</span></td><td><span class="mc-pill published">${m.approved}</span>${m.waiting ? `<br /><small>${m.waiting} not emailed</small>` : ''}</td>
       <td>${esc(m.status)}${o?.reopened ? '<br /><small>opened again</small>' : ''}</td>
       <td class="mc-acts"><a class="mc-btn mc-btn-blue mc-btn-sm" href="/media-centre/accreditation/${esc(m.id)}/" data-go="/accreditation/${esc(m.id)}">Applications</a> <a class="mc-btn mc-btn-o mc-btn-sm" href="/media-centre/accreditation/${esc(m.id)}/settings/" data-go="/accreditation/${esc(m.id)}/settings">Match settings</a>
@@ -60,7 +60,7 @@ async function applicationsScreen(main: HTMLElement, event: string) {
   const ms = s.settings, approverOk = !!(ms.approverName && ms.approverSignatureId);
   const toSend = d.requests.filter((r: any) => r.status === 'approved' && !r.emailSentAt).length;
   const roleZones = (role: string) => (d.roleInfo.find((x: any) => x.name === role) || d.roleInfo[0]).zones as number[];
-  main.innerHTML = `<div class="mc-page-head"><h1>Lobi Stars FC vs ${esc(ms.opponent)}</h1><a class="mc-btn mc-btn-o mc-btn-sm" href="/media-centre/accreditation/" data-go="/accreditation">← All matches</a></div>
+  main.innerHTML = `<div class="mc-page-head"><h1>Lobi Stars FC VS ${esc(ms.opponent)}</h1><a class="mc-btn mc-btn-o mc-btn-sm" href="/media-centre/accreditation/" data-go="/accreditation">← All matches</a></div>
     <p class="mc-muted">${esc(s.match.day)} · ${esc(ms.kickoff)} · ${esc(ms.venue)} · ${swatch(ms.colours)} ${esc(s.themes[ms.theme].name)}</p>
     ${approverOk ? '' : `<div class="mc-banner-warn"><b>No approving officer for this match.</b> Add the name, title and signature in <a href="/media-centre/accreditation/${esc(event)}/settings/" data-go="/accreditation/${esc(event)}/settings">Match settings</a> before sending approval emails.</div>`}
     <div class="mc-acts" style="margin:0 0 12px"><button class="mc-btn mc-btn-blue" type="button" id="send" ${toSend && approverOk ? '' : 'disabled'}>Send approval emails (${toSend})</button>

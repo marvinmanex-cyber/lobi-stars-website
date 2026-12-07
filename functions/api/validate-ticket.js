@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }) {
   if (forMatch && forMatch.status === 'valid' && lagosDay(forMatch.event_date) !== lagosDay(Date.now())) {
     return Response.json({
       valid: false, code: 'wrong_match',
-      reason: `Wrong match: this ticket is for ${forMatch.home_team} v ${forMatch.away_team} on ${matchDate(forMatch.event_date)}`,
+      reason: `Wrong match: this ticket is for ${forMatch.home_team} VS ${forMatch.away_team} on ${matchDate(forMatch.event_date)}`,
     }, { status: 409 });
   }
 

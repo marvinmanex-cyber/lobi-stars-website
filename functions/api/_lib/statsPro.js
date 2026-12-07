@@ -218,7 +218,7 @@ export function autoSuspensions(snaps, { yellowBan = 5 } = {}) {
     const lobi = s.match.lobiHome ? 'home' : 'away';
     for (const e of s.events.filter(x => x.side === lobi && x.slug)) {
       let why = null;
-      if (e.type === 'red_card') why = `Red card v ${lobi === 'home' ? s.match.away : s.match.home}`;
+      if (e.type === 'red_card') why = `Red card VS ${lobi === 'home' ? s.match.away : s.match.home}`;
       if (e.type === 'yellow_card') { const n = (yellows.get(e.slug) || 0) + 1; yellows.set(e.slug, n); if (n % yellowBan === 0) why = `${n} yellow cards this season`; }
       if (why && i === snaps.length - 1) out.set(e.slug, { status: 'suspended', reason: why, auto: true, expectedReturn: 'after the next match' });
     }

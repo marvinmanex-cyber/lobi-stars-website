@@ -108,9 +108,9 @@ export function watchHtml(matches) {
   const upcoming = home.filter(m => ['scheduled', 'live', 'half-time'].includes(m.status)).slice(0, 6);
   const schedule = upcoming.length ? upcoming.map(m => `<div class="wv-item">
 <div class="wv-date"><b>${esc(day(m.event_date, { day: 'numeric' }))}</b><span>${esc(day(m.event_date, { month: 'short' }))}</span></div>
-<div><div class="wv-teams">${crestHtml(m.home_team, 32)}${esc(m.home_team)} vs ${esc(m.away_team)}${isLive(m) ? '<span class="wv-live">Live now</span>' : ''}</div>
+<div><div class="wv-teams">${crestHtml(m.home_team, 32)}${esc(m.home_team)} VS ${esc(m.away_team)}${isLive(m) ? '<span class="wv-live">Live now</span>' : ''}</div>
 <span class="wv-meta">${isLive(m) ? 'Streaming now' : `${esc(day(m.event_date, { weekday: 'long' }))} · Live from kick-off, ${esc(fmtTime(m.event_date))}`}</span></div>
-<div class="wv-acts"><a class="btn-p" href="/matches/${esc(m.slug)}/live#watch">${isLive(m) ? '▶ Watch live' : '▶ Watch'}</a><a class="btn-o" href="/commentary/">🎧 Listen</a></div>
+<div class="wv-acts"><a class="btn-p" href="/matches/${esc(m.slug)}/live#watch">${isLive(m) ? '▶ Watch live' : '▶ Watch'}</a><a class="btn-o" href="/commentary/">Listen</a></div>
 </div>`).join('') : '<p class="wv-empty">Fixtures for the next round will be announced soon.</p>';
   const finished = home.filter(m => m.status === 'full-time' && hasScore(m)).reverse();
   const f = finished[0];
@@ -161,7 +161,7 @@ export function nextFixtureHtml(matches, now = Date.now()) {
   const acts = [`<a class="btn-o" href="/matches/${esc(m.slug)}/">Match Centre</a>`];
   if (home && !live) acts.unshift(`<a class="btn-p" href="/tickets?event=${encodeURIComponent(m.id)}">Buy Tickets</a>`);
   if (home && live) acts.unshift(`<a class="btn-p" href="/matches/${esc(m.slug)}/live/">● Matchday Live</a>`);
-  return `<div class="anx"><div><span class="anx-k">${live ? 'Live now' : 'Next match'}</span><strong>${esc(m.home_team)} vs ${esc(m.away_team)}</strong>`
+  return `<div class="anx"><div><span class="anx-k">${live ? 'Live now' : 'Next match'}</span><strong>${esc(m.home_team)} VS ${esc(m.away_team)}</strong>`
     + `<span class="anx-meta">${esc(fmtDate(m.event_date, true))} · ${esc(fmtTime(m.event_date))} · ${esc(m.venue)}</span></div>`
     + `<div class="anx-acts">${acts.join('')}</div></div>`;
 }

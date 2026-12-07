@@ -23,7 +23,7 @@ export async function onRequestGet({ request, env }) {
     const e = rows[0];
     if (!url.searchParams.has('ics') && !/iPhone|iPad|iPod|Macintosh/.test(request.headers.get('user-agent') || '')) {
       const start = Date.parse(e.event_date);
-      const q = new URLSearchParams({ action: 'TEMPLATE', text: `${e.home_team} vs ${e.away_team}`, dates: `${stamp(start)}/${stamp(start + 2 * 3600e3)}`,
+      const q = new URLSearchParams({ action: 'TEMPLATE', text: `${e.home_team} VS ${e.away_team}`, dates: `${stamp(start)}/${stamp(start + 2 * 3600e3)}`,
         details: `${e.competition}. Kick-off times are Nigerian time. Match Centre: ${origin}/matches/${matchSlug(e)}/`, location: e.venue || '', ctz: 'Africa/Lagos' });
       return new Response(null, { status: 302, headers: { Location: `https://calendar.google.com/calendar/render?${q}`, 'Cache-Control': 'no-store' } });
     }
@@ -45,7 +45,7 @@ export async function onRequestGet({ request, env }) {
       `DTSTAMP:${now}`,
       `DTSTART:${stamp(start)}`,
       `DTEND:${stamp(end)}`,
-      `SUMMARY:${esc(`${e.home_team} vs ${e.away_team}${score}`)}`,
+      `SUMMARY:${esc(`${e.home_team} VS ${e.away_team}${score}`)}`,
       `LOCATION:${esc(e.venue)}`,
       `DESCRIPTION:${esc(`${e.competition}. Match Centre: ${origin}/matches/${matchSlug(e)}/`)}`,
       `URL:${origin}/matches/${matchSlug(e)}/`,

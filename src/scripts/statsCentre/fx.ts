@@ -11,4 +11,4 @@ export function fx(home: unknown, away: unknown, mid = 'VS', extra = '') {
 /** One club's name on one line (opponent columns, head-to-head and similar). */
 export const club = (name: unknown) => `<span class="sx-club sx-club1">${e(name)}</span>`;
 /** Plain text (for drop-down options, file names and shared messages, where no layout is possible). */
-export const fxText = (home: unknown, away: unknown) => `${String(home ?? '')} vs ${String(away ?? '')}`;
+export const fxText = (home: unknown, away: unknown) => `${String(home ?? '')} VS ${String(away ?? '')}`;

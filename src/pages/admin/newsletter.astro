@@ -17,10 +17,10 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     <p class="nl-banner" id="banner" hidden></p>
     <section class="nl-stats" id="stats" aria-label="Subscribers"></section>
     <div class="nl-tabs" role="tablist">
-      <button type="button" role="tab" data-tab="issues" aria-selected="true">✉️ Newsletters</button>
-      <button type="button" role="tab" data-tab="sponsors" aria-selected="false">🤝 Sponsor adverts</button>
-      <button type="button" role="tab" data-tab="settings" aria-selected="false">🎨 Template &amp; settings</button>
-      <button type="button" role="tab" data-tab="subs" aria-selected="false">👥 Subscribers</button>
+      <button type="button" role="tab" data-tab="issues" aria-selected="true">Newsletters</button>
+      <button type="button" role="tab" data-tab="sponsors" aria-selected="false">Sponsor adverts</button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false">Template &amp; settings</button>
+      <button type="button" role="tab" data-tab="subs" aria-selected="false">Subscribers</button>
     </div>
     <p class="nl-msg" id="msg" role="status" aria-live="polite" hidden></p>
 
@@ -88,10 +88,10 @@ import AdminNav from '../../components/admin/AdminNav.astro';
           </div>
         </div>
         <div class="nl-actions" id="actions">
-          <button type="button" class="btn-p" id="save">💾 Save draft</button>
+          <button type="button" class="btn-p" id="save">Save draft</button>
           <span class="nl-test"><input type="email" id="testTo" placeholder="your@email.com" aria-label="Send a test to" /><button type="button" class="btn-o" id="sendTest">Send test</button></span>
-          <button type="button" class="btn-p nl-send" id="sendAll">📨 Send to subscribers</button>
-          <span class="nl-sched"><label for="schedAt">or send on</label><input type="datetime-local" id="schedAt" /><button type="button" class="btn-o" id="schedule">🕒 Schedule</button></span>
+          <button type="button" class="btn-p nl-send" id="sendAll">Send to subscribers</button>
+          <span class="nl-sched"><label for="schedAt">or send on</label><input type="datetime-local" id="schedAt" /><button type="button" class="btn-o" id="schedule">Schedule</button></span>
           <p class="nl-sched-info" id="schedInfo" hidden><span id="schedText"></span> <button type="button" class="btn-o" id="unschedule">Cancel schedule</button></p>
         </div>
         <div class="panel nl-report" id="report" hidden></div>
@@ -316,8 +316,8 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     ].map(([n, l]) => `<div class="nl-stat"><b>${Number(n || 0).toLocaleString('en-NG')}</b><span>${l}</span></div>`).join('');
     const bn = $('banner');
     bn.hidden = data.emailReady;
-    bn.innerHTML = data.testMode ? '🧪 <b>Test mode:</b> the email service is not connected on this copy of the site, so sending only records who would receive it.'
-      : '⚠️ <b>Newsletters can be written and previewed, but not sent yet:</b> the email service (Resend) still needs to be set up. See the staff guide, section 24.';
+    bn.innerHTML = data.testMode ? '<b>Test mode:</b> the email service is not connected on this copy of the site, so sending only records who would receive it.'
+      : '<b>Newsletters can be written and previewed, but not sent yet:</b> the email service (Resend) still needs to be set up. See the staff guide, section 24.';
     drawIssues(); drawSponsors(); drawSubs(); fillSettings();
   }
   function drawIssues() {
@@ -328,7 +328,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       <td>${i.status === 'scheduled' ? 'Goes out ' + esc(day(i.scheduled_at)) + '<br><span class="muted">scheduled by ' + esc(i.scheduled_by || '') + '</span>' : i.status === 'draft' ? '–' : esc(day(i.sent_at)) + '<br><span class="muted">' + i.sent_count + ' emails' + (i.failed_count ? ', ' + i.failed_count + ' failed' : '') + '</span>'}</td>
       <td>${i.clicks || 0}</td>
       <td><div class="nl-row-acts"><button type="button" data-open="${esc(i.id)}">${editable(i.status) ? 'Edit' : 'Open'}</button>${i.status === 'sent' ? `<a href="/newsletter/${esc(i.slug)}/" target="_blank" rel="noopener">Web version ↗</a>` : ''}<button type="button" data-dup="${esc(i.id)}">Duplicate</button><button type="button" data-del="${esc(i.id)}">Delete</button></div></td>
-    </tr>`).join('')}</tbody></table>` : '<div class="empty-state"><b>✉️</b>No newsletters yet. Press <b>New newsletter</b> to write the first one.</div>';
+    </tr>`).join('')}</tbody></table>` : '<div class="empty-state">No newsletters yet. Press <b>New newsletter</b> to write the first one.</div>';
   }
   $('issues').addEventListener('click', async e => {
     const o = e.target.closest('[data-open]'), d = e.target.closest('[data-dup]'), x = e.target.closest('[data-del]');
@@ -344,7 +344,7 @@ import AdminNav from '../../components/admin/AdminNav.astro';
   const audMode = () => (F().audience_mode.value === 'some' ? 'some' : 'all');
   const audienceSize = () => (audMode() === 'some' ? aud.size : data.counts.recipients);
   function sendLabel() {
-    $('sendAll').textContent = audMode() === 'some' ? '📨 Send now to ' + aud.size.toLocaleString('en-NG') + ' selected' : '📨 Send now to ' + data.counts.recipients.toLocaleString('en-NG') + ' subscribers';
+    $('sendAll').textContent = audMode() === 'some' ? 'Send now to ' + aud.size.toLocaleString('en-NG') + ' selected' : 'Send now to ' + data.counts.recipients.toLocaleString('en-NG') + ' subscribers';
   }
   function drawAudience() {
     $('audAll').textContent = '(' + data.counts.recipients.toLocaleString('en-NG') + ')';
@@ -440,10 +440,10 @@ import AdminNav from '../../components/admin/AdminNav.astro';
     const row = data.issues.find(x => x.id === issue.id) || {};
     const schedAt = issue.scheduled_at || row.scheduled_at;
     $('schedInfo').hidden = issue.status !== 'scheduled';
-    $('schedText').textContent = issue.status === 'scheduled' ? '🕒 Scheduled: goes out automatically on ' + day(schedAt) + ' (Nigerian time). You can still edit it until then; press Save draft after changes.' : '';
+    $('schedText').textContent = issue.status === 'scheduled' ? 'Scheduled: goes out automatically on ' + day(schedAt) + ' (Nigerian time). You can still edit it until then; press Save draft after changes.' : '';
     $('schedAt').value = toLocalInput(issue.status === 'scheduled' && schedAt ? Date.parse(schedAt) : nextWednesday());
     $('schedAt').min = toLocalInput(Date.now() + 5 * 60000);
-    $('schedule').textContent = issue.status === 'scheduled' ? '🕒 Change time' : '🕒 Schedule';
+    $('schedule').textContent = issue.status === 'scheduled' ? 'Change time' : 'Schedule';
     report(issue);
     refreshPreview(true);
     window.scrollTo(0, 0);
@@ -604,13 +604,13 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       <h3>${esc(x.name)}</h3>
       ${x.headline ? `<p><b>${esc(x.headline)}</b></p>` : ''}
       ${x.text ? `<p>${esc(x.text)}</p>` : ''}
-      ${x.offer ? `<p>🏷️ ${esc(x.offer)}</p>` : ''}
-      ${x.address || x.phone || x.email ? `<p>📍 ${esc([x.address, x.phone, x.email].filter(Boolean).join(' · '))}</p>` : ''}
+      ${x.offer ? `<p>${esc(x.offer)}</p>` : ''}
+      ${x.address || x.phone || x.email ? `<p>${esc([x.address, x.phone, x.email].filter(Boolean).join(' · '))}</p>` : ''}
       ${x.featured ? '<p><span class="badge win">★ Featured advert</span></p>' : ''}
-      <p>${x.link ? `🔗 <a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link.replace(/^https?:\/\//, ''))}</a>` : '<span class="muted">No website link</span>'}</p>
+      <p>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link.replace(/^https?:\/\//, ''))}</a>` : '<span class="muted">No website link</span>'}</p>
       <p><span class="badge ${x.active ? 'ok' : 'closed'}">${x.active ? 'Active' : 'Switched off'}</span> · ${x.clicks || 0} clicks from newsletters</p>
       <div class="nl-row-acts"><button type="button" data-edit="${i}">Edit</button><button type="button" data-toggle="${i}">${x.active ? 'Switch off' : 'Switch on'}</button><button type="button" data-sup="${i}" aria-label="Move earlier">↑</button><button type="button" data-sdown="${i}" aria-label="Move later">↓</button><button type="button" data-sdel="${i}">Delete</button></div>
-    </article>`).join('') : '<div class="empty-state"><b>🤝</b>No sponsor adverts yet. Add one, or press <b>Import club partners</b> to start from the partners on the website.</div>';
+    </article>`).join('') : '<div class="empty-state">No sponsor adverts yet. Add one, or press <b>Import club partners</b> to start from the partners on the website.</div>';
   }
   function editSponsor(s) {
     const f = $('spForm').elements;

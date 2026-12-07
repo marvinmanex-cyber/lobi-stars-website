@@ -25,7 +25,7 @@ export function jsonLd(m) {
   const status = m.status === 'postponed' ? 'EventPostponed' : 'EventScheduled';
   const [locality, region] = splitVenue(m.venue).place.split(',').map(x => x.trim());
   return `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${m.home_team} vs ${m.away_team}`, sport: 'Soccer',
+    '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${m.home_team} VS ${m.away_team}`, sport: 'Soccer',
     startDate: lagosParts(m.event_date)?.iso, eventStatus: `https://schema.org/${status}`,
     location: { '@type': 'Place', name: m.venue, address: { '@type': 'PostalAddress', ...(locality ? { addressLocality: locality } : {}), ...(region ? { addressRegion: region } : {}), addressCountry: 'NG' } },
     homeTeam: { '@type': 'SportsTeam', name: m.home_team }, awayTeam: { '@type': 'SportsTeam', name: m.away_team },
@@ -42,8 +42,8 @@ function card(m, featured, previews = {}) {
   const acts = [ticketHtml(m, home), `<a class="lg-btn" href="/matches/${esc(slug)}/">Match Centre</a>`];
   if (preview) acts.push(`<a class="lg-btn" href="/news/${esc(preview)}/">Match preview</a>`);
   if (!postponed) acts.push(`<a class="lg-btn" href="/api/calendar?match=${encodeURIComponent(slug)}">Add to calendar</a>`);
-  acts.push(shareAction(`/matches/${slug}/`, `${m.home_team} vs ${m.away_team}`));
-  if (featured) acts.push(`<a class="lg-btn" href="/commentary/" data-track="commentary_click" data-track-label="${esc(slug)}" aria-label="Listen live to ${esc(m.home_team)} vs ${esc(m.away_team)} on Lobi Stars FC Live">Listen live</a>`);
+  acts.push(shareAction(`/matches/${slug}/`, `${m.home_team} VS ${m.away_team}`));
+  if (featured) acts.push(`<a class="lg-btn" href="/commentary/" data-track="commentary_click" data-track-label="${esc(slug)}" aria-label="Listen live to ${esc(m.home_team)} VS ${esc(m.away_team)} on Lobi Stars FC Live">Listen live</a>`);
   const side = n => ({ name: n, crest: TEAM_LOGOS[n] || null, isLobi: isLobi(n) });
   return fixtureCardHtml({
     tag: 'li', home: side(m.home_team), away: side(m.away_team), kickoff: m.event_date, venue: m.venue, status: m.status,

@@ -14,7 +14,7 @@ export async function onRequestGet(ctx) {
 const PERIOD = { '1H': 'First half', '2H': 'Second half', ET1: 'Extra time', ET2: 'Extra time, second half', PEN: 'Penalties' };
 const LABEL = { goal: 'Goal', shot: 'Shot', corner: 'Corner', foul_committed: 'Foul', yellow_card: 'Yellow card', red_card: 'Red card', offside: 'Offside', substitution: 'Substitution', injury: 'Injury', gk_save: 'Save', penalty: 'Penalty', var_decision: 'VAR' };
 const TIMELINE_TYPES = new Set(['goal', 'yellow_card', 'red_card', 'substitution', 'var_decision']);
-const icon = e => (e.type === 'goal' ? '⚽' : e.type === 'yellow_card' ? '🟨' : e.type === 'red_card' ? '🟥' : e.type === 'substitution' ? '🔁' : '📺');
+const icon = e => (e.type === 'goal' ? '●' : e.type === 'yellow_card' ? '<span style="color:#EAB308">▮</span>' : e.type === 'red_card' ? '<span style="color:#DC2626">▮</span>' : e.type === 'substitution' ? '⇄' : '•');
 
 async function page({ request, env, params }) {
   const url = new URL(request.url);
@@ -63,7 +63,7 @@ async function page({ request, env, params }) {
 
   // Line-ups
   if (lineups.length) {
-    const list = (side, starter) => lineups.filter(l => l.side === side && l.starter === starter).map(l => `<li><span>${esc(l.number ?? '')}</span>${player(l.slug, l.name)}${l.motm ? ' ⭐' : ''}</li>`).join('');
+    const list = (side, starter) => lineups.filter(l => l.side === side && l.starter === starter).map(l => `<li><span>${esc(l.number ?? '')}</span>${player(l.slug, l.name)}${l.motm ? ' <small>(MOTM)</small>' : ''}</li>`).join('');
     html += `<h2 class="sxm-h2">Line-ups</h2><div class="sxm-lu">` + ['home', 'away'].map(side => `<section><h3>${esc(name(side))}${(side === 'home' ? m.formationHome : m.formationAway) ? ` <small>(${esc(side === 'home' ? m.formationHome : m.formationAway)})</small>` : ''}</h3>
       <ol>${list(side, true) || '<li>Not recorded</li>'}</ol>${list(side, false) ? `<p class="sxm-meta" style="text-align:left">Substitutes</p><ol>${list(side, false)}</ol>` : ''}</section>`).join('') + '</div>';
   }
@@ -72,7 +72,7 @@ async function page({ request, env, params }) {
   const ps = derived.players.filter(p => p.side === lobiSide && p.slug && p.played);
   if (ps.length) {
     html += `<h2 class="sxm-h2">Lobi Stars players</h2><div class="sxm-scroll"><table class="sxm-t"><thead><tr><th>Player</th><th class="n">Min</th><th class="n">Goals</th><th class="n">Assists</th><th class="n">Shots</th><th class="n">On target</th><th class="n">Cards</th></tr></thead><tbody>`
-      + ps.map(p => `<tr><td>${player(p.slug, p.name)}${p.starter ? '' : ' <small>(sub)</small>'}</td><td class="n">${p.minutes}</td><td class="n">${p.goals}</td><td class="n">${p.assists}</td><td class="n">${p.shots}</td><td class="n">${p.shotsOnTarget}</td><td class="n">${p.red ? '🟥' : p.yellow ? '🟨' : ''}</td></tr>`).join('')
+      + ps.map(p => `<tr><td>${player(p.slug, p.name)}${p.starter ? '' : ' <small>(sub)</small>'}</td><td class="n">${p.minutes}</td><td class="n">${p.goals}</td><td class="n">${p.assists}</td><td class="n">${p.shots}</td><td class="n">${p.shotsOnTarget}</td><td class="n">${p.red ? '' : p.yellow ? '' : ''}</td></tr>`).join('')
       + '</tbody></table></div>';
   }
   if (m.report) html += `<h2 class="sxm-h2">Report</h2><div class="sxm-report">${esc(m.report)}</div>`;

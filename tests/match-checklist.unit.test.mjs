@@ -90,7 +90,7 @@ test('the daily email: overdue / today / next 3 days, MATCH DAY subject, absolut
   const s = digestSections(tasks, now);
   assert.deepEqual([s.overdue, s.today, s.soon].map(x => x.map(t => t.id)), [[11], [12], [13]]);
   const subject = digestSubject(c, 3, now);
-  assert.match(subject, /^MATCH DAY: \[3 outstanding\] Match checklist: Lobi Stars vs Bichi First — /);
+  assert.match(subject, /^MATCH DAY: \[3 outstanding\] Match checklist: Lobi Stars VS Bichi First — /);
   assert.doesNotMatch(digestSubject(c, 3, now - DAY), /MATCH DAY/);
   const { html } = digestEmail([{ checklist: c, sections: s }], { base: BASE, subject, brokenLinks: ['x (page not found)'] });
   assert.ok(html.includes(`href="${goLink(BASE, 11)}"`), 'internal task: absolute go link');

@@ -129,12 +129,12 @@ import AdminNav from '../../components/admin/AdminNav.astro';
       $('list').innerHTML = staff.length ? '<div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Role email</th><th>Two-step login</th><th>Last login</th><th>Status</th><th></th></tr></thead><tbody>' +
         staff.map(s => `<tr class="${s.status === 'disabled' ? 'inactive' : ''}" data-id="${esc(s.id)}"><td><strong>${esc(s.name)}</strong><br><small>${esc(s.email)}</small></td>` +
           `<td>${roleSel(s)}${s.access_until ? `<br><small>Access until ${esc(day(new Date(s.access_until).toISOString()))}</small>` : ''}</td><td>${s.role_email ? esc(s.role_email) : '<small>—</small>'}</td>` +
-          `<td>${s.totp_enabled ? '<span class="tag ok">🔐 On</span>' : s.status === 'pending' ? '<small>After the invite</small>' : '<span class="tag bad">Off</span>'}</td>` +
-          `<td>${s.last_login_at ? esc(day(s.last_login_at)) : '<small>Never</small>'}${s.signed_in ? `<br><small>Signed in on ${s.signed_in} device${s.signed_in === 1 ? '' : 's'}</small>` : ''}${s.locked_until ? '<br><strong>🔒 Locked</strong>' : ''}</td>` +
+          `<td>${s.totp_enabled ? '<span class="tag ok">On</span>' : s.status === 'pending' ? '<small>After the invite</small>' : '<span class="tag bad">Off</span>'}</td>` +
+          `<td>${s.last_login_at ? esc(day(s.last_login_at)) : '<small>Never</small>'}${s.signed_in ? `<br><small>Signed in on ${s.signed_in} device${s.signed_in === 1 ? '' : 's'}</small>` : ''}${s.locked_until ? '<br><strong>Locked</strong>' : ''}</td>` +
           `<td>${STATUS[s.status]}${s.status === 'pending' ? `<br><small>${s.inviteExpired ? 'Invite expired' : 'Invite sent'}${s.invited_by ? ' by ' + esc(s.invited_by) : ''}</small>` : ''}` +
           `${s.status === 'disabled' ? `<br><small>${esc(day(s.disabled_at))}${s.disabled_by ? ' by ' + esc(s.disabled_by) : ''}${s.disabled_reason ? ': ' + esc(s.disabled_reason) : ''}</small>` : ''}</td>` +
           `<td>${actions(s)}</td></tr>`).join('') +
-        '</tbody></table></div>' : '<div class="empty-state"><b>🧑‍💼</b><p>No staff accounts yet. Invite the first one above.</p></div>';
+        '</tbody></table></div>' : '<div class="empty-state"><p>No staff accounts yet. Invite the first one above.</p></div>';
       // Monthly access review.
       const R = data.review;
       $('reviewInfo').textContent = R.lastSent ? `Last review email: ${R.lastSent}.` : 'No review email sent yet (the first goes out on the 1st of next month).';

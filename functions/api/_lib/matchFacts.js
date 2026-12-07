@@ -67,7 +67,7 @@ export async function matchFactsHtml(env, event, { ticket = null, slug = '' } = 
   if (/lobi stars/i.test(event.home_team || '') && slug) links.unshift(`<a href="/matches/${esc(slug)}/live/">Matchday Live</a>`);
 
   return `<section class="wrap mfacts" aria-labelledby="mfacts-h">
-<h2 id="mfacts-h">Match facts: ${esc(event.home_team)} vs ${esc(event.away_team)}</h2>
+<h2 id="mfacts-h">Match facts: ${esc(event.home_team)} VS ${esc(event.away_team)}</h2>
 <dl>${items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <p class="mfacts-links">${links.join(' · ')}</p>
 </section>

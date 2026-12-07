@@ -65,11 +65,11 @@ export function parseLine(raw) {
   let m;
   // "Home 2-1 Away", "Home 2 : 1 Away"
   if ((m = line.match(/^(.+?)\s+(\d{1,2})\s*[-–:]\s*(\d{1,2})\s+(.+)$/))) return pack(m[1], m[4], m[2], m[3]);
-  // "Home vs Away 2-1", "Home v Away: 2-1"
+  // "Home VS Away 2-1", "Home VS Away: 2-1"
   if ((m = line.match(/^(.+?)\s+(?:vs?\.?|versus)\s+(.+?)\s*[:,\-–]?\s+(\d{1,2})\s*[-–:]\s*(\d{1,2})$/i))) return pack(m[1], m[2], m[3], m[4]);
   // "Home 2 Away 1", "Home 2, Away 1"
   if ((m = line.match(/^(.+?)\s+(\d{1,2})\s*,?\s+(.+?)\s+(\d{1,2})$/))) return pack(m[1], m[3], m[2], m[4]);
-  // "Home vs Away postponed" (no score)
+  // "Home VS Away postponed" (no score)
   if (status === 'POSTPONED' && (m = line.match(/^(.+?)\s+(?:vs?\.?|versus|-)\s+(.+)$/i))) return pack(m[1], m[2], null, null);
   return null;
   function pack(h, a, hg, ag) {
@@ -198,7 +198,7 @@ export async function ingestMessage(env, { channel, from = '', fromName = '', ph
   if (status === 'needs_review') {
     await scoreAlert(env, { key: `msg:${msg.id}`, subject: 'A score message needs checking', link: '/admin/scores/messages/', lines: [
       `A ${CHANNELS[channel].toLowerCase()} from ${sender.label} could not be accepted automatically.`,
-      error || reports.filter(r => r.needsReview || r.error).map(r => `${r.home} v ${r.away}: ${r.reason || r.error}`).join(' · '),
+      error || reports.filter(r => r.needsReview || r.error).map(r => `${r.home} VS ${r.away}: ${r.reason || r.error}`).join(' · '),
       'Please open Matchday › Score Messages and approve or reject it. Nothing counts until you do.'] });
   }
   return { ok: true, messageId: msg.id, reports, status, method, sender: sender.label, known: sender.known, error };

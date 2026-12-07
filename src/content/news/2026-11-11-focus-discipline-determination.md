@@ -1,5 +1,5 @@
 ---
-title: "FOCUS. DISCIPLINE. DETERMINATION. 🔵🔴"
+title: "FOCUS. DISCIPLINE. DETERMINATION."
 summary: "Final Preparation ahead of Saturday"
 category: "First Team News"
 newsTab: "Team News"
@@ -15,8 +15,8 @@ gallery: [{"src":"/images/news/mc/f_un67wrpt3xpf.webp","caption":null},{"src":"/
 mcId: "new_Djv6kpKJL5wy"
 ---
 
-<p>The work continues as Lobi Stars FC intensify preparations ahead of our Match Day 2 encounter against Kada Warriors FC.</p><p>Every training session is another opportunity to sharpen our tactics, build teamwork and strengthen our resolve.</p><p>The mission remains clear: keep working, stay focused and fight for the badge.</p><p>📍 Next Match: Kada Warriors FC vs Lobi Stars FC<br>
-📅 Saturday, 14th November 2026<br>
-⏰ 4:00 PM<br>
-🏟️ Nasara Stadium, Kofar Doka, Zaria.</p><p><strong>One mission. One family. One badge.</strong></p><p>
-</p><p><strong>GLORY TO GLORY!</strong> 🔵🔴</p>
+<p>The work continues as Lobi Stars FC intensify preparations ahead of our Match Day 2 encounter against Kada Warriors FC.</p><p>Every training session is another opportunity to sharpen our tactics, build teamwork and strengthen our resolve.</p><p>The mission remains clear: keep working, stay focused and fight for the badge.</p><p>Next Match: Kada Warriors FC VS Lobi Stars FC<br>
+Saturday, 14th November 2026<br>
+4:00 PM<br>
+Nasara Stadium, Kofar Doka, Zaria.</p><p><strong>One mission. One family. One badge.</strong></p><p>
+</p><p><strong>GLORY TO GLORY!</strong></p>
