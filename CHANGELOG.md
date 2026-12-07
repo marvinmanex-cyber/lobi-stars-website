@@ -8,6 +8,35 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: 10-part quality round (speed, accessibility, buttons, trust, SEO)
+
+- **Hero buttons follow the fixtures** (Nigerian time): before a home match with tickets on sale, *Buy Tickets*
+  is the red button, next to "Next match: Sun 13 Dec" or "Match today: kick-off 4PM". During a match: "Live now:
+  follow the match". After the final whistle the same day: *Club Shop* first and "Full time: see result".
+- **Faster pages:** phones no longer download the hero photo twice; club crests in the table and match cards use
+  small 5 KB copies (were 12-20 KB); the hero slideshow stops for visitors who ask for less motion or use data saver.
+  Homepage news shows 6 stories (was 12).
+- **/tickets:** the "Next home match" card appears at once (no grey placeholder). A "Secure payment by Paystack"
+  line and a *Refunds & returns* link sit under the Pay button.
+- **Newsletter forms:** no "Confirm email"; phone number optional (a typed number must still be a Nigerian mobile).
+- **Accessibility:** low-contrast text fixed on /tickets, news stories and /squad; a gold keyboard-focus ring on
+  every link and button; the hero slideshow pauses on hover and keyboard focus; on touch screens buttons and links
+  are at least 44px tall. Automatic check (axe): no problems on the main pages.
+- **Footer:** stadium address, email, phone and WhatsApp (from Site Settings), and a *Refunds & Returns* link.
+- **New page /refunds** (marked DRAFT and hidden from Google until the club confirms the full rules).
+- **Headlines:** emojis are removed when a story is saved (the Media Centre warns while typing).
+- **Shop:** Product details for Google (price only where an item has one); secure-payment line.
+- **Nudges (optional):** CMS › Site Settings › *Ticket and WhatsApp nudges*: a short ticket line (homepage + Tickets
+  page) and a WhatsApp line (Stay connected). Empty = hidden. Only write what is true.
+- **Analytics** (only after a fan presses Accept): clicks on Buy Tickets, Shop, Order Food and Become a Member are
+  counted, with where on the site they were. They show in Admin › Analytics.
+- **Add to calendar** file is now named after the match (e.g. 2026-12-13-lobi-stars-fc-vs-abs-fc.ics).
+- **404 page** links to Tickets and Shop too. **Link checker:** `npm run check:links` (live site: no broken links).
+- **Design:** one tokens file for colours, fonts, spacing, corners and shadows (src/styles/tokens.css) and a short
+  brand guide (BRAND.md).
+
+---
+
 ## 2026-12-07: tidier homepage, menu, pictures, faster pages, smaller phone cookie bar
 
 - **Homepage order (10 sections):** hero and match card, upcoming matches, latest news,

@@ -45,3 +45,11 @@ export function displayTitle(str) {
     return out;
   });
 }
+
+// Headlines never carry emojis (Dec 2026 content guideline): "🔥 LOBI STARS WIN ⚽" -> "LOBI STARS WIN".
+// Removes pictographs, flags, keycaps, skin tones and the joiners between them, then tidies spaces.
+const EMOJI = /(?:(?![©®™])\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F3FB}-\u{1F3FF}‍️⃣])/gu;
+export function headlineText(str) {
+  if (str == null) return str;
+  return cleanText(String(str).replace(EMOJI, ' '));
+}

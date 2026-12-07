@@ -92,7 +92,9 @@ async function editor(main: HTMLElement, id: string) {
   });
   const counts = () => {
     const n = $('#headline').value.length, s = $('#summary').value.length, w = plainText($('#body').innerHTML).split(/\s+/).filter(Boolean).length;
-    $('#hlCount').textContent = `${n} characters${n > 70 ? ' · over 70: it may be cut short in Google and on phones' : ''}`; $('#hlCount').classList.toggle('warn', n > 70);
+    // Emojis are taken out of headlines when the story is saved (content guideline, Dec 2026): say so while typing.
+    const emoji = /(?![©®™])\p{Extended_Pictographic}/u.test($('#headline').value);
+    $('#hlCount').textContent = `${n} characters${n > 70 ? ' · over 70: it may be cut short in Google and on phones' : ''}${emoji ? ' · emojis are removed from headlines when saved' : ''}`; $('#hlCount').classList.toggle('warn', n > 70 || emoji);
     $('#smCount').textContent = `${s} / 320`;
     $('#wc').textContent = `${w} words · about ${Math.max(1, Math.round(w / 220))} min read`;
     mentions();

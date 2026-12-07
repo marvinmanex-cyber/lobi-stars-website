@@ -180,6 +180,12 @@ collections:
           - {label: "Link address (optional)", name: "url", widget: "string", required: false, hint: "e.g. /tickets/ or a full https:// address"}
           - {label: "Show from (optional, Nigerian time)", name: "start", widget: "datetime", required: false, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm"}
           - {label: "Show until (optional, Nigerian time)", name: "end", widget: "datetime", required: false, format: "YYYY-MM-DDTHH:mm", date_format: "DD/MM/YYYY", time_format: "HH:mm"}
+      - name: "nudges"
+        label: "Ticket and WhatsApp nudges (short lines on the homepage and Tickets page)"
+        file: "src/data/nudges.json"
+        fields:
+          - {label: "Ticket line (optional)", name: "ticketsNote", widget: "string", required: false, hint: "Shown under the homepage buttons and at the top of the Tickets page, e.g. Limited tickets left in the East Stand. Leave empty to hide. Only write it when it is true."}
+          - {label: "WhatsApp line (optional)", name: "whatsappNote", widget: "string", required: false, hint: "Shown on the WhatsApp channel card, e.g. Join 1,000+ fans on WhatsApp. Use the real follower number. Leave empty to hide."}
       - name: "hospitality"
         label: "Hospitality packages"
         file: "src/data/hospitality.json"

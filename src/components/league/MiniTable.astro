@@ -1,4 +1,5 @@
 ---
+import { CREST_THUMBS } from "../../../functions/api/_lib/crestThumbs.js";
 // A small league table (Pos, Club, P, GD, Pts) with Lobi Stars highlighted,
 // loaded from /api/league/table (the same data as /table: only confirmed,
 // verified or official results). Used on the homepage and Matchday Live.
@@ -25,8 +26,10 @@
   .mtb :global(.mtb-msg) { margin: 0; color: var(--lt); }
 </style>
 
-<script is:inline>
+<script is:inline define:vars={{ crestThumbs: [...CREST_THUMBS] }}>
 (function () {
+  // 96px crest copies (scripts/make-crest-thumbs.mjs): the crests here are only 22px.
+  var small = function (src) { var b = String(src || '').replace(/.(png|jpe?g|webp)$/i, ''); return crestThumbs.indexOf(b) >= 0 ? b + '-96.webp' : src; };
   document.querySelectorAll('[data-mini-table]').forEach(function (box) {
     var body = box.querySelector('[data-body]');
     // Already built by the server (homepage): nothing to load, nothing moves.
@@ -37,7 +40,7 @@
       var thead = el('thead', {}, el('tr', {}, el('th', { scope: 'col', text: 'Pos' }), el('th', { scope: 'col', text: 'Club' }), el('th', { scope: 'col', text: 'P' }), el('th', { scope: 'col', text: 'GD' }), el('th', { scope: 'col', text: 'Pts' })));
       var tbody = el('tbody');
       t.rows.forEach(function (r) {
-        tbody.append(el('tr', { class: r.team.isLobi ? 'is-lobi' : '' }, el('td', { text: String(r.pos) }), el('th', { scope: 'row' }, el('img', { class: 'club-logo', src: r.team.crest, alt: '', width: 22, height: 22, loading: 'lazy' }), r.team.shortName),
+        tbody.append(el('tr', { class: r.team.isLobi ? 'is-lobi' : '' }, el('td', { text: String(r.pos) }), el('th', { scope: 'row' }, el('img', { class: 'club-logo', src: small(r.team.crest), alt: '', width: 22, height: 22, loading: 'lazy' }), r.team.shortName),
           el('td', { text: String(r.played) }), el('td', { text: sign(r.gd) }), el('td', {}, el('b', { text: String(r.points) }))));
       });
       body.replaceChildren(el('table', {}, el('caption', { text: t.preSeason ? 'Before the first match' : t.live ? 'Live table: matches in play count as they stand' : 'After Matchday ' + t.matchday }), thead, tbody));

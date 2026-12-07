@@ -6,6 +6,7 @@
 // year); the full ISO time with its offset stays in <time datetime> and JSON-LD.
 
 import { logoFile } from './logoFiles.js';
+import { smallCrest } from './crestThumbs.js';
 
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -55,7 +56,7 @@ export function crestHtml(name, src, size, colour) {
   const box = `--logo-h:${size}px`;
   const c = /^#[0-9a-f]{6}$/i.test(colour || '') ? `;--logo-c:${colour}` : '';
   if (!src) return `<span class="club-logo club-logo--mono fx-crest fx-crest--mono" style="${box}${c}" aria-hidden="true">${esc(initials(name))}</span>`;
-  return `<img class="club-logo fx-crest" src="${esc(logoFile(src))}" alt="${esc(name)} crest" width="${size}" height="${size}" loading="lazy" decoding="async" style="${box}">`;
+  return `<img class="club-logo fx-crest" src="${esc(size <= 48 ? smallCrest(logoFile(src)) : logoFile(src))}" alt="${esc(name)} crest" width="${size}" height="${size}" loading="lazy" decoding="async" style="${box}">`;
 }
 
 /**

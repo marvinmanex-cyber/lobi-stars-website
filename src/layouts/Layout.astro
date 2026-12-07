@@ -1,4 +1,5 @@
 ---
+import "../styles/tokens.css"; // brand colours, fonts, spacing, corners, shadows (one file)
 import PageBack from '../components/PageBack.astro';
 import HeadMeta from '../components/HeadMeta.astro';
 import InstallPrompt from '../components/InstallPrompt.astro';
@@ -161,22 +162,10 @@ const showShare = share && showBack && !noindex && !/^\/(admin|scan|fans|payment
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
   --header-h:72px; /* grows when the promo bar shows */
-  --red:#E31E24;--rd:#C11A1F;--rdp:#4D0B0D;
-  --gold:#9C6B0A;--gd:#7A540A;
-  --black:#FFFFFF;   /* page background */
-  --dark:#F7F8FA;    /* secondary / band background */
-  --d2:#FFFFFF;      /* card background */
-  --d3:#F1F3F5;      /* input / chip fill */
-  --d4:#E3E6EA;      /* hairline borders */
-  --white:#15181D;   /* primary text (ink) */
-  --lt:#5B6472;       /* secondary text */
-  /* Darker red/gold for text, so small text passes WCAG AA contrast on the
-     light grey section backgrounds too. Buttons keep the brand red. */
-  --red-text:#C11A1F;
-  --gold-text:#865C08;
+  /* Brand colours, fonts, spacing, corners and shadows: src/styles/tokens.css (one file, Dec 2026). */
 }
 html{scroll-behavior:smooth;}
-body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;}
 /* clip (not hidden) where supported: on iPhones overflow-x:hidden can turn the page into its own scroller, and then the
    bottom bar and other fixed bars scroll with the content. */
 @supports (overflow-x:clip){body{overflow-x:clip;}}
@@ -198,14 +187,27 @@ a{color:inherit;}
 .stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5vw,58px);line-height:.95;letter-spacing:1px;color:var(--white);margin-bottom:14px;font-weight:400;}
 .stitle .r{color: var(--red-text);}
 .divr{width:56px;height:3px;background:var(--red);margin:14px 0 34px;}
-.btn-p{background:var(--red);color:#fff;padding:13px 32px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:3px;transition:background .2s,transform .15s;display:inline-block;border:none;cursor:pointer;}
+/* The two button styles used site-wide: .btn-p (primary, filled red) and .btn-o (secondary, outline). */
+.btn-p{background:var(--brand-red);color:#fff;padding:13px 32px;text-decoration:none;font-family:var(--font-heading);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:var(--radius-btn);transition:background .2s,transform .15s;display:inline-block;border:none;cursor:pointer;}
 .btn-p:hover{background:var(--rd);transform:translateY(-2px);}
 .btn-p:disabled{opacity:.6;cursor:default;transform:none;}
-.btn-o{background:transparent;color:var(--white);padding:13px 32px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:3px;border:1.5px solid var(--d4);transition:border-color .2s,color .2s;display:inline-block;cursor:pointer;}
+.btn-o{background:transparent;color:var(--color-ink);padding:13px 32px;text-decoration:none;font-family:var(--font-heading);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:var(--radius-btn);border:1.5px solid var(--color-border);transition:border-color .2s,color .2s;display:inline-block;cursor:pointer;}
 .btn-o:hover{border-color:var(--red);color: var(--red-text);}
 .btn-p:focus-visible,.btn-o:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
-.card{background:var(--d2);border:1px solid var(--d4);border-radius:8px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;}
-.card:hover{transform:translateY(-4px);border-color:rgba(212,32,43,.35);box-shadow:0 16px 32px rgba(15,17,21,.08);}
+/* Keyboard focus everywhere (Dec 2026): a brand-gold ring with a thin dark edge, so it shows on light and dark
+   backgrounds. :where() keeps it weak, so a component's own focus style still wins. */
+/* Touch screens (Dec 2026): buttons at least 44px tall, and small text links get a bigger invisible tap area
+   (the ::after box) without moving anything on the page. */
+@media (pointer:coarse){
+  .btn-p,.btn-o{min-height:44px;line-height:18px;}
+  .ncar-all,.hp-more,.art-cat,.mc-crumb,.art-back,.nc-cat{position:relative;}
+  .ncar-all::after,.hp-more::after,.art-cat::after,.mc-crumb::after,.art-back::after,.nc-cat::after{content:'';position:absolute;inset:-14px -6px;}
+  .tk select{min-height:44px !important;}
+}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #FFC72C;outline-offset:2px;box-shadow:0 0 0 5px rgba(21,24,29,.9);}
+/* The standard card. */
+.card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-4px);border-color:rgba(212,32,43,.35);box-shadow:var(--shadow);}
 .muted{color:var(--lt);}
 .page-hero{padding:56px 5% 32px;}
 .page-content{padding:0 5% 48px;}

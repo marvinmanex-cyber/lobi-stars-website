@@ -6,6 +6,8 @@
 import { WHATSAPP_CHANNEL_URL, WHATSAPP_CHANNEL_SHOWN, WHATSAPP_ICON } from '../data/social';
 const url = WHATSAPP_CHANNEL_URL;
 const showWa = WHATSAPP_CHANNEL_SHOWN;
+import nudges from '../data/nudges.json'; // optional social-proof line (CMS: Site Settings)
+const waNote = (nudges.whatsappNote || '').trim();
 ---
 <section class="sc" aria-labelledby="sc-title">
   <div class="sc-inner">
@@ -18,6 +20,7 @@ const showWa = WHATSAPP_CHANNEL_SHOWN;
         <div class="sc-card sc-wa">
           <div class="sc-wa-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={WHATSAPP_ICON} /></svg></div>
           <h3>WhatsApp Channel</h3>
+          {waNote && <p class="sc-note">{waNote}</p>}
           <p>Match-day updates, team news, ticket releases and behind-the-scenes content on your phone. Free; your number stays private.</p>
           {url
             ? <a class="sc-wa-btn" href={url} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="channel-home">
@@ -35,9 +38,8 @@ const showWa = WHATSAPP_CHANNEL_SHOWN;
         <p>Club news, ticket releases and the next match, every week. <a href="/newsletter/">Newsletter options</a></p>
         <div class="sc-fields">
           <div><label class="sr-only" for="scName">Full name</label><input id="scName" name="fullName" placeholder="Full name" autocomplete="name" required maxlength="100" /></div>
-          <div><label class="sr-only" for="scPhone">Phone number</label><input id="scPhone" name="phone" type="tel" inputmode="tel" placeholder="Phone (e.g. 0803 123 4567)" autocomplete="tel" required /></div>
           <div><label class="sr-only" for="scEmail">Email address</label><input id="scEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required /></div>
-          <div><label class="sr-only" for="scEmail2">Confirm email address</label><input id="scEmail2" name="confirmEmail" type="email" placeholder="Confirm email" autocomplete="email" required /></div>
+          <div class="sc-wide"><label class="sr-only" for="scPhone">Phone number (optional)</label><input id="scPhone" name="phone" type="tel" inputmode="tel" placeholder="Phone (optional, e.g. 0803 123 4567)" autocomplete="tel" /></div>
         </div>
         <label class="sc-consent"><input type="checkbox" name="consent" required /> <span>Yes, send me Lobi Stars news by email. I agree to the <a href="/privacy/">Privacy Policy</a>.</span></label>
         <button type="submit" class="btn-p sc-btn">Sign up free</button>
@@ -66,6 +68,8 @@ const showWa = WHATSAPP_CHANNEL_SHOWN;
   .sc-wa-btn:hover, .sc-wa-btn:focus-visible { background: #fff; }
   .sc-soon { opacity: .6; cursor: not-allowed; }
   .sc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sc-wide { grid-column: 1 / -1; }
+  .sc-note { margin: 0 0 6px; font: 700 15px/1.3 'Barlow Condensed', sans-serif; letter-spacing: .5px; color: #FFC72C; }
   .sc-fields input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .3); background: #fff; color: #15181D; font: 500 15px/1.2 'Barlow', sans-serif; }
   .sc-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .85); }
   .sc-consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
@@ -92,13 +96,12 @@ const showWa = WHATSAPP_CHANNEL_SHOWN;
       const show = (t: string, ok = false) => { msg.textContent = t; msg.classList.add(ok ? 'ok' : 'err'); };
       if (!v('fullName')) return show('Please enter your full name.');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return show('Please enter a valid email address.');
-      if (v('email').toLowerCase() !== v('confirmEmail').toLowerCase()) return show('The email addresses do not match.');
       if (!f.get('consent')) return show('Please tick the box to agree to receive club news.');
       btn.disabled = true;
       try {
         const res = await fetch('/api/newsletter', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fullName: v('fullName'), phone: v('phone'), email: v('email'), confirmEmail: v('confirmEmail'), consent: true, source: location.pathname }),
+          body: JSON.stringify({ fullName: v('fullName'), phone: v('phone'), email: v('email'), consent: true, source: location.pathname }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || 'Could not sign you up. Please try again.');

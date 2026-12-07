@@ -4,7 +4,8 @@ import { matchBarHtml } from './api/_lib/matchBar.js';
 import { miniTableFor } from './api/_lib/miniTable.js';
 import { maybeRunScheduledNewsletters } from './api/_lib/newsletterSend.js';
 import { edgeCached } from './api/_lib/edgeCache.js';
-import { memo } from './api/_lib/memo.js';
+import { memo as memoStore } from './api/_lib/memo.js';
+import { heroActionsHtml } from './api/_lib/heroActions.js';
 
 // "/" -- the homepage, with the next-match bar under the hero, the Match Day
 // Programme strip (next opponent), "Upcoming Matches" and the 24-hour
@@ -15,6 +16,8 @@ import { memo } from './api/_lib/memo.js';
 const TTL = 60;
 
 async function build(request, env) {
+  // The local test server (test clock) always reads fresh data.
+  const memo = (name, ttl, load) => (env.ALLOW_TEST_CLOCK === '1' ? Promise.resolve().then(load) : memoStore(name, ttl, load));
   const [matches, banner, previews, table] = await Promise.all([
     memo('home:matches', TTL, () => publicMatches(env)),
     memo('home:banner', TTL, () => fullTimeBannerHtml(env)),
@@ -25,6 +28,8 @@ async function build(request, env) {
     .catch(err => { console.error('[home] programme strip', err); return null; });
   const strip = programmeStripHtml(stripData);
   return renderPage(request, env, '/', [
+    // Hero buttons follow the fixture list (next match date, match today, full time, Buy Tickets before a home match).
+    ['[data-hero-acts]', fill(heroActionsHtml(matches))],
     ['#matchBar', { element(el) { const bar = matchBarHtml(matches); if (bar) { el.setInnerContent(bar, { html: true }); el.removeAttribute('hidden'); } } }],
     ['[data-nm-track]', fill(nextMatchesHtml(matches, Date.now(), previews))],
     ['#ftBanner', { element(el) { if (banner) { el.setInnerContent(banner, { html: true }); el.removeAttribute('hidden'); } } }],

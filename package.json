@@ -14,7 +14,8 @@
     "dev:full": "npm run build && wrangler pages dev dist --port 8788",
     "test:motm": "node --test tests/motm.test.js",
     "check:motm:local": "node scripts/check-motm-live.mjs http://localhost:8788",
-    "check:motm:live": "node scripts/check-motm-live.mjs https://lobistarsfc.com"
+    "check:motm:live": "node scripts/check-motm-live.mjs https://lobistarsfc.com",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "astro": "7.4.13",

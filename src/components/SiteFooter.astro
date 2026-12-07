@@ -4,6 +4,9 @@ import { SOCIAL_SHOWN } from '../data/social';
 import { optionalClub } from '../lib/nav';
 import PartnerLogo from './partners/PartnerLogo.astro';
 import { getPartners } from '../lib/partners';
+import site from '../data/site.json'; // stadium address, email, phone, WhatsApp (CMS: Site Settings)
+const contact = site.contact;
+const telHref = 'tel:+234' + String(contact.phone || '').replace(/\D/g, '').replace(/^0/, '');
 
 interface Props { whiteLabel?: boolean }
 const { whiteLabel = false } = Astro.props;
@@ -31,7 +34,7 @@ const columns = [
     ['Club Shop', '/shop'], ['Membership', '/membership'], ['Newsletter', '/newsletter'],
   ] },
   { title: 'Help', links: [
-    ['Help Centre', '/help'], ['Contact Us', '/contact'], ['Search', '/search'],
+    ['Help Centre', '/help'], ['Contact Us', '/contact'], ['Refunds & Returns', '/refunds'], ['Search', '/search'],
   ] },
 ];
 
@@ -50,6 +53,11 @@ const year = new Date().getFullYear();
           <span>Lobi Stars<small>Football Club</small></span>
         </a>
         <p>{FOOTER_TAGLINE}</p>
+        <address class="sf-contact">
+          {contact.address && <span><span aria-hidden="true">📍</span> {contact.address}</span>}
+          {contact.email && <span><span aria-hidden="true">✉️</span> <a href={`mailto:${contact.email}`}>{contact.email}</a></span>}
+          {contact.phone && <span><span aria-hidden="true">📞</span> <a href={telHref}>{contact.phone}</a>{contact.whatsapp && <> · <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}</span>}
+        </address>
         {SOCIAL_SHOWN.length > 0 && <p class="sf-follow" id="sf-follow">Follow us on social media</p>}
         {SOCIAL_SHOWN.length > 0 && (
           <ul class="sf-social" aria-labelledby="sf-follow">
@@ -139,6 +147,8 @@ const year = new Date().getFullYear();
   .sf-social .sf-s--tiktok { background: #000; border-color: rgba(255, 255, 255, .35); }
   .sf-social .sf-s--whatsappChannel { background: #25D366; }
 
+  .sf-contact { display: grid; gap: 6px; margin: 14px 0 0; font-style: normal; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+  .sf-contact a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
   .sf-news-link { margin: 0; align-self: start; font-size: 15px; color: rgba(255, 255, 255, .85); }
   .sf-news-link a { color: #FFC72C; font-weight: 700; }
   .sf-news-title { margin: 0; font: 400 26px/1 'Bebas Neue', sans-serif; letter-spacing: 1px; color: #fff; }
@@ -168,6 +178,12 @@ const year = new Date().getFullYear();
   .sf-col li { white-space: nowrap; }
   .sf-col a { color: rgba(255, 255, 255, .75); text-decoration: none; font-size: 14px; }
   .sf-col a:hover, .sf-col a:focus-visible { color: #fff; text-decoration: underline; }
+  /* Touch screens: every footer link at least 44px tall (fingertip size). */
+  @media (pointer: coarse) {
+    .sf-col ul { row-gap: 0; }
+    .sf-col a, .sf-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+    .sf-contact { gap: 0; }
+  }
 
   .sf-partners { padding: 0 0 22px; }
   .sf-partners-head { display: flex; justify-content: center; align-items: baseline; gap: 18px; margin-bottom: 14px; }

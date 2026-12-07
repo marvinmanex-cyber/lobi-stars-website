@@ -102,6 +102,14 @@
       return window.lsGa('whatsapp_channel_join_click', { location: (a.dataset.trackLabel || 'link').replace(/^channel-/, '') });
     }
     if (t === 'watch_play' || /^\/watch\/?$/.test(href)) return window.lsGa('watch_live_click', { location: t === 'watch_play' ? 'player' : 'link' });
+    // Key buttons (Dec 2026): Buy Tickets, Shop, Order Food, Become a Member. "location" says where on
+    // the site the button was. Sent only after Accept, like everything in this file.
+    var where = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.hh') ? 'hero' : a.closest('nav') ? 'menu' : (location.pathname === '/' ? 'home' : 'page');
+    var p = href.replace(/^https:\/\/(www\.)?lobistarsfc\.com/, '');
+    if (/^\/tickets\/?([?#]|$)/.test(p)) return window.lsGa('cta_buy_tickets', { location: where });
+    if (/^\/shop\/?([?#]|$)/.test(p)) return window.lsGa('cta_shop', { location: where });
+    if (/matchdaykitchen\.com\.ng/.test(href)) return window.lsGa('cta_order_food', { location: where });
+    if (/^\/membership\/?([?#]|$)/.test(p)) return window.lsGa('cta_become_member', { location: where });
   }, true);
 
   start();

@@ -13,8 +13,23 @@ const P = shop.personalisation;
 const persOn = P.enabled === true && Number(P.feeNaira) > 0 && !!String(P.howYouGetIt || '').trim();
 const canPers = (p: (typeof shop.products)[number]) => persOn && p.personalisable && p.inStock && Number(p.price) > 0;
 const persShirts = shop.products.filter(canPers).map(p => ({ id: p.id, name: withSeason(p.name), price: Number(p.price) }));
+// Structured data for search engines (Dec 2026): one Product per item; a price (Offer) only when the item
+// has one and can be bought, so Google never shows a price or stock the shop doesn't have.
+const site = Astro.site?.origin || 'https://lobistarsfc.com';
+const productLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Lobi Stars FC Club Shop',
+  itemListElement: shop.products.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: {
+      '@type': 'Product', name: withSeason(p.name), description: p.description, image: new URL(p.image, site).href,
+      brand: { '@type': 'Brand', name: 'Lobi Stars FC' },
+      ...(Number(p.price) > 0 && p.jumiaUrl ? { offers: { '@type': 'Offer', price: Number(p.price), priceCurrency: 'NGN', url: p.jumiaUrl,
+        availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' } } : {}),
+    },
+  })),
+};
 ---
-<Layout title="Lobi Stars Shop: Jerseys, Kits and Merchandise" description="Official Lobi Stars FC merchandise: jerseys, jackets, scarves, caps and gifts.">
+<Layout title="Lobi Stars Shop: Jerseys, Kits and Merchandise" description="Official Lobi Stars FC merchandise: jerseys, jackets, scarves, caps and gifts." jsonLd={[productLd]}>
   <div class="page-hero wrap">
     <div class="stag">Official Gear</div>
     <h1 class="stitle">Club <span class="r">Shop</span></h1>
@@ -27,6 +42,7 @@ const persShirts = shop.products.filter(canPers).map(p => ({ id: p.id, name: wit
     </div>
     <p class="shop-note"><strong>Note:</strong> Members get 10% off club merchandise &mdash; <a href="/membership">join here</a>.</p>
     {persShirts.length > 0 && <p class="shop-note"><strong>Personalised shirts:</strong> {NO_REFUND_POLICY}</p>}
+    <p class="shop-note shop-trust"><span aria-hidden="true">🔒</span> <strong>Secure payment:</strong> orders paid on this website go through Paystack; shop items on Jumia are paid and delivered by Jumia. <a href="/refunds/">Refunds &amp; returns</a></p>
     <p class="shop-note" id="shopRwNote" hidden><strong>Lobi Stars Rewards:</strong> Star Points are earned on orders paid here on lobistarsfc.com (such as personalised shirts, match tickets, matchday food and membership), not on Jumia orders. <a href="/rewards/">How Star Points work</a></p>
   </div>
   <script is:inline>

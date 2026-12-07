@@ -58,7 +58,7 @@ export async function onRequestGet({ request, env }) {
   return new Response(lines.map(fold).join('\r\n') + '\r\n', {
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': only ? `attachment; filename="lobi-stars-${only}.ics"` : 'inline; filename="lobi-stars-fixtures.ics"',
+      'Content-Disposition': only ? `attachment; filename="${matchSlug(rows[0])}.ics"` : 'inline; filename="lobi-stars-fixtures.ics"',
       'Cache-Control': 'public, max-age=900',
     },
   });

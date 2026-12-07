@@ -15,18 +15,21 @@ const LATER = m('md3', '2026-11-22T15:00:00Z', 'Lobi Stars FC', 'Yobe Desert Sta
 const menu = html => html.slice(html.indexOf('<ul class="mb-menu"'), html.indexOf('</ul>'));
 const primary = html => html.match(/<a class="mb-btn mb-btn--primary"[^>]*>(.*?)<\/a>/s)?.[1].replace(/<[^>]+>/g, '');
 
-test('home match on sale: "Buy ticket from ₦1,000"; Match Centre, calendar, share, listen in More', () => {
+// Since Dec 2026 "Listen live" is not in More: it is the Live commentary button in the follow block (Aeson's page).
+test('home match on sale: "Buy ticket from ₦1,000"; Match Centre, calendar, share in More; commentary in the follow block', () => {
   const html = matchBarHtml([LATER, HOME, AWAY], { now: NOW });
   assert.match(html, /aria-label="Next match: Lobi Stars FC vs Bichi First FC"/);
   assert.equal(primary(html), 'Buy ticket from ₦1,000');
   assert.match(html, /href="\/tickets\/\?event=md1"/);
   const more = menu(html);
-  for (const t of ['Match Centre', 'Add to calendar', 'Share', 'Listen live']) assert.ok(more.includes(t), t);
-  assert.match(html, /<a class="mb-btn mb-btn--food" href="\/kitchen\/"[^>]*>Order food to your seat<\/a>/, 'MatchDay Kitchen button for home matches');
+  for (const t of ['Match Centre', 'Add to calendar', 'Share']) assert.ok(more.includes(t), t);
+  assert.ok(!more.includes('Listen live'), 'Listen is in the follow block, not in More');
+  assert.match(html, /class="mb-follow"[^>]*data-state="soon"/);
+  assert.match(html, /data-mb-listen[^>]*data-track="commentary_click"/);
+  assert.match(html, /<a class="mb-btn mb-btn--food" href="https:\/\/matchdaykitchen\.com\.ng\/kitchen\/"[^>]*>Order food to your seat<\/a>/, 'MatchDay Kitchen button for home matches');
   assert.ok(!matchBarHtml([AWAY], { now: NOW }).includes('mb-btn--food'), 'not for away matches');
   assert.match(more, /href="\/matches\/md1\/"/);
   assert.match(more, /href="\/api\/calendar\?match=md1"/);
-  assert.match(more, /href="\/commentary\/"[^>]*data-track="commentary_click"/);
   assert.match(html, /aria-haspopup="true" aria-expanded="false" aria-controls="mbMenu"/);
   // Date, time and venue are separate items; no "WAT"; Benue State.
   assert.match(html, /<dd><time datetime="2026-11-08T16:00:00\+01:00">Sun 8 Nov<\/time><\/dd>/);
@@ -49,9 +52,10 @@ test('home match not on sale and away match: the main button is Match Centre (ne
   assert.match(matchBarHtml([AWAY], { now: NOW }), /mb-ha--away">Away/);
 });
 
-test('live: Listen live is the main button, LIVE and the score replace the countdown', () => {
+test('live: the follow block says "Live now", LIVE and the score replace the countdown', () => {
   const html = matchBarHtml([{ ...HOME, status: 'live', home_score: 1, away_score: 0 }], { now: Date.parse('2026-11-08T15:30:00Z') });
-  assert.equal(primary(html), 'Listen live');
+  assert.match(html, /class="mb-follow"[^>]*data-state="live"/);
+  assert.match(html, /Live now · commentary &amp; stream|Live now · commentary & stream/);
   assert.match(html, /class="mb-live"/);
   assert.match(html, /aria-label="Score 1 to 0"/);
   assert.ok(!html.includes('data-fx-cd'));

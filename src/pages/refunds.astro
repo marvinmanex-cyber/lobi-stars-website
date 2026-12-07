@@ -1,0 +1,29 @@
+---
+// /refunds -- refunds, returns and exchanges (Dec 2026). Only rules the club has already published elsewhere
+// on the site are stated here (Help page, shop, personalised shirts). TODO (club to confirm): full ticket
+// refund rules, membership refunds and a returns address. Until then the page is marked DRAFT and not indexed.
+import LegalPage from '../components/LegalPage.astro';
+import site from '../data/site.json';
+import { NO_REFUND_POLICY } from '../../functions/api/_lib/shirtOrders.js';
+const { email, phone } = site.contact;
+---
+<LegalPage
+  title="Refunds & Returns"
+  description="Refunds, returns and exchanges for Lobi Stars FC match tickets, personalised shirts and club shop orders."
+  updated="7 December 2026"
+  draft="The club is confirming the full refund rules. Until then, contact us about any order and we will help."
+>
+  <p>Payments on lobistarsfc.com are handled securely by <strong>Paystack</strong>. The club never asks for your card PIN or bank details on this website.</p>
+
+  <h2>Match tickets</h2>
+  <p>If a match is postponed or cancelled, the club will announce what happens to tickets on this website and on our social channels. For any other ticket problem, please <a href="/contact/">contact us</a> with your order reference.</p>
+
+  <h2>Personalised shirts</h2>
+  <p>{NO_REFUND_POLICY}</p>
+
+  <h2>Club shop orders on Jumia</h2>
+  <p>Shirts and merchandise bought through the club's Jumia store are sold and delivered by Jumia, so returns and refunds for those orders follow Jumia's own returns policy. Contact Jumia from your Jumia account.</p>
+
+  <h2>How to contact us</h2>
+  <p>Email <a href={`mailto:${email}`}>{email}</a> or call {phone}, with your name, the email you used and your order or payment reference.</p>
+</LegalPage>

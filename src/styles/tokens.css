@@ -1,0 +1,51 @@
+/* Lobi Stars FC design tokens (Dec 2026): the one place for brand colours, fonts, spacing, corners and shadows.
+   Loaded on every page by src/layouts/Layout.astro. See BRAND.md for how to use them.
+   Note: the site is light-themed. The old names --black (page background) and --white (text ink) are kept because
+   hundreds of styles use them; new styles should use the clearer --color-* names below. */
+:root {
+  /* Brand */
+  --brand-red: #E31E24;        /* main brand red: buttons, highlights */
+  --brand-red-dark: #C11A1F;   /* hover, and red text on light backgrounds (AA contrast) */
+  --brand-red-deep: #4D0B0D;   /* deep red bands and gradients */
+  --brand-blue: #10224A;       /* navy from the crest: dark bands, date blocks */
+  --brand-blue-mid: #1E3A8A;
+  --brand-gold: #FFC72C;       /* gold from the crest: on dark backgrounds only */
+  --brand-gold-dark: #9C6B0A;  /* gold that is readable on white */
+  --brand-gold-text: #865C08;  /* small gold text on light backgrounds (AA contrast) */
+
+  /* Surfaces and text */
+  --color-bg: #FFFFFF;
+  --color-band: #F7F8FA;
+  --color-card: #FFFFFF;
+  --color-fill: #F1F3F5;
+  --color-border: #E3E6EA;
+  --color-ink: #15181D;
+  --color-muted: #5B6472;
+  --color-dark: #0A0A0A;       /* photo heroes, footer */
+
+  /* Fonts (self-hosted in /public/fonts, font-display: swap) */
+  --font-display: 'Bebas Neue', sans-serif;          /* big titles */
+  --font-heading: 'Barlow Condensed', sans-serif;    /* headings, buttons, labels */
+  --font-body: 'Barlow', sans-serif;                 /* text */
+
+  /* Spacing (4px steps) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Corners */
+  --radius-btn: 3px; --radius-sm: 6px; --radius: 8px; --radius-lg: 14px; --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(15, 17, 21, .06);
+  --shadow: 0 16px 32px rgba(15, 17, 21, .08);
+  --shadow-lg: 0 24px 48px rgba(15, 17, 21, .14);
+
+  /* Focus ring (keyboard) */
+  --focus-ring: 3px solid var(--brand-gold);
+
+  /* Older names, still used across the site (same values as above) */
+  --red: var(--brand-red); --rd: var(--brand-red-dark); --rdp: var(--brand-red-deep);
+  --gold: var(--brand-gold-dark); --gd: #7A540A;
+  --black: var(--color-bg); --dark: var(--color-band); --d2: var(--color-card); --d3: var(--color-fill); --d4: var(--color-border);
+  --white: var(--color-ink); --lt: var(--color-muted);
+  --red-text: var(--brand-red-dark); --gold-text: var(--brand-gold-text);
+}

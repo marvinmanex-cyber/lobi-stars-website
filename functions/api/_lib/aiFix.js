@@ -14,7 +14,7 @@ import { startSync } from './analyticsSync.js';
 import { githubReady, getFile, putFile, deleteFile } from './github.js';
 import { logAdminAction } from './adminSession.js';
 import { metricFor, verdict } from './aiMetrics.js';
-import { cleanText as plainText, cleanBody as plainBody } from './textClean.js';
+import { cleanText as plainText, cleanBody as plainBody, headlineText as plainHeadline } from './textClean.js';
 
 const SITE = env => String(env.SITE_URL || 'https://lobistarsfc.com').replace(/\/+$/, '');
 const CLUB = 'You help the staff of Lobi Stars FC, a Nigerian professional football club from Makurdi, Benue State ("Pride of Benue"). Website: lobistarsfc.com. Write in clear British English for Nigerian fans. Never invent facts, scores, quotes, prices or dates: use only what you are given.';
@@ -76,7 +76,7 @@ export async function saveNewsDraft(env, proposal, message, extra = {}) {
   const name = `${lagosDate()}-${slugify(proposal.title) || 'ai-draft'}`.slice(0, 100);
   const path = `src/content/news/${name}.md`;
   if (await getFile(env, path)) throw new Error('A news file with this name already exists. Change the headline (Edit) and try again.');
-  const md = newsDraftMarkdown({ ...proposal, ...extra, title: plainText(proposal.title), summary: plainText(proposal.summary), body: plainBody(proposal.body) });
+  const md = newsDraftMarkdown({ ...proposal, ...extra, title: plainHeadline(proposal.title), summary: plainText(proposal.summary), body: plainBody(proposal.body) });
   const commit = await putFile(env, path, md, message);
   return { path, commit, hash: await sha(md) };
 }

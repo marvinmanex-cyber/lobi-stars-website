@@ -23,9 +23,12 @@ export async function onRequestPost({ request, env }) {
 
   if (!fullName) errors.fullName = 'Please enter your full name.';
   if (!EMAIL_RE.test(email)) errors.email = 'Please enter a valid email address.';
-  else if (email !== confirm) errors.confirmEmail = 'The email addresses do not match.';
-  const phone = normalizeNigerianPhone(b.phone);
-  if (!phone) errors.phone = 'Please enter a Nigerian mobile number, e.g. 0803 123 4567.';
+  // "Confirm email" is optional now (Dec 2026): checked only when a form still sends it.
+  else if (confirm && email !== confirm) errors.confirmEmail = 'The email addresses do not match.';
+  // Phone is optional (Dec 2026); a number that is typed must still be a valid Nigerian mobile.
+  const typedPhone = String(b.phone || '').trim();
+  const phone = typedPhone ? normalizeNigerianPhone(b.phone) : null;
+  if (typedPhone && !phone) errors.phone = 'Please enter a Nigerian mobile number, e.g. 0803 123 4567.';
   if (b.consent !== true) errors.consent = 'Please tick the box to agree to receive club news.';
   if (Object.keys(errors).length) return Response.json({ errors, error: Object.values(errors)[0] }, { status: 400 });
 
@@ -39,7 +42,7 @@ export async function onRequestPost({ request, env }) {
     const existing = await env.DB.prepare(`SELECT email FROM newsletter_subscribers WHERE email = ?`).bind(email).first();
     if (existing) {
       await env.DB.prepare(
-        `UPDATE newsletter_subscribers SET full_name = ?, phone_e164 = ?, consent_at = ?, updated_at = ?,
+        `UPDATE newsletter_subscribers SET full_name = ?, phone_e164 = COALESCE(?, phone_e164), consent_at = ?, updated_at = ?,
            pref_weekly = CASE WHEN ? THEN ? ELSE pref_weekly END, pref_matchday = CASE WHEN ? THEN ? ELSE pref_matchday END, pref_offers = CASE WHEN ? THEN ? ELSE pref_offers END
          WHERE email = ?`
       ).bind(fullName, phone, now, now, typeof b.weekly === 'boolean' ? 1 : 0, weekly, typeof b.matchday === 'boolean' ? 1 : 0, matchday, typeof b.offers === 'boolean' ? 1 : 0, offers, email).run();

@@ -20,7 +20,8 @@ import { logAdminAction } from './adminSession.js';
 import { weeklyAiTick } from './analyticsInsights.js';
 
 export const KEY_EVENTS = ['page_view', 'ticket_purchase_start', 'ticket_purchase_complete', 'kitchen_order_start', 'kitchen_order_complete',
-  'newsletter_signup', 'membership_signup', 'watch_live_click', 'whatsapp_channel_join_click', 'social_click', 'prediction_submitted'];
+  'newsletter_signup', 'membership_signup', 'watch_live_click', 'whatsapp_channel_join_click', 'social_click', 'prediction_submitted',
+  'cta_buy_tickets', 'cta_shop', 'cta_order_food', 'cta_become_member'];
 const GSC_DIMS = ['total', 'page', 'query', 'country', 'device'];
 const PAGE = 1000;
 const FIRST_DAYS = 90, DAILY_DAYS = 4, START_HOUR_LAGOS = 5;

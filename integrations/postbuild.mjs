@@ -191,7 +191,12 @@ export default function postbuild() {
               if (wset && first && !html.includes(`imagesrcset="${wset}"`)) heads.push(`<link rel="preload" as="image" href="${first}" imagesrcset="${wset}"${wsz ? ` imagesizes="${wsz}"` : ''} fetchpriority="high">`);
             }
           }
-          if (heads.length && html.includes('</head>')) html = html.replace(/<meta charset[^>]*>/i, m => `${m}${heads.join('')}`);
+          // After <meta name="viewport"> (Dec 2026): before it, a phone reads imagesrcset as if the screen were
+          // 980px wide and downloads the biggest copy as well as the right one.
+          if (heads.length && html.includes('</head>')) {
+            if (/<meta name="viewport"[^>]*>/i.test(html)) html = html.replace(/<meta name="viewport"[^>]*>/i, m => `${m}${heads.join('')}`);
+            else html = html.replace(/<meta charset[^>]*>/i, m => `${m}${heads.join('')}`);
+          }
           const rel = path.relative(dist, file).split(path.sep).join('/');
           const ms = html.match(/<i hidden data-ms-start[^>]*><\/i>([\s\S]*?)<i hidden data-ms-end[^>]*><\/i>/);
           if (ms) {

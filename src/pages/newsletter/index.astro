@@ -29,9 +29,8 @@ import Layout from '../../layouts/Layout.astro';
           <h2 id="signup-h">Sign up</h2>
           <form id="nlForm" novalidate>
             <label>Full name<input name="fullName" autocomplete="name" maxlength="100" required /></label>
-            <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" required /></label>
+            <label>Phone number (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" /></label>
             <label>Email address<input name="email" type="email" autocomplete="email" required /></label>
-            <label>Confirm email address<input name="confirmEmail" type="email" autocomplete="email" required /></label>
             <fieldset class="nlp-opts">
               <legend>What would you like to receive?</legend>
               <label><input type="checkbox" name="weekly" checked /> <span><b>The weekly newsletter</b> (recommended)</span></label>
@@ -115,7 +114,7 @@ import Layout from '../../layouts/Layout.astro';
     btn.disabled = true; btn.textContent = 'Signing you up…';
     try {
       const res = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        fullName: f.fullName.value, phone: f.phone.value, email: f.email.value, confirmEmail: f.confirmEmail.value, consent: f.consent.checked,
+        fullName: f.fullName.value, phone: f.phone.value, email: f.email.value, consent: f.consent.checked,
         weekly: f.weekly.checked, matchday: f.matchday.checked, offers: f.offers.checked, source: 'newsletter-page',
       }) });
       const d = await res.json().catch(() => ({}));

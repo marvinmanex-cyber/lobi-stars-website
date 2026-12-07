@@ -19,7 +19,7 @@ const news = await getSortedNews();
 // With fewer than 3 published stories the news rows would look empty, so they're hidden.
 const enoughNews = news.length >= 3;
 // One "Latest News" row (7 Dec 2026: the featured slider, Video and Across the Club rows were folded into it).
-const latestNews = enoughNews ? news.slice(0, 12) : [];
+const latestNews = enoughNews ? news.slice(0, 6) : [];
 const shopHighlights = shop.products.filter(p => p.inStock).slice(0, 4);
 
 const site = Astro.site!.toString().replace(/\/$/, '');

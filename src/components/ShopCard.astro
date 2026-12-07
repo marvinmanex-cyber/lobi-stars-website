@@ -17,7 +17,7 @@ const canBuy = p.inStock && !!price && !!p.jumiaUrl;
 ---
 <article class="pc">
   <div class="pc-img">
-    <img src={p.image} alt={name} loading="lazy" sizes="(max-width: 520px) 50vw, (max-width: 1000px) 50vw, 300px" />
+    <img src={p.image} alt={name} width="600" height="600" loading="lazy" decoding="async" sizes="(max-width: 520px) 50vw, (max-width: 1000px) 50vw, 300px" />
     {p.badge && <span class="pc-badge" style={`background:${p.badgeColor}`}>{p.badge}</span>}
   </div>
   <div class="pc-body">

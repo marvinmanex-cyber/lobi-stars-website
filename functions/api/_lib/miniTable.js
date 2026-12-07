@@ -3,6 +3,7 @@
 // markup as the browser version in src/components/league/MiniTable.astro.
 import { loadLeague } from './leagueDb.js';
 import { tablePayload } from './leagueApi.js';
+import { smallCrest } from './crestThumbs.js'; // 96px copies: the crests here are 22px
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sign = n => (n > 0 ? `+${n}` : String(n));
@@ -11,7 +12,7 @@ const sign = n => (n > 0 ? `+${n}` : String(n));
 export function miniTableHtml(t) {
   if (!t?.rows?.length) return '';
   const caption = t.preSeason ? 'Before the first match' : t.live ? 'Live table: matches in play count as they stand' : `After Matchday ${t.matchday}`;
-  const rows = t.rows.map(r => `<tr class="${r.team.isLobi ? 'is-lobi' : ''}"><td>${esc(r.pos)}</td><th scope="row"><img class="club-logo" src="${esc(r.team.crest)}" alt="" width="22" height="22" loading="lazy">${esc(r.team.shortName)}</th><td>${esc(r.played)}</td><td>${esc(sign(r.gd))}</td><td><b>${esc(r.points)}</b></td></tr>`).join('');
+  const rows = t.rows.map(r => `<tr class="${r.team.isLobi ? 'is-lobi' : ''}"><td>${esc(r.pos)}</td><th scope="row"><img class="club-logo" src="${esc(smallCrest(r.team.crest))}" alt="" width="22" height="22" loading="lazy">${esc(r.team.shortName)}</th><td>${esc(r.played)}</td><td>${esc(sign(r.gd))}</td><td><b>${esc(r.points)}</b></td></tr>`).join('');
   return `<table><caption>${esc(caption)}</caption><thead><tr><th scope="col">Pos</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">GD</th><th scope="col">Pts</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 export async function miniTableFor(env) {

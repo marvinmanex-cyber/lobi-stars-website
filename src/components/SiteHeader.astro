@@ -213,8 +213,9 @@ const isActive = (href: string) => {
   /* Phones: the bottom tab bar's "More" opens the menu, so the burger isn't needed. */
   @media (max-width: 767px) {
     .sh-burger { display: none !important; }
-    .sh-icon { width: 36px; height: 36px; }
-    .sh-actions :global(.sh-share .share-btn) { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+    /* 44px: big enough for a fingertip (Dec 2026; was 36px). */
+    .sh-icon { width: 44px; height: 44px; }
+    .sh-actions :global(.sh-share .share-btn) { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
     .sh-icon svg { width: 17px; height: 17px; }
   }
   @media (max-width: 640px) {

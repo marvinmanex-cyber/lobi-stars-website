@@ -181,6 +181,11 @@ membership changes, Inbox replies, notes, assignments and status changes).
 > news cards. Use cover photos at least **1200 pixels wide**; the Media Centre warns you
 > when a photo is smaller. The homepage hero photo is the file `public/images/hero/hero.jpg`
 > (wide, at least 1920 pixels); without it the CMS hero slides are used.
+> Emojis are removed from headlines when a story is saved (the Media Centre warns you while typing).
+>
+> **Homepage hero buttons** change by themselves from the fixture list: Buy Tickets first before a home match
+> with tickets on sale, "Match today: kick-off 4PM" on match day, "Full time: see result" after the match. Optional
+> nudge lines (e.g. "Limited tickets left in the East Stand") are in CMS › Site Settings › *Ticket and WhatsApp nudges*.
 
 > **Published or Draft:** every story has a **Status**. **Published** stories appear on
 > the website; **Draft** stories are hidden from the website, Google and search

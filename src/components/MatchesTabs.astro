@@ -17,7 +17,7 @@ const tabs = [
   { id: 'awards', label: 'Fan Awards', href: '/awards' },
 ];
 ---
-<nav class="mt" aria-label="Matches">
+<nav class="mt" aria-label="Matches sections">
   {tabs.map(t => <a href={t.href} aria-current={t.id === current ? 'page' : undefined}>{t.label}</a>)}
 </nav>
 

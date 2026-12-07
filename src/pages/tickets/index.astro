@@ -17,6 +17,8 @@
 // visual controls, so selection, prices, totals and payment work as before.
 import Layout from '../../layouts/Layout.astro';
 import settings from '../../data/fan-settings.json';
+import nudges from '../../data/nudges.json'; // optional ticket line (CMS: Site Settings)
+const ticketsNote = (nudges.ticketsNote || '').trim();
 import { WEB_LOGOS as TEAM_LOGOS } from '../../../functions/api/_lib/teamLogos.js'; // WebP copies for web pages
 import CheckoutRewards from '../../components/rewards/CheckoutRewards.astro';
 const siteKey = settings.turnstileSiteKey;
@@ -35,6 +37,7 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
           <p class="tk-kicker">Lobi Stars home matches · McCarthy Stadium</p>
           <h1 class="tk-h1" id="tkTitle">Buy <span>Tickets</span></h1>
           <p class="tk-sub">Be there when the Pride of Benue plays.</p>
+          {ticketsNote && <p class="tk-note">{ticketsNote}</p>}
           <ul class="tk-chips">
             <li><a class="tk-chip tk-chip--link" href="/tickets/lookup/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>Find my tickets</a></li>
           </ul>
@@ -112,6 +115,7 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
             <p class="tk-paysub" id="paySub">Card, bank transfer or USSD</p>
             <p class="tk-freenote" id="freeNote" hidden>Free tickets: nothing to pay. Your tickets download to your phone, and a copy is sent to your email.</p>
             <p class="tk-small" id="payFine"><span id="payBy">Handled securely by Paystack.</span> One QR code per ticket; each admits one person, once, on the day of its match. By buying you agree to our <a href="/terms/">Terms</a>.</p>
+            <p class="tk-trust"><span><span aria-hidden="true">🔒</span> <b>Secure payment</b> by Paystack</span><a href="/refunds/">Refunds &amp; returns</a></p>
           </form>
         </aside>
       </div>
@@ -196,6 +200,9 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
   .tk-h1 { margin: 0; font: 400 clamp(52px, 11vw, 96px)/.9 'Bebas Neue', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
   .tk-h1 span { color: var(--tk-red); text-shadow: 0 2px 18px rgba(227, 30, 36, .35); }
   .tk-sub { margin: 10px 0 18px; font-size: 18px; color: rgba(255, 255, 255, .9); }
+  .tk-note { margin: -8px 0 16px; font: 700 17px/1.3 'Barlow Condensed', sans-serif; letter-spacing: .5px; color: #FFC72C; }
+  .tk-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; font-size: 13px; color: var(--lt); }
+  .tk-trust b { color: var(--white); }
   .tk-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .tk-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); color: #fff; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; backdrop-filter: blur(4px); }
   .tk-chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -258,12 +265,14 @@ const LOGOS = { ...TEAM_LOGOS, 'Lobi Stars FC': '/images/lobi-stars-badge.png', 
   .tk :global(.tk-card:hover:not(.off)) { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16, 24, 40, .06), 0 14px 28px -12px rgba(16, 24, 40, .25); }
   .tk :global(.tk-card.on) { border-color: var(--tk-red); box-shadow: 0 0 0 1px var(--tk-red), 0 10px 26px -10px rgba(227, 30, 36, .45); animation: tk-pop .28s ease; }
   @keyframes tk-pop { 50% { transform: scale(1.012); } }
-  .tk :global(.tk-card.off) { opacity: .62; }
+  /* Matches not on sale: greyed out without fading the text (fading made it unreadable). */
+  .tk :global(.tk-card.off) { filter: grayscale(1); }
+  .tk :global(.tk-card.off .tk-body) { background: #F4F5F7; }
   /* Date block, then a perforated edge with notches like a real ticket. */
   .tk :global(.tk-date) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 6px; border-radius: var(--tk-radius) 0 0 var(--tk-radius); background: var(--tk-ink); color: #fff; text-align: center; }
   .tk :global(.tk-date b) { font: 400 38px/.9 'Bebas Neue', sans-serif; }
   .tk :global(.tk-date span) { font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-  .tk :global(.tk-date small) { font: 600 12px/1 'Barlow', sans-serif; color: inherit; opacity: .88; }
+  .tk :global(.tk-date small) { font: 600 12px/1 'Barlow', sans-serif; color: inherit; }
   /* Date blocks take turns in the club colours (white or ink text, all AA). */
   .tk :global(.tk-date--1) { background: #C11A1F; }
   .tk :global(.tk-date--2) { background: var(--tk-gold); color: var(--tk-ink); }

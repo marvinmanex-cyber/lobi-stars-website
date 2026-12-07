@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 // Plain letters for text pasted from Facebook in fancy Unicode bold/italic (𝗟𝗢𝗕𝗜 -> LOBI), on every page that shows it.
-import { cleanText } from '../functions/api/_lib/textClean.js';
+import { cleanText, headlineText } from '../functions/api/_lib/textClean.js';
 const clean = z.string().transform(v => cleanText(v) as string);
 const cleanOpt = z.string().nullable().optional().transform(v => (v == null ? v : (cleanText(v) as string)));
 
@@ -9,7 +9,7 @@ const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   // The file name is the article's id and URL slug (/news/<file-name>).
   schema: z.object({
-    title: clean,
+    title: z.string().transform(v => headlineText(v) as string), // plain letters, no emojis
     summary: clean,
     // One of the /news tabs (First Team, Team News, Club, Features, Tickets, Media Watch), or a
     // Media Centre category (e.g. "Match Report") with the tab it is listed under in newsTab.

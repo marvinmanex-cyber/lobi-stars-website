@@ -377,3 +377,9 @@ Dropped on 30 Nov 2026 (owner's decision): the kitchen runs on its own website a
 
 1. **Hero photo:** choose a wide, sharp photo (at least 1920 pixels wide, landscape), name it `hero.jpg`, and put it in the folder `public/images/hero/`. Commit and push (or send it to the website manager). The homepage uses it automatically after the next deploy.
 2. **Clean old headlines (optional):** in the website folder run `node scripts/clean-news-text.mjs` to see the list, then `node scripts/clean-news-text.mjs --write`, commit and push. The site already shows them clean; this only tidies the files.
+
+## A49. Refund rules and nudge lines (7 Dec 2026)
+
+1. **Refunds & Returns page** (/refunds): it only says what the site already says (postponed matches are announced; personalised shirts can't be refunded unless faulty; Jumia orders follow Jumia's policy). Send the website manager the club's full rules for ticket refunds, membership refunds and an address for returns; then the DRAFT label comes off and Google can list the page.
+2. **Nudge lines (optional):** CMS › Site Settings › *Ticket and WhatsApp nudges*. Example: "Limited tickets left in the East Stand" (only when true) and "Join 1,000+ fans on WhatsApp" (use the real follower number). Leave empty to hide.
+3. **Footer phone:** the footer shows 0903 039 9416 (Site Settings › contact). Change it there if fans should call a different number.
