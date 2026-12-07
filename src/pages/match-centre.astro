@@ -23,7 +23,9 @@ import '../styles/fixture-card.css';
   .mc-sharebar[hidden] { display: none; }
   /* The match is drawn by the script; keeping the footer below the screen until then stops the page jumping. */
   .mc { min-height: 50vh; }
-  .mc-loading { padding: 80px 5%; text-align: center; color: var(--lt); }
+  /* Reserves the screen while the match loads, so the sections under it (match facts, alerts) start below the
+     fold and do not jump when the match appears (layout shift was 0.15, Dec 2026). */
+  .mc-loading { padding: 80px 5%; text-align: center; color: var(--lt); min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
   .mc :global(.mc-head) { background: linear-gradient(140deg, #15181D 0%, #2A0507 100%); color: #fff; padding: 34px 0 30px; }
   .mc :global(.mc-inner) { max-width: 1000px; margin: 0 auto; padding: 0 5%; }
   .mc :global(.mc-crumb) { display: inline-block; margin-bottom: 16px; color: #FFC72C; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; }

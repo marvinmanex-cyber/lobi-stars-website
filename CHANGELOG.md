@@ -35,6 +35,7 @@ in HANDOVER-TODO.md.
 - **Page-speed measurement fixed:** on the homepage and news stories the news strip nudged itself by 2px while
   loading, which made Chrome stop measuring the main paint (Lighthouse scored performance 0, "no LCP"). Fixed.
   The header's invisible background blur was removed (less drawing work on phones).
+  Match pages no longer jump when the match details load (layout shift 0.15 -> about 0).
 - **Design:** one tokens file for colours, fonts, spacing, corners and shadows (src/styles/tokens.css) and a short
   brand guide (BRAND.md).
 
