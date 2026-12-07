@@ -67,6 +67,10 @@ const headingId = `car-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     list-style: none; margin: 0; padding: 4px 2px 8px; display: flex; gap: 24px;
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
     overscroll-behavior-x: contain; scrollbar-width: none;
+    /* Same as the 2px left padding, so the first card's snap point is the start: otherwise the browser
+       nudges the strip by 2px while the page loads, and Chrome treats that like a visitor scrolling and stops
+       measuring the page's main paint (Lighthouse 'no LCP', Dec 2026). */
+    scroll-padding-inline: 2px;
   }
   .ncar-track::-webkit-scrollbar { display: none; }
   .ncar-item { flex: 0 0 calc((100% - 72px) / 4); scroll-snap-align: start; min-width: 0; }

@@ -32,6 +32,9 @@ in HANDOVER-TODO.md.
   counted, with where on the site they were. They show in Admin › Analytics.
 - **Add to calendar** file is now named after the match (e.g. 2026-12-13-lobi-stars-fc-vs-abs-fc.ics).
 - **404 page** links to Tickets and Shop too. **Link checker:** `npm run check:links` (live site: no broken links).
+- **Page-speed measurement fixed:** on the homepage and news stories the news strip nudged itself by 2px while
+  loading, which made Chrome stop measuring the main paint (Lighthouse scored performance 0, "no LCP"). Fixed.
+  The header's invisible background blur was removed (less drawing work on phones).
 - **Design:** one tokens file for colours, fonts, spacing, corners and shadows (src/styles/tokens.css) and a short
   brand guide (BRAND.md).
 

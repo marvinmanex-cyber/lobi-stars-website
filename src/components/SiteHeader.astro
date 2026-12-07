@@ -116,8 +116,8 @@ const isActive = (href: string) => {
 
 <style>
   .sh {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255, 255, 255, .98);
-    border-bottom: 1px solid var(--d4); backdrop-filter: blur(8px); transition: box-shadow .2s, transform .25s ease;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: #fff;
+    border-bottom: 1px solid var(--d4); /* no backdrop blur: invisible behind white, and costly to draw (Dec 2026) */ transition: box-shadow .2s, transform .25s ease;
   }
   .sh.scrolled { box-shadow: 0 6px 24px rgba(15, 17, 21, .07); }
   /* Phones and tablets: the header slides away while scrolling down and comes back on any scroll up. */
