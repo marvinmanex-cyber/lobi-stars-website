@@ -14,6 +14,7 @@ import { startSync } from './analyticsSync.js';
 import { githubReady, getFile, putFile, deleteFile } from './github.js';
 import { logAdminAction } from './adminSession.js';
 import { metricFor, verdict } from './aiMetrics.js';
+import { cleanText as plainText, cleanBody as plainBody } from './textClean.js';
 
 const SITE = env => String(env.SITE_URL || 'https://lobistarsfc.com').replace(/\/+$/, '');
 const CLUB = 'You help the staff of Lobi Stars FC, a Nigerian professional football club from Makurdi, Benue State ("Pride of Benue"). Website: lobistarsfc.com. Write in clear British English for Nigerian fans. Never invent facts, scores, quotes, prices or dates: use only what you are given.';
@@ -42,7 +43,7 @@ export async function sha(s) {
   const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
   return [...b.slice(0, 12)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-export const slugify = s => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 70).replace(/-$/, '');
+export const slugify = s => String(s).normalize('NFKC').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 70).replace(/-$/, '');
 export const lagosDate = (ms = Date.now()) => new Date(ms + 3600e3).toISOString().slice(0, 10);
 const yamlStr = s => JSON.stringify(String(s)); // JSON strings are valid YAML
 
@@ -75,7 +76,7 @@ export async function saveNewsDraft(env, proposal, message, extra = {}) {
   const name = `${lagosDate()}-${slugify(proposal.title) || 'ai-draft'}`.slice(0, 100);
   const path = `src/content/news/${name}.md`;
   if (await getFile(env, path)) throw new Error('A news file with this name already exists. Change the headline (Edit) and try again.');
-  const md = newsDraftMarkdown({ ...proposal, ...extra });
+  const md = newsDraftMarkdown({ ...proposal, ...extra, title: plainText(proposal.title), summary: plainText(proposal.summary), body: plainBody(proposal.body) });
   const commit = await putFile(env, path, md, message);
   return { path, commit, hash: await sha(md) };
 }

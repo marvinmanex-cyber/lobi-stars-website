@@ -10,13 +10,15 @@ import { githubReady, commitFiles } from './github.js';
 import { sanitizeHtml, textOf } from './mediaSanitize.js';
 import { fileRow, fileBytes, setCommitted, fileIdsIn } from './mediaFiles.js';
 import { oneLine, clean } from './mediaCentre.js';
+import { cleanText, cleanBody } from './textClean.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FILE_URL = /^\/api\/media-file\/[a-z0-9_]{4,40}$/;
 export const VIDEO_RE = /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|facebook\.com|fb\.watch)\/[^\s"'<>]{3,300}$/i;
 // The /news "content type" behind matchday features (match page links, admin checklist).
 const CONTENT_TYPE = { 'Match Preview': 'Preview', 'Match Report': 'Match Report', 'Team News & Line-ups': 'Line-ups', 'Post-Match Reaction': 'Reaction/Interview' };
-export const slugify = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/, '') || 'story';
+// Plain letters first (fancy 𝗟𝗢𝗕𝗜 -> LOBI), then lower case: otherwise the fancy capitals were dropped ("obi-tars").
+export const slugify = s => String(s || '').normalize('NFKC').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/, '') || 'story';
 
 async function normalise(d, ctx = {}) {
   d = d || {};
@@ -65,6 +67,8 @@ function previewHtml(v) {
 const yaml = v => JSON.stringify(v); // JSON strings and lists are valid YAML
 /** The news file for a story (status: published or draft). paths: file id -> /images/news/mc/... */
 export function newsMarkdown(v, { slug, tab, publishedAt, updatedAt = null, status = 'published', paths = {}, mcId }) {
+  // Plain letters for text pasted from Facebook in fancy Unicode bold/italic.
+  v = { ...v, headline: cleanText(v.headline), summary: cleanText(v.summary), caption: cleanText(v.caption), body: cleanBody(v.body) };
   const swap = s => String(s || '').replace(/\/api\/media-file\/([a-z0-9_]{4,40})/g, (m, id) => paths[id] || m);
   const lines = [
     '---',

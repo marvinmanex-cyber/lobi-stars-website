@@ -8,6 +8,20 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: plain letters in news headlines (no more 𝗟𝗢𝗕𝗜 𝗦𝗧𝗔𝗥𝗦)
+
+- Headlines pasted from Facebook in "fancy" bold/italic letters now show as normal
+  letters everywhere: news cards, story pages, browser tab titles, search and share
+  previews, sitemap. Stray "*" at the end of a headline and double spaces are removed.
+- Stories saved from the Media Centre (and AI drafts) are cleaned when saved; their
+  web address now keeps every letter (before, "Lobi Stars" became "obi-tars").
+- Headlines written all in capitals show in Title Case on news cards.
+- **One-off clean-up of older stories:** `node scripts/clean-news-text.mjs` (preview),
+  then `node scripts/clean-news-text.mjs --write`, commit and push. Web addresses
+  are not changed. (The site already shows them clean without it.)
+
+---
+
 ## 2026-12-07: match card heading tells the truth; commentary starts 30 minutes before kick-off
 
 - **Commentary now starts 30 minutes before kick-off** by default (was 15).

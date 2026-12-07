@@ -8,6 +8,7 @@
 //    writes it to functions/api/_generated/membersContent.js, so it is only
 //    ever sent by the server to confirmed members (functions/news/[slug].js).
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { cleanBody } from '../functions/api/_lib/textClean.js';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -139,6 +140,11 @@ export default function postbuild() {
         const altFile = path.resolve(dist, '..', 'src', 'data', 'image-alt.json');
         imageAlt = existsSync(altFile) ? JSON.parse(await readFile(altFile, 'utf8')) : {};
         const files = await walk(dist);
+        // The same for the news data files (search, squad mentions).
+        for (const f of ['news-index.json', 'news-text.json']) {
+          const p = path.join(dist, 'data', f);
+          if (existsSync(p)) { const t = await readFile(p, 'utf8'); const c = cleanBody(t); if (c !== t) await writeFile(p, c); }
+        }
         const urls = [];
         const membersContent = {};
         let images = 0;
@@ -146,6 +152,8 @@ export default function postbuild() {
         for (const file of files) {
           const original = await readFile(file, 'utf8');
           let { html, changed } = rewriteImages(original, dist, sizes);
+          // Story text pasted from Facebook in fancy Unicode bold/italic (𝗟𝗢𝗕𝗜): plain letters on every page.
+          html = cleanBody(html);
           images += changed;
           // The blurred fill behind whole-picture frames (fitpic) only needs the tiny -240w copy, not the full photo.
           html = html.replace(/--fit-bg:url\((&quot;|")(\/images\/[^"&)]+?)\.(webp|jpe?g|png)\1\)/gi, (m, q, base) => {
