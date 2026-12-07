@@ -15,7 +15,7 @@ matchDate: "2026-11-22"
 mcId: "new_cGPovzVkjuSw"
 ---
 
-<p>The journey continues, the mission remains clear, and the hunger for victory is stronger than ever!</p><p><strong>LOBI STARS FC YOBE DESERT WARRIORS</strong></p><p>The Pride of Benue returns to <strong>McCarthy Stadium, Wadata</strong>, for another important encounter as we look to keep pushing forward in our quest for success.</p><p><strong>SUNDAY, 22 NOVEMBER 2026</strong><br>
+<p>The journey continues, the mission remains clear, and the hunger for victory is stronger than ever!</p><p><strong>LOBI STARS FC VS YOBE DESERT WARRIORS</strong></p><p>The Pride of Benue returns to <strong>McCarthy Stadium, Wadata</strong>, for another important encounter as we look to keep pushing forward in our quest for success.</p><p><strong>SUNDAY, 22 NOVEMBER 2026</strong><br>
 <strong>McCarthy Stadium, Wadata, Makurdi</strong><br>
 <strong>4:00 PM Kick-off</strong></p><p>We call on our supporters, fans, football lovers and the entire Benue community to come out in numbers, stand behind the boys, and make McCarthy Stadium a fortress once again! Your voice, your energy and your support matter.</p><p>One badge. One family. One mission.<br>
 <strong>Together, we fight. Together, we rise.</strong></p><p><strong>GLORY TO GLORY!</strong></p><p>

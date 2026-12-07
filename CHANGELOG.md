@@ -8,6 +8,13 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: Old headlines cleaned
+
+- 6 older stories saved in Facebook "fancy" letters now use plain letters in the saved file (titles and
+  story text). Three stories where the 🆚 sign was removed with the emojis now read "VS" again.
+
+---
+
 ## 2026-12-07: Match bar: start time shown once
 
 - Before a match, the line "Live commentary starts on … by 3:30 PM" above the buttons is hidden: the
