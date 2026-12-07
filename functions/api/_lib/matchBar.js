@@ -42,8 +42,8 @@ export function followStates(m, { now = Date.now() } = {}) {
   const playing = LIVE.includes(m.status);
   const start = ko - COMMENTARY_LEAD_MS;
   const listen = over ? { state: 'ended', badge: 'Full-time', sub: 'Commentary has ended' }
-    : start > now ? { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `Commentary starts at ${t12(start)}` }
-    : { state: 'soon', badge: `Starts ${t12(ko)}`, sub: 'Commentary about to start' };
+    : start > now ? { state: 'soon', badge: '', sub: `Commentary starts at ${t12(start)}` }
+    : { state: 'soon', badge: '', sub: 'Commentary about to start' };
   const watch = playing ? { state: 'live', badge: 'Live', sub: 'Watch now · YouTube & Facebook' }
     : over ? (m.has_stream ? { state: 'ended', badge: 'Replay', sub: 'Watch the replay' } : { state: 'ended', badge: 'Full-time', sub: 'YouTube & Facebook' })
     : { state: 'soon', badge: '', sub: 'YouTube & Facebook' };

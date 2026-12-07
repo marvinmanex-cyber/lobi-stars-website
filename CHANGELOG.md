@@ -17,7 +17,8 @@ in HANDOVER-TODO.md.
   - before: "Live commentary starts on Sun 13 Dec by 3:30 PM", or "… starts today by 3:30 PM" on match day;
   - live (Aeson on air, or the match being played): "Live now · commentary & stream";
   - after End Match: "Full-time · catch the replay".
-  The pulsing red dot shows only while live. If the status can't be read, the
+  The pulsing red dot shows only while live. The grey "Starts 4:00 PM" badge on
+  *Live commentary* is gone (the heading already gives the time); LIVE / FULL-TIME stay. If the status can't be read, the
   "starts … by …" heading stays (never "Live now").
 - **Who it affects:** fans; staff only if they want a start time other than 30 minutes before.
 
