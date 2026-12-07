@@ -156,7 +156,7 @@ test('server-assembled match pages: approved title wins; defaults fit 60 charact
   for (const [h, a] of [['Lobi Stars FC', 'Yobe Desert Stars FC'], ['Mighty Jets Feeder / Bida Lions', 'Lobi Stars FC'], ['Lobi Stars FC', 'ABS FC']]) {
     for (const label of ['Match Centre', 'Matchday Live']) assert.ok(matchTitle(h, a, label).length <= 60, matchTitle(h, a, label));
   }
-  assert.equal(matchTitle('Lobi Stars FC', 'ABS FC', 'Match Centre'), 'Lobi Stars FC vs ABS FC | Match Centre');
+  assert.equal(matchTitle('Lobi Stars FC', 'ABS FC', 'Match Centre'), 'Lobi Stars FC VS ABS FC | Match Centre');
   assert.ok(fitTitle(['x'.repeat(80)]).length <= 60);
   const m = pageMeta('/matches/no-such-match/', { title: 'Default title', description: 'd'.repeat(200) });
   assert.equal(m.title, 'Default title'); assert.ok(m.description.length <= 160);
