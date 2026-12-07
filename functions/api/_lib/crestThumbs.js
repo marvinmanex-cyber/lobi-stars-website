@@ -9,6 +9,7 @@ export const CREST_THUMBS = new Set([
   "/images/mighty-jets-jos-transparent",
   "/images/sokoto-united-transparent",
   "/images/wikki-tourists",
+  "/images/wikki-tourists-transparent",
   "/images/yobe-desert-stars-transparent"
 ]);
 /** The small copy of a crest when there is one, else the crest itself (for crests shown 48px or smaller). */

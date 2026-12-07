@@ -8,6 +8,18 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: Grand Stand badge, Wikki Tourists crest without the white square, outside uptime check
+
+- **Grand Stand badge:** Grand Stand tickets now show a round GRAND STAND badge (same style as VIP Sitting and
+  Popular Stand) on the My Tickets page, the ticket success page and the ticket email. It was hidden before because
+  the only badge read "COVER STAND".
+- **Wikki Tourists crest:** now has a transparent background, so it no longer shows a white square on the fixtures,
+  match bar, table, programme and tickets.
+- **Outside uptime check:** GitHub now checks lobistarsfc.com every 5 minutes, outside Cloudflare, and emails the
+  owner of the website's GitHub account if the site stops answering (STAFF-GUIDE › Website Health). Replaces the
+  UptimeRobot step (HANDOVER-TODO A23), which is now optional.
+- Club history: a draft from public sources was prepared for the club to check (not on the website).
+
 ## 2026-12-07: Refund rules published, ticket and WhatsApp notes, Telegram kitchen link removed
 
 - **Refunds & Returns (/refunds) is now live** (no longer a draft, and Google can list it). Rules written to common

@@ -21,8 +21,8 @@ export const TEAM_LOGOS = {
   'Mighty Jets Feeder / Bida Lions': '/images/mighty-jets-jos-transparent.png',
   'Sokoto United FC': '/images/sokoto-united-transparent.png',
   'Sokoto United': '/images/sokoto-united-transparent.png',
-  'Wikki Tourists FC': '/images/wikki-tourists.jpg',
-  'Wikki Tourists': '/images/wikki-tourists.jpg',
+  'Wikki Tourists FC': '/images/wikki-tourists-transparent.webp',
+  'Wikki Tourists': '/images/wikki-tourists-transparent.webp',
   'Yobe Desert Stars FC': '/images/yobe-desert-stars-transparent.png',
   'Yobe Desert Stars': '/images/yobe-desert-stars-transparent.png',
 

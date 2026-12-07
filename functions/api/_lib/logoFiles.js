@@ -3,8 +3,8 @@
 // originals are kept, in public/images and design-sources/logo-originals).
 // Stored addresses (league teams in the database, older content) keep
 // working: wherever a logo is shown, logoFile() swaps in the transparent copy.
-// No copy for wikki-tourists.jpg: its white inside can't be separated from
-// the background safely, so it waits for a transparent file from the club.
+// wikki-tourists.jpg: its border is broken by the two stars, so its copy was
+// cut by hand along the shield outline (7 Dec 2026).
 // Club crests only: partner logos stay exactly as uploaded, on their white
 // cards (PartnerLogo.astro).
 export const TRANSPARENT_LOGOS = {
@@ -16,6 +16,7 @@ export const TRANSPARENT_LOGOS = {
   '/images/bichi-first.jpg': '/images/bichi-first-transparent.webp',
   '/images/abs-illorin.jpg': '/images/abs-illorin-transparent.webp',
   '/images/sokoto-united.jpg': '/images/sokoto-united-transparent.webp',
+  '/images/wikki-tourists.jpg': '/images/wikki-tourists-transparent.webp',
 };
 
 /** The file to show for a stored logo address (the transparent copy when there is one). */

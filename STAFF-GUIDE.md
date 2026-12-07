@@ -2364,10 +2364,16 @@ hours unless it gets worse, and a short **Resolved** email follows when it is
 fixed. Things that **need attention** come in one **daily summary at
 08:00**. Results are kept for 90 days; the page shows the uptime over 30 days.
 
-**If the whole website goes down** it can't email anyone itself, so set up a
-free outside monitor once (HANDOVER-TODO.md A23): UptimeRobot, address
-`https://lobistarsfc.com/health/ping` (it only answers "ok"), every 5 minutes,
-alerting the Super Admins.
+**If the whole website goes down** it can't email anyone itself, so an
+outside check runs on GitHub (since 7 Dec 2026): every 5 minutes it opens
+`https://lobistarsfc.com/health/ping` (it only answers "ok") and the homepage,
+3 tries each. If either fails, GitHub emails the owner of the website's GitHub
+account ("Run failed: Uptime check"); the next good run means the site is back.
+The runs are listed on GitHub › the website repository › **Actions** ›
+**Uptime check** (there is also a **Run workflow** button to check by hand).
+GitHub can start a run a few minutes late at busy times. An UptimeRobot
+monitor (HANDOVER-TODO.md A23) is optional on top, if other Super Admins
+should get the emails too.
 
 The **Uptime** box underneath is the older 5-minute check (homepage, tickets,
 programme, fixtures data, database, the stream on match days) with its
