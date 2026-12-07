@@ -70,6 +70,8 @@ import '../../styles/club-logo.css';
   .mb :global(.mb-follow) { grid-area: follow; }
   :global(.mb-follow) { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
   :global(.mb-follow-h) { display: inline-flex; align-items: center; gap: 7px; margin: 0; font: 700 13px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--red-text); text-align: center; }
+  :global(.mb-follow .mb-follow-dot) { display: none; }
+  :global(.mb-follow[data-state="live"] .mb-follow-dot) { display: inline-block; }
   :global(.mb-follow-dot) { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex: none; box-shadow: 0 0 0 3px rgba(227, 30, 36, .2); animation: mb-pulse 1.4s infinite; }
   :global(.mb-follow-btns) { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   :global(.mb-fbtn) { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 16px 6px 7px; border-radius: 999px; text-decoration: none; box-sizing: border-box; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .35); }
@@ -149,6 +151,15 @@ import '../../styles/club-logo.css';
     const id = follow.dataset.match || '';
     const ko = Date.parse(follow.dataset.ko || '');
     const t12 = (ms: number) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Lagos' });
+    const day = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Lagos' });
+    const titleEl = follow.querySelector<HTMLElement>('[data-follow-title]');
+    const heading = (state: 'soon' | 'live' | 'ended', start: number, now: number) => {
+      follow.dataset.state = state;
+      const what = listenBtn ? 'Live commentary' : 'Live stream';
+      const text = state === 'ended' ? 'Full-time · catch the replay' : state === 'live' ? 'Live now · commentary & stream'
+        : day(start) === day(now) ? `${what} starts today by ${t12(start)}` : `${what} starts on ${day(start)} by ${t12(start)}`;
+      if (titleEl && titleEl.textContent !== text) titleEl.textContent = text;
+    };
     type St = { state: 'soon' | 'live' | 'ended'; badge: string; sub: string };
     const paint = (btn: HTMLElement | null, st: St) => {
       if (!btn) return;
@@ -161,12 +172,14 @@ import '../../styles/club-logo.css';
       const forThis = !!s && s.fixture?.id === id;
       const status = (forThis && s!.fixture!.status) || follow.dataset.status || 'scheduled';
       const over = status === 'full-time';
+      const windowOpen = forThis && s!.state === 'live' && !!(s!.listenUrl || s!.streamUrl);
+      const onAir = windowOpen && s!.live === true && !over;
+      const startIso = (forThis ? s!.fixture!.commentaryStart : s?.upcoming?.find(u => u.id === id)?.commentaryStart) || null;
+      const start = listenBtn ? (startIso ? Date.parse(startIso) : ko - 30 * 60_000) : ko;
+      // The heading: live when the commentary is on air or the match is being played (same rules as the badges).
+      heading(over ? 'ended' : onAir || status === 'live' || status === 'half-time' ? 'live' : 'soon', start, now);
       // Live commentary.
       if (listenBtn) {
-        const windowOpen = forThis && s!.state === 'live' && !!(s!.listenUrl || s!.streamUrl);
-        const onAir = windowOpen && s!.live === true && !over;
-        const startIso = (forThis ? s!.fixture!.commentaryStart : s?.upcoming?.find(u => u.id === id)?.commentaryStart) || null;
-        const start = startIso ? Date.parse(startIso) : ko - 15 * 60_000;
         paint(listenBtn, over ? { state: 'ended', badge: 'Full-time', sub: 'Commentary has ended' }
           : onAir ? { state: 'live', badge: 'Live', sub: 'Listen now · Aeson Sports Radio' }
           : start > now ? { state: 'soon', badge: `Starts ${t12(ko)}`, sub: `Commentary starts at ${t12(start)}` }

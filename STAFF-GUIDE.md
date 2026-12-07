@@ -871,7 +871,7 @@ the player shows "Off air".
 ### Set it up for each match
 **Admin → Match Tickets & Settings** → **Edit** the match:
 - **Live commentary available for this match** is ticked by default (home and away games).
-- **Commentary starts:** leave blank to start **15 minutes before kick-off**,
+- **Commentary starts:** leave blank to start **30 minutes before kick-off**,
   or set an exact time.
 
 Fans can only listen from the commentary start time until **15 minutes after

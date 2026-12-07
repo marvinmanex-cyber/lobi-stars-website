@@ -8,6 +8,21 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-07: match card heading tells the truth; commentary starts 30 minutes before kick-off
+
+- **Commentary now starts 30 minutes before kick-off** by default (was 15).
+  A time typed in *Commentary starts* (Admin → Match Tickets & Settings) still wins.
+  For a 4:00 PM kick-off the button says "Commentary starts at 3:30 PM".
+- **The heading over the two buttons changes with the match** (Lagos time):
+  - before: "Live commentary starts on Sun 13 Dec by 3:30 PM", or "… starts today by 3:30 PM" on match day;
+  - live (Aeson on air, or the match being played): "Live now · commentary & stream";
+  - after End Match: "Full-time · catch the replay".
+  The pulsing red dot shows only while live. If the status can't be read, the
+  "starts … by …" heading stays (never "Live now").
+- **Who it affects:** fans; staff only if they want a start time other than 30 minutes before.
+
+---
+
 ## 2026-12-06: one listening page everywhere; buttons only in the match card
 
 - **Every Listen button now opens Aeson Sports Radio's Lobi Stars page**

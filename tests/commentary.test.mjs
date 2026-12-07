@@ -63,18 +63,18 @@ test('HLS playlists are rewritten so every address goes through our relay, as op
   assert.equal(await decodeToken({ SESSION_SECRET: 'other' }, uris[0].split('/x/')[1]), null, 'tokens only work with our secret');
 });
 
-test('commentary window: 15 min before kick-off until 15 min after full time', () => {
+test('commentary window: 30 min before kick-off until 15 min after full time', () => {
   const ko = Date.parse('2026-10-23T15:30:00Z');
   const base = { event_date: new Date(ko).toISOString(), status: 'scheduled' };
-  assert.deepEqual(commentaryWindow(base).start, ko - 15 * MIN);
-  assert.equal(commentaryWindow({ ...base, commentary_start_at: new Date(ko - 30 * MIN).toISOString() }).start, ko - 30 * MIN);
+  assert.deepEqual(commentaryWindow(base).start, ko - 30 * MIN);
+  assert.equal(commentaryWindow({ ...base, commentary_start_at: new Date(ko - 45 * MIN).toISOString() }).start, ko - 45 * MIN);
   assert.equal(commentaryWindow({ ...base, status: 'full-time', ended_at: new Date(ko + 110 * MIN).toISOString() }).end, ko + 125 * MIN);
   assert.equal(commentaryWindow({ ...base, commentary_enabled: 0 }), null);
   assert.equal(commentaryWindow({ ...base, status: 'postponed' }), null);
   // Off air before, live inside, "today" earlier in the day, off afterwards.
   const rows = [{ ...base, id: 'a' }];
-  assert.equal(commentaryState(rows, ko - 16 * MIN).state, 'today');
-  assert.equal(commentaryState(rows, ko - 14 * MIN).state, 'live');
+  assert.equal(commentaryState(rows, ko - 31 * MIN).state, 'today');
+  assert.equal(commentaryState(rows, ko - 29 * MIN).state, 'live');
   assert.equal(commentaryState(rows, ko - 3 * 24 * 60 * MIN).state, 'off');
   const done = [{ ...base, id: 'a', status: 'full-time', ended_at: new Date(ko + 100 * MIN).toISOString() }];
   assert.equal(commentaryState(done, ko + 114 * MIN).state, 'live', 'still on air 14 minutes after full time');
@@ -196,4 +196,14 @@ test('persistent player: now-playing bar with Stop on public pages; in-page navi
     assert.doesNotMatch(html, /<meta name="astro-view-transitions-enabled"/, path);
     assert.doesNotMatch(html, /id="lsLiveBar"/, path);
   }
+});
+
+test('match card heading: starts on/today by, live, full-time (Lagos time)', async () => {
+  const { followHeading } = await import('../functions/api/_lib/matchBar.js');
+  const ko = Date.parse('2026-12-13T15:00:00Z'); // 4:00 PM Lagos
+  const start = ko - 30 * MIN;
+  assert.equal(followHeading({ start, now: Date.parse('2026-12-07T10:00:00Z') }).title, 'Live commentary starts on Sun 13 Dec by 3:30 PM');
+  assert.equal(followHeading({ start, now: Date.parse('2026-12-13T08:00:00Z') }).title, 'Live commentary starts today by 3:30 PM');
+  assert.deepEqual(followHeading({ start, now: ko, live: true }), { state: 'live', title: 'Live now · commentary & stream' });
+  assert.deepEqual(followHeading({ start, now: ko, over: true }), { state: 'ended', title: 'Full-time · catch the replay' });
 });

@@ -24,7 +24,16 @@ import { PARTNER_LISTEN_URL } from './commentary.js';
 
 const isLobi = n => /lobi stars/i.test(n || '');
 const t12 = ms => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Lagos' });
-const COMMENTARY_LEAD_MS = 15 * 60_000; // commentary normally starts 15 minutes before kick-off
+const COMMENTARY_LEAD_MS = 30 * 60_000; // commentary normally starts 30 minutes before kick-off
+const lagosDay = ms => new Date(ms).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Lagos' });
+
+/** The heading over the two buttons: "Live commentary starts today by 3:30 PM", "Live now · commentary & stream", "Full-time · catch the replay". */
+export function followHeading({ live, over, start, now, listen = true }) {
+  if (over) return { state: 'ended', title: 'Full-time · catch the replay' };
+  if (live) return { state: 'live', title: 'Live now · commentary & stream' };
+  const what = listen ? 'Live commentary' : 'Live stream';
+  return { state: 'soon', title: lagosDay(start) === lagosDay(now) ? `${what} starts today by ${t12(start)}` : `${what} starts on ${lagosDay(start)} by ${t12(start)}` };
+}
 
 /** The badge and the small line of the two buttons, before anything is known to be on air. */
 export function followStates(m, { now = Date.now() } = {}) {
@@ -38,7 +47,8 @@ export function followStates(m, { now = Date.now() } = {}) {
   const watch = playing ? { state: 'live', badge: 'Live', sub: 'Watch now · YouTube & Facebook' }
     : over ? (m.has_stream ? { state: 'ended', badge: 'Replay', sub: 'Watch the replay' } : { state: 'ended', badge: 'Full-time', sub: 'YouTube & Facebook' })
     : { state: 'soon', badge: '', sub: 'YouTube & Facebook' };
-  return { listen, watch };
+  const heading = followHeading({ live: playing, over, start: m.commentary === false ? ko : start, now, listen: m.commentary !== false });
+  return { listen, watch, heading };
 }
 const LIVE = ['live', 'half-time', 'half_time'];
 
@@ -66,8 +76,8 @@ export function followBlock(m, { now = Date.now() } = {}) {
   const fs = followStates(m, { now });
   const badge = s => `<span class="mb-fbadge mb-fbadge--${s.state}" data-badge${s.badge ? '' : ' hidden'}>${esc(s.badge)}</span>`;
   if (!follow) return '';
-  return `<div class="mb-follow" data-match="${esc(m.id)}" data-ko="${esc(new Date(Date.parse(m.event_date)).toISOString())}" data-status="${esc(m.status || 'scheduled')}" data-has-stream="${m.has_stream ? '1' : ''}">
-<p class="mb-follow-h"><span class="mb-follow-dot" aria-hidden="true"></span>${canListen && canWatch ? 'Live commentary &amp; live stream' : canListen ? 'Live commentary' : 'Live stream'}</p>
+  return `<div class="mb-follow" data-state="${fs.heading.state}" data-match="${esc(m.id)}" data-ko="${esc(new Date(Date.parse(m.event_date)).toISOString())}" data-status="${esc(m.status || 'scheduled')}" data-has-stream="${m.has_stream ? '1' : ''}">
+<p class="mb-follow-h"><span class="mb-follow-dot" aria-hidden="true"></span><span data-follow-title>${esc(fs.heading.title)}</span></p>
 <div class="mb-follow-btns">${canListen ? `<a class="mb-fbtn mb-fbtn--listen" href="${PARTNER_LISTEN_URL}" target="_blank" rel="noopener" data-club-href="${home ? `/matches/${esc(slug)}/live/#commentary` : '/commentary/'}" data-mb-listen data-match="${esc(m.id)}" data-track="commentary_click" data-track-label="${esc(slug)}">${badge(fs.listen)}<span class="mb-fbtn-i">${ICON_LISTEN}</span><span class="mb-fbtn-t">Live commentary<small data-sub>${esc(fs.listen.sub)}</small></span></a>` : ''}${canWatch ? `<a class="mb-fbtn mb-fbtn--watch" href="/matches/${esc(slug)}/live/#watch" data-mb-watch data-track="watch_click" data-track-label="${esc(slug)}">${badge(fs.watch)}<span class="mb-fbtn-i">${ICON_WATCH}</span><span class="mb-fbtn-t">Watch live<small data-sub>${esc(fs.watch.sub)}</small></span></a>` : ''}</div>
 </div>`;
 }

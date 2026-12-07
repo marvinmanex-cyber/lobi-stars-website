@@ -67,7 +67,7 @@ section 35.
      not just the channel.
 5. **Live commentary:** in **Admin → Match Tickets & Settings**, edit the match and check
    *Live commentary available for this match* is ticked. Change *Commentary
-   starts* only if it shouldn't start 15 minutes before kick-off. This works
+   starts* only if it shouldn't start 30 minutes before kick-off. This works
    for home **and** away games. Since 5 Dec 2026 fans listen on Aeson Sports
    Radio's website: on the day, open `https://www.aesonsports.com/listen/lobi-stars`
    on a phone and check it plays once Aeson is on air (see STAFF-GUIDE.md, section 9).

@@ -47,7 +47,7 @@ export function parseEventPayload(body) {
   const venue = str(b.venue);
   const event_date = str(b.event_date);
   const programme_url = str(b.programme_url).slice(0, 300) || null;
-  // Lobi Stars FC Live: commentary on by default; start time blank = 15 minutes before kick-off.
+  // Lobi Stars FC Live: commentary on by default; start time blank = 30 minutes before kick-off.
   const commentary_enabled = b.commentary_enabled === false ? 0 : 1;
   let commentary_start_at = null;
   if (str(b.commentary_start_at)) {

@@ -23,7 +23,7 @@ export const BRAND = 'Lobi Stars FC Live';
 export const RELAY_PATH = '/live/commentary';
 export const PARTNER_LISTEN_URL = 'https://www.aesonsports.com/listen/lobi-stars';
 const LISTEN_HOSTS = ['aesonsports.com', 'www.aesonsports.com'];
-const DEFAULT_LEAD_MS = 15 * 60_000;   // commentary starts 15 minutes before kick-off
+const DEFAULT_LEAD_MS = 30 * 60_000;   // commentary starts 30 minutes before kick-off
 const AFTER_FT_MS = 15 * 60_000;       // and runs until 15 minutes after full time
 const LISTENER_TTL_S = 90;             // a listener counts as "live" if their player checked in this recently
 
