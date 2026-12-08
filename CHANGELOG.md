@@ -8,6 +8,11 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-08: Public league table moves during games
+
+- "Count live matches in the table" is now on (Admin › League › Table & Rules), at the owner's request. The public
+  table now changes while a match is being played, not only at full time. Untick it there to go back.
+
 ## 2026-12-08: Bichi First crest on dark backgrounds, Website Health fixes, faster match pages
 
 - **Bichi First crest:** a thin white edge now outlines it, so its black laurels show on dark backgrounds (match

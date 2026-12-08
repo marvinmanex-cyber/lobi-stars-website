@@ -36,6 +36,7 @@ Checked on the live site, in Cloudflare (key names only) and in the database:
   or correct it. Still with the owner: delete the local "Secrets" file (the safety check would not let the
   website assistant delete it); L3 tick (Admin › League › Table & Rules › Count live matches in the table › Save -
   approved by the owner, but the database change was blocked for the assistant); A48 hero photo (owner will do later).
+- **8 Dec 2026, done at the owner's request:** the local "Secrets" file is deleted, and L3 is ticked (the public table now counts live matches as they stand; untick it in Admin › League › Table & Rules to go back).
 - **8 Dec 2026:** C19 Bichi First now shows on dark (white edge added; C19 done). No database queries are waiting:
   all 15 migration files are already in the live database. Website Health warnings that need the club: **8 Inbox
   messages over 48 hours** (Admin › Inbox), **Paystack webhook** (A41), **Predict & Win result for Lobi Stars VS
