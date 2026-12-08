@@ -188,6 +188,8 @@ membership changes, Inbox replies, notes, assignments and status changes).
 > **Homepage hero buttons** change by themselves from the fixture list: Buy Tickets first before a home match
 > with tickets on sale, "Match today: kick-off 4PM" on match day, "Full time: see result" after the match. Optional
 > nudge lines (e.g. "Limited tickets left in the East Stand") are in CMS › Site Settings › *Ticket and WhatsApp nudges*.
+> The tickets line is empty on purpose (8 Dec 2026) until online ticket buying is switched on; then type
+> it back in: "Buy online and skip the ticket office queue: your QR ticket comes by email, ready to scan at the gate."
 
 > **Published or Draft:** every story has a **Status**. **Published** stories appear on
 > the website; **Draft** stories are hidden from the website, Google and search

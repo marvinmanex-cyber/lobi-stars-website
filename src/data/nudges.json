@@ -1,5 +1,5 @@
 {
   "_help": "Optional short lines that nudge fans (CMS: Site Settings › Ticket and WhatsApp nudges). Leave a line empty to hide it. Only write things that are true right now.",
-  "ticketsNote": "Buy online and skip the ticket office queue: your QR ticket comes by email, ready to scan at the gate.",
+  "ticketsNote": "",
   "whatsappNote": "Get kick-off times, team news and ticket releases first, free on your phone."
 }

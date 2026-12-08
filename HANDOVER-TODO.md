@@ -19,6 +19,8 @@ A11 programme file storage, A12 Telegram channel secrets, and A14.
 
 ## Status check (7 Dec 2026)
 
+- **8 Dec 2026:** the "Buy online and skip the ticket office queue" line is hidden (homepage hero and Tickets page) until online ticket buying is switched on. When it is, put the line back in CMS › Site Settings › Ticket and WhatsApp nudges.
+
 Checked on the live site, in Cloudflare (key names only) and in the database:
 - **Done since the list below:** 1 (no played match is missing a score), 8 PageSpeed key, 10 Yusuf Afeez's name,
   A5 phone-notification (VAPID) keys, the newsletter email keys (Resend, sender address), the cron secret,

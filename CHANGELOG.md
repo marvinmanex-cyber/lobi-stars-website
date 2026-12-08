@@ -8,6 +8,14 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-08: "Buy online" ticket line hidden until online sales start
+
+- The line "Buy online and skip the ticket office queue: your QR ticket comes by
+  email, ready to scan at the gate." no longer shows under the homepage hero or on
+  the Tickets page, because online ticket buying is not switched on yet.
+- To bring it back once online sales are live: CMS › Site Settings › *Ticket and
+  WhatsApp nudges* › type the line again in the tickets line and save.
+
 ## 2026-12-08: Legal pages final, 1,000 seats per stand, Super Admins kept when unused
 
 - **Terms of Use and Privacy Policy are final:** the club's lawyer approved them (with Predict & Win terms, the
