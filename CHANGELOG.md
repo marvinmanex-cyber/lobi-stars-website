@@ -8,6 +8,19 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-08: Legal pages final, 1,000 seats per stand, Super Admins kept when unused
+
+- **Terms of Use and Privacy Policy are final:** the club's lawyer approved them (with Predict & Win terms, the
+  player and staff profiles section and the refund rules). The DRAFT notices are gone, both pages show "Last
+  updated 8 December 2026", and Google can now list the Terms page.
+- **1,000 seats per stand:** VIP Sitting, Grand Stand and Popular Stand each sell up to 1,000 tickets for the 4
+  upcoming home matches (13 Dec, 31 Jan, 21 Feb, 7 Mar), and Lobi Gate Control's stand sizes are 1,000 each.
+  **Home matches added later** start with no limit: set them in Admin › Commerce › Match Tickets › Apply to all
+  home matches (1,000 per stand).
+- **Website Health:** Super Admin accounts are no longer listed as "unused for 30+ days" (owner's decision: they
+  stay even when not used for a long time). Other staff accounts are still checked.
+- **Search Console:** the website's access is granted (HANDOVER A36 done).
+
 ## 2026-12-08: Public league table moves during games
 
 - "Count live matches in the table" is now on (Admin › League › Table & Rules), at the owner's request. The public

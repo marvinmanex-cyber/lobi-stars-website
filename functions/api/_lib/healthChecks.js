@@ -819,8 +819,9 @@ export async function stepSecurity(ctx) {
   const active = staff.filter(u => u.active && !u.disabled_at && !u.test_account);
   const noTwo = active.filter(u => !u.totp_enabled && u.role !== 'kitchen_staff' && u.role !== 'gate_staff');
   out.push(result('staff_twostep', noTwo.length ? 'WARNING' : 'PASS', { problem: noTwo.length ? `${plural(noTwo.length, 'staff account')} without two-step login: ${list(noTwo.map(u => u.name))}.` : `All ${active.length} active staff accounts use two-step login.` }));
-  const old = active.filter(u => { const t = Date.parse(String(u.last_login_at || u.created_at || '').replace(' ', 'T') + (String(u.last_login_at || u.created_at || '').includes('T') ? '' : 'Z')); return t && Date.now() - t > 30 * 864e5; });
-  out.push(result('staff_inactive', old.length ? 'WARNING' : 'PASS', { problem: old.length ? `${plural(old.length, 'account')} not used for 30+ days: ${list(old.map(u => u.name))}.` : 'Every active account was used in the last 30 days.' }));
+  // Super Admins stay even when unused for a long time (owner's decision, 8 Dec 2026), so they are not listed.
+  const old = active.filter(u => u.role !== 'super_admin').filter(u => { const t = Date.parse(String(u.last_login_at || u.created_at || '').replace(' ', 'T') + (String(u.last_login_at || u.created_at || '').includes('T') ? '' : 'Z')); return t && Date.now() - t > 30 * 864e5; });
+  out.push(result('staff_inactive', old.length ? 'WARNING' : 'PASS', { problem: old.length ? `${plural(old.length, 'account')} not used for 30+ days: ${list(old.map(u => u.name))}.` : 'Every active staff account was used in the last 30 days (Super Admins are not counted).' }));
   const ds = await safeFirst(db, `SELECT COUNT(*) AS n FROM admin_sessions s JOIN admin_users u ON u.id = s.user_id WHERE (u.active = 0 OR u.disabled_at IS NOT NULL) AND s.revoked_at IS NULL AND s.expires_at > ?`, Date.now());
   out.push(result('disabled_sessions', ds?.n ? 'WARNING' : 'PASS', { problem: ds?.n ? `${plural(ds.n, 'session')} still open for disabled accounts.` : 'No disabled account is still signed in.', fixId: ds?.n ? 'end_disabled_sessions' : null }));
   const fl = await safeFirst(db, `SELECT COUNT(*) AS n FROM admin_log WHERE action = 'login_failed' AND ts >= ?`, ago(24));

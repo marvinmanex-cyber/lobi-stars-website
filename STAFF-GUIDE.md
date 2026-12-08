@@ -2364,6 +2364,10 @@ hours unless it gets worse, and a short **Resolved** email follows when it is
 fixed. Things that **need attention** come in one **daily summary at
 08:00**. Results are kept for 90 days; the page shows the uptime over 30 days.
 
+**Unused accounts:** Website Health lists staff accounts not used for 30+ days,
+except Super Admins, who stay even when unused for a long time (owner's
+decision, 8 Dec 2026).
+
 **If the whole website goes down** it can't email anyone itself, so an
 outside check runs on GitHub (since 7 Dec 2026): every 5 minutes it opens
 `https://lobistarsfc.com/health/ping` (it only answers "ok") and the homepage,
