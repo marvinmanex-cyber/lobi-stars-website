@@ -8,6 +8,24 @@ in HANDOVER-TODO.md.
 
 ---
 
+## 2026-12-08: Bichi First crest on dark backgrounds, Website Health fixes, faster match pages
+
+- **Bichi First crest:** a thin white edge now outlines it, so its black laurels show on dark backgrounds (match
+  bar, Match Centre, dark mode). On white it looks the same as before. The old file is kept in
+  design-sources/logo-originals.
+- **Website Health, three false warnings fixed:**
+  - "Commentary stream": since 5 Dec the Listen buttons open Aeson's listen page, so no stream address is needed.
+    The check now passes in that mode.
+  - "Old aesonsports.com links": the Lobi Stars listen page (aesonsports.com/listen/) is now allowed on every page.
+  - "Description missing" on a news story: the page had a description, but its apostrophe ("It's") confused the
+    check. Fixed for every page.
+- **Match pages** (/matches/...) build faster when nobody has opened them for a while: the page, the match and its
+  share picture now load at the same time instead of one after another.
+- **Fixtures page:** the Google title, description and main heading now say "Fixtures & Results" (the SEO Scanner's
+  target phrase "Lobi Stars results").
+- **Database check:** all 15 database update files (migrations) are already in the live database. Nothing is
+  waiting to be run. One AI checklist table is created by itself the first time it is used.
+
 ## 2026-12-07: Grand Stand badge, Wikki Tourists crest without the white square, outside uptime check
 
 - **Grand Stand badge:** Grand Stand tickets now show a round GRAND STAND badge (same style as VIP Sitting and

@@ -34,7 +34,7 @@ export const INFO = {
     why: 'Links that lead nowhere and missing pictures make the site look unfinished.',
     fix: ['Open the page named in the details.', 'In the Content CMS, find the link or picture and correct it (or remove it).', 'Save, wait 2 minutes for the site to update, then press "Check again".'] },
   aeson_links: { category: 'pages', name: 'No old aesonsports.com links outside Partners', who: 'Media team',
-    why: 'Links to the old aesonsports.com address should only appear on the Partners pages.',
+    why: 'Links to the old aesonsports.com address should only appear on the Partners pages (the Lobi Stars listen page, aesonsports.com/listen/, is allowed: the Listen buttons open it since 5 Dec 2026).',
     fix: ['Open the page named in the details.', 'In the Content CMS, change the link to the right lobistarsfc.com page.', 'Save, then press "Check again".'] },
   placeholder_text: { category: 'pages', name: 'No placeholder text on public pages', who: 'Media team',
     why: 'Words like "Sample", "TODO", "Lorem" or "₦0" tell fans the page is not finished.',
@@ -370,11 +370,13 @@ export async function stepPages(ctx, chunk) {
       p.kb = Math.round(html.length / 1024);
       const head = html.slice(0, html.search(/<\/head>/i) + 1 || 20000);
       p.title = !!(head.match(/<title>([^<]{3,})<\/title>/i));
-      p.desc = /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{10,}/i.test(head) || /<meta[^>]+content=["'][^"']{10,}["'][^>]+name=["']description["']/i.test(head);
+      // content="..." may hold an apostrophe (It's) and content='...' a double quote, so match each quote kind on its own.
+      p.desc = /<meta[^>]+name=["']description["'][^>]+content=(?:"[^"]{10,}"|'[^']{10,}')/i.test(head) || /<meta[^>]+content=(?:"[^"]{10,}"|'[^']{10,}')[^>]+name=["']description["']/i.test(head);
       p.og = /<meta[^>]+property=["']og:image["']/i.test(head);
       const text = textOf(html);
       p.words = PLACEHOLDERS.filter(x => x.re.test(text)).map(x => x.label);
-      p.aeson = !/^\/partners\b/.test(path) && /aesonsports\.com/i.test(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''));
+      // The Listen buttons open Aeson's Lobi Stars listen page on purpose (since 5 Dec 2026): not an old link.
+      p.aeson = !/^\/partners\b/.test(path) && /aesonsports\.com/i.test(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/(?:www\.)?aesonsports\.com\/listen\//gi, ''));
       // Links and pictures in the page itself (not inside scripts, which build links in code).
       const markup = html.replace(/<(script|template)[\s\S]*?<\/\1>/gi, '');
       for (const m of markup.matchAll(/<a\b[^>]*>/gi)) {
@@ -624,6 +626,8 @@ export async function stepMatchday(ctx) {
   const soon = rows.map(r => ({ r, w: commentaryWindow(r) })).find(x => x.w && x.w.start - 2 * 3600e3 < now && x.w.end > now);
   if (!s) out.push(result('stream', 'SKIPPED', { problem: 'Live Commentary is not set up.' }));
   else if (!s.enabled) out.push(result('stream', 'PASS', { problem: 'Live Commentary is switched off.' }));
+  // Since 5 Dec 2026 the Listen buttons open Aeson's listen page; no stream address is needed here.
+  else if (s.listenMode === 'partner') out.push(result('stream', 'PASS', { problem: "Commentary plays on Aeson Sports Radio's Lobi Stars listen page; no stream address is needed on this website." }));
   else if (!s.streamUrl) out.push(result('stream', 'WARNING', { problem: 'No commentary stream address is set.' }));
   else {
     // Test what fans connect to: the partner feed only when the website relay is the address in use.

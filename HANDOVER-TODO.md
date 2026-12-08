@@ -36,6 +36,12 @@ Checked on the live site, in Cloudflare (key names only) and in the database:
   or correct it. Still with the owner: delete the local "Secrets" file (the safety check would not let the
   website assistant delete it); L3 tick (Admin › League › Table & Rules › Count live matches in the table › Save -
   approved by the owner, but the database change was blocked for the assistant); A48 hero photo (owner will do later).
+- **8 Dec 2026:** C19 Bichi First now shows on dark (white edge added; C19 done). No database queries are waiting:
+  all 15 migration files are already in the live database. Website Health warnings that need the club: **8 Inbox
+  messages over 48 hours** (Admin › Inbox), **Paystack webhook** (A41), **Predict & Win result for Lobi Stars VS
+  Mighty Jets** (Admin › Predict & Win › calculate the result), **16 shop products without price/link** (D1),
+  **2 unused Super Admin accounts** (Dkakaan2, Marvinmanex: sign in once or disable). C29 Msendo: no official logo
+  is published online, so it still has to come from Msendo.
 
 ---
 
@@ -176,7 +182,7 @@ Suggested start: 1, then 2.
 | C17 | **First programme** | The first real Match Day Programme PDF (A4 portrait, exactly 4 pages, under 10 MB), and who prints the QR posters and flyers. |
 | C18 | **Partner report emails** | For each partner, who should receive the monthly report (name and email of their marketing contact); add them in Admin › Partners › Monthly partner reports, or send them to the website manager. |
 | C13 | **Partnership page** | Audience figures (followers, attendance, website visitors) and the partnership brochure PDF. |
-| C19 | **Transparent crest files** | **Wikki Tourists done 7 Dec 2026** (cut along the shield outline by hand: `wikki-tourists-transparent.webp`; an official file is still sharper if Wikki ever sends one). Still open: a light version of the **Bichi First** crest for dark backgrounds (its black laurels disappear on dark). Partner logos are unchanged (white cards). |
+| C19 | **Transparent crest files** | **Done.** Bichi First outlined for dark backgrounds on 8 Dec 2026. **Wikki Tourists done 7 Dec 2026** (cut along the shield outline by hand: `wikki-tourists-transparent.webp`; an official file is still sharper if Wikki ever sends one). Still open: a light version of the **Bichi First** crest for dark backgrounds (its black laurels disappear on dark). Partner logos are unchanged (white cards). |
 | C20 | **Tickets page wording** | The redesigned /tickets page has placeholder text to confirm: a short description for each stand (now "Seats in the VIP section / Grand Stand / Popular Stand"), whether a stand should be marked **Most popular** (no stand is marked now), the **gate opening time** for home matches, and the club's policy on **passing a ticket to someone else**. |
 | C21 | **Official Zeva logo file** | The Zeva logo on the site is cut out from the uploaded picture (1254 px, white background removed by script). For the sharpest result, ask Zeva / Prime Beverages for their official logo as an **SVG** or a **transparent PNG at least 1600 px wide**; the web team then swaps it in (same file name, `public/images/zeva-premium-lager.png`). |
 | C22 | **Ticket discounts: switch on and confirm numbers** | Three ticket discounts are built and switched OFF (Admin › Commerce › Ticket Discounts): group 10-19 tickets 10% / 20+ 15%, early bird 10% at least 7 days before kick-off, family bundle 15% for 1-2 adults + 1-4 children under 16. Confirm the percents and limits with the club, then switch each one on. Optional: apply `migrations/0005_ticket_discounts.sql` (`npx wrangler d1 migrations apply lobi-stars-tickets --remote`); the site also creates everything itself. |

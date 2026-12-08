@@ -20,14 +20,17 @@ export async function onRequestGet(ctx) {
 async function matchPage({ request, env, params }) {
   const url = new URL(request.url);
   const slug = String(params.slug || '').toLowerCase();
-  const shell = await env.ASSETS.fetch(new URL('/match-centre/', url));
-
-  let event = null;
-  try {
-    await ensureTable(env.DB);
-    const { results } = await env.DB.prepare(`SELECT * FROM events WHERE active = 1`).all();
-    event = results.find(e => e.id.toLowerCase() === slug || matchSlug(e) === slug) || null;
-  } catch { /* fall back to the generic page */ }
+  // The page shell and the match lookup don't depend on each other: fetch both at once (Dec 2026, faster first build).
+  const [shell, event] = await Promise.all([
+    env.ASSETS.fetch(new URL('/match-centre/', url)),
+    (async () => {
+      try {
+        await ensureTable(env.DB);
+        const { results } = await env.DB.prepare(`SELECT * FROM events WHERE active = 1`).all();
+        return results.find(e => e.id.toLowerCase() === slug || matchSlug(e) === slug) || null;
+      } catch { return null; /* fall back to the generic page */ }
+    })(),
+  ]);
 
   const headers = new Headers(shell.headers);
   headers.set('Cache-Control', 'public, max-age=60');
@@ -48,6 +51,12 @@ async function matchPage({ request, env, params }) {
   let embed = '';
   let status = 'scheduled';
   let ticketInfo = null;
+  // Share image: Lobi Stars VS the opponent with both crests (made at build time), else the general one.
+  // Checked while the match loads.
+  const imageP = (async () => {
+    const own = matchImagePath(event.home_team, event.away_team);
+    try { return (await env.ASSETS.fetch(new URL(own, url))).ok ? own : MATCH_FALLBACK_IMAGE; } catch { return MATCH_FALLBACK_IMAGE; }
+  })();
   try {
     const m = await loadMatch(env.DB, event.id);
     // Same data as /api/matches/<slug>, with the ticket state and "from" price.
@@ -59,9 +68,7 @@ async function matchPage({ request, env, params }) {
     embed = jsonScript('ssr-match', data);
   } catch { /* the page fetches it instead */ }
 
-  // Share image: Lobi Stars v the opponent with both crests (made at build time), else the general one.
-  let image = matchImagePath(event.home_team, event.away_team);
-  try { if (!(await env.ASSETS.fetch(new URL(image, url))).ok) image = MATCH_FALLBACK_IMAGE; } catch { image = MATCH_FALLBACK_IMAGE; }
+  const image = await imageP;
   const imageUrl = `${url.origin}${image}`;
 
   // Structured data for search engines: the match (SportsEvent) and breadcrumbs.
